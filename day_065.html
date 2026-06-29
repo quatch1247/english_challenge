@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Day 065: Encouragement & Cheering Up | 100일 영어 챌린지</title>
+    <style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@400;500;600;700&display=swap');
+
+:root {
+    --primary: #4361ee;
+    --primary-dark: #3a0ca3;
+    --primary-light: #e8edff;
+    --accent: #f72585;
+    --bg: #f5f6fa;
+    --card-bg: #ffffff;
+    --text: #1a1a2e;
+    --text-secondary: #5a6178;
+    --border: #e4e7f1;
+    --shadow: 0 2px 12px rgba(67, 97, 238, 0.08);
+    --shadow-hover: 0 4px 20px rgba(67, 97, 238, 0.15);
+    --radius: 14px;
+    --tip-bg: #fffbeb;
+    --tip-border: #f59e0b;
+    --tip-text: #92400e;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Inter', 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    padding: 2rem 1rem;
+    max-width: 780px;
+    margin: 0 auto;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* Header */
+.header {
+    background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+    color: #fff;
+    padding: 2.5rem 2rem;
+    border-radius: var(--radius);
+    margin-bottom: 2rem;
+    position: relative;
+    overflow: hidden;
+}
+
+.header::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -20%;
+    width: 300px;
+    height: 300px;
+    background: rgba(255,255,255,0.06);
+    border-radius: 50%;
+}
+
+.header::after {
+    content: '';
+    position: absolute;
+    bottom: -30%;
+    left: -10%;
+    width: 200px;
+    height: 200px;
+    background: rgba(255,255,255,0.04);
+    border-radius: 50%;
+}
+
+.phase-badge {
+    display: inline-block;
+    background: rgba(255,255,255,0.18);
+    color: #fff;
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 0.3rem 0.8rem;
+    border-radius: 20px;
+    letter-spacing: 0.5px;
+    margin-bottom: 0.75rem;
+    backdrop-filter: blur(4px);
+}
+
+.day-number {
+    font-size: 0.85rem;
+    font-weight: 500;
+    opacity: 0.85;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    margin-bottom: 0.3rem;
+}
+
+.title {
+    font-size: 1.75rem;
+    font-weight: 800;
+    margin-bottom: 0.4rem;
+    line-height: 1.3;
+}
+
+.subtitle {
+    font-size: 1rem;
+    opacity: 0.88;
+    font-weight: 400;
+}
+
+/* Progress bar */
+.progress-container {
+    background: var(--card-bg);
+    border-radius: var(--radius);
+    padding: 1rem 1.5rem;
+    margin-bottom: 2rem;
+    box-shadow: var(--shadow);
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.progress-label {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+    white-space: nowrap;
+}
+
+.progress-bar {
+    flex: 1;
+    height: 8px;
+    background: var(--border);
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--primary), var(--accent));
+    border-radius: 4px;
+    transition: width 0.5s ease;
+}
+
+.progress-text {
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--primary);
+    white-space: nowrap;
+}
+
+/* Sections */
+.section {
+    margin-bottom: 2rem;
+}
+
+.section-title {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--primary-dark);
+    padding: 0.6rem 0;
+    margin-bottom: 0.8rem;
+    border-bottom: 2px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+/* Expression Pairs */
+.pair {
+    background: var(--card-bg);
+    border-radius: 12px;
+    padding: 1rem 1.25rem;
+    margin-bottom: 0.6rem;
+    box-shadow: var(--shadow);
+    border-left: 4px solid var(--primary);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.pair:hover {
+    transform: translateX(4px);
+    box-shadow: var(--shadow-hover);
+}
+
+.pair .en {
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 0.2rem;
+    line-height: 1.5;
+}
+
+.pair .kr {
+    font-size: 0.92rem;
+    font-weight: 400;
+    color: var(--text-secondary);
+    line-height: 1.5;
+}
+
+/* Tip */
+.tip {
+    background: var(--tip-bg);
+    border-radius: var(--radius);
+    padding: 1.5rem;
+    border-left: 4px solid var(--tip-border);
+    margin-top: 2rem;
+}
+
+.tip-header {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--tip-text);
+    margin-bottom: 0.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+.tip-content {
+    font-size: 0.9rem;
+    color: var(--tip-text);
+    line-height: 1.8;
+}
+
+/* Navigation */
+.nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 2.5rem;
+    padding-top: 1.5rem;
+    border-top: 2px solid var(--border);
+    gap: 1rem;
+}
+
+.nav a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    color: var(--primary);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.9rem;
+    padding: 0.6rem 1.2rem;
+    border-radius: 10px;
+    background: var(--primary-light);
+    transition: all 0.2s ease;
+}
+
+.nav a:hover {
+    background: var(--primary);
+    color: #fff;
+}
+
+.nav-center a {
+    background: none;
+    color: var(--text-secondary);
+    font-weight: 500;
+}
+
+.nav-center a:hover {
+    background: var(--border);
+    color: var(--text);
+}
+
+.nav-placeholder {
+    width: 140px;
+}
+
+/* Footer */
+.footer {
+    text-align: center;
+    margin-top: 2rem;
+    padding: 1rem;
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+}
+
+/* ===== PRINT STYLES ===== */
+@media print {
+    body {
+        padding: 0;
+        background: #fff;
+        font-size: 11pt;
+        max-width: 100%;
+        color: #000;
+    }
+
+    .header {
+        background: none !important;
+        color: #000;
+        border: 2px solid #333;
+        padding: 1rem 1.5rem;
+        border-radius: 0;
+        page-break-after: avoid;
+    }
+
+    .header::before, .header::after {
+        display: none;
+    }
+
+    .phase-badge {
+        background: #eee;
+        color: #333;
+    }
+
+    .day-number {
+        color: #555;
+    }
+
+    .title {
+        font-size: 1.4rem;
+        color: #000;
+    }
+
+    .subtitle {
+        color: #444;
+    }
+
+    .progress-container {
+        display: none;
+    }
+
+    .section-title {
+        color: #000;
+        font-size: 1.1rem;
+        border-bottom-color: #999;
+    }
+
+    .pair {
+        box-shadow: none;
+        border: 1px solid #ddd;
+        border-left: 3px solid #333;
+        border-radius: 0;
+        padding: 0.5rem 0.8rem;
+        margin-bottom: 0.4rem;
+        page-break-inside: avoid;
+    }
+
+    .pair:hover {
+        transform: none;
+    }
+
+    .pair .en {
+        font-size: 10.5pt;
+        color: #000;
+    }
+
+    .pair .kr {
+        font-size: 9.5pt;
+        color: #444;
+    }
+
+    .tip {
+        border: 1px solid #ccc;
+        border-left: 3px solid #f59e0b;
+        border-radius: 0;
+        page-break-inside: avoid;
+    }
+
+    .nav, .footer {
+        display: none;
+    }
+
+    a {
+        color: #000 !important;
+        text-decoration: none !important;
+    }
+}
+
+@media print and (max-width: 210mm) {
+    .pair {
+        padding: 0.4rem 0.6rem;
+    }
+}
+</style>
+</head>
+<body>
+    <div class="header">
+        <div class="phase-badge">Phase 5 · 소셜 & 관계 구축</div>
+        <div class="day-number">Day 065 / 100</div>
+        <div class="title">Encouragement & Cheering Up</div>
+        <div class="subtitle">🎯 격려와 응원 — 좌절한 동료나 친구에게 힘을 불어넣어 주기</div>
+    </div>
+
+    <div class="progress-container">
+        <span class="progress-label">진행률</span>
+        <div class="progress-bar"><div class="progress-fill" style="width: 65%"></div></div>
+        <span class="progress-text">65/100</span>
+    </div>
+
+
+        <div class="section">
+            <div class="section-title">📌 용기 불어넣기</div>
+            <div class="pair"><div class="en">You've got this! Don't doubt yourself.</div><div class="kr">넌 할 수 있어! 너 자신을 의심하지 마.</div></div>
+            <div class="pair"><div class="en">I believe in you 100 percent.</div><div class="kr">난 널 100% 믿어.</div></div>
+            <div class="pair"><div class="en">You're doing great. Just keep it up.</div><div class="kr">너 아주 잘하고 있어. 지금처럼만 계속해.</div></div>
+            <div class="pair"><div class="en">Look how far you've come already.</div><div class="kr">네가 벌써 얼마나 멀리 왔는지(이루었는지) 한번 봐.</div></div>
+            <div class="pair"><div class="en">You are so much stronger than you think.</div><div class="kr">넌 네가 생각하는 것보다 훨씬 강한 사람이야.</div></div>
+
+        </div>
+
+        <div class="section">
+            <div class="section-title">📌 실패 후 툭툭 털어주기</div>
+            <div class="pair"><div class="en">Hang in there. Things will get better soon.</div><div class="kr">조금만 버텨(견뎌). 곧 다 좋아질 거야.</div></div>
+            <div class="pair"><div class="en">Don't let one setback ruin your whole journey.</div><div class="kr">한 번의 실패(Setback)가 네 전체 여정을 망치게 두지 마.</div></div>
+            <div class="pair"><div class="en">Keep your chin up. Tomorrow is a new day.</div><div class="kr">고개 들어(기운 내). 내일은 또 새로운 날이잖아.</div></div>
+            <div class="pair"><div class="en">Everyone makes mistakes. It's a learning curve.</div><div class="kr">누구나 실수를 해. 그건 배움의 과정(학습 곡선)일 뿐이야.</div></div>
+            <div class="pair"><div class="en">It's tough right now, but you'll bounce back.</div><div class="kr">지금은 힘들겠지만, 넌 금방 훌훌 털고 일어날(회복할) 거야.</div></div>
+
+        </div>
+
+        <div class="section">
+            <div class="section-title">📌 힘을 보태겠다는 약속</div>
+            <div class="pair"><div class="en">I'm rooting for you all the way.</div><div class="kr">내가 처음부터 끝까지 널 열렬히 응원할게(Root for).</div></div>
+            <div class="pair"><div class="en">We're in this together.</div><div class="kr">우린 이 상황에 함께 있는 거야 (혼자가 아니야).</div></div>
+            <div class="pair"><div class="en">If you fall, I'll be right here to catch you.</div><div class="kr">네가 넘어지면, 내가 널 잡아주기 위해 바로 여기 있을게.</div></div>
+
+        </div>
+
+
+        <div class="tip">
+            <div class="tip-header">💡 오늘의 TIP</div>
+            <div class="tip-content">"Hang in there" (매달려 있어라)는 절벽에 매달려 버티는 고양이 사진에서 유래한 밈으로, 힘든 상황에서 "포기하지 말고 조금만 더 버텨"라고 응원할 때 씁니다.<br>"Keep your chin up"은 슬퍼서 푹 숙인 턱(chin)을 들라는 뜻으로 "기운 내, 당당해져"라는 따뜻한 표현입니다.<br>"Root for"는 스포츠 팀을 응원할 때 쓰듯 누군가의 성공을 간절히 바라고 응원한다는 뜻입니다.</div>
+        </div>
+
+
+    <div class="nav">
+        <a href="day_064.html">← Day 64</a>
+        <span class="nav-center"><a href="index.html">📋 목차</a></span>
+        <a href="day_066.html">Day 66 →</a>
+    </div>
+
+    <div class="footer">100일 영어 회화 챌린지 · Day 65</div>
+</body>
+</html>

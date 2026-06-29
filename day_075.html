@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Day 075: Idioms for Confusion & Cluelessness | 100일 영어 챌린지</title>
+    <style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@400;500;600;700&display=swap');
+
+:root {
+    --primary: #4361ee;
+    --primary-dark: #3a0ca3;
+    --primary-light: #e8edff;
+    --accent: #f72585;
+    --bg: #f5f6fa;
+    --card-bg: #ffffff;
+    --text: #1a1a2e;
+    --text-secondary: #5a6178;
+    --border: #e4e7f1;
+    --shadow: 0 2px 12px rgba(67, 97, 238, 0.08);
+    --shadow-hover: 0 4px 20px rgba(67, 97, 238, 0.15);
+    --radius: 14px;
+    --tip-bg: #fffbeb;
+    --tip-border: #f59e0b;
+    --tip-text: #92400e;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Inter', 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    padding: 2rem 1rem;
+    max-width: 780px;
+    margin: 0 auto;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* Header */
+.header {
+    background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+    color: #fff;
+    padding: 2.5rem 2rem;
+    border-radius: var(--radius);
+    margin-bottom: 2rem;
+    position: relative;
+    overflow: hidden;
+}
+
+.header::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -20%;
+    width: 300px;
+    height: 300px;
+    background: rgba(255,255,255,0.06);
+    border-radius: 50%;
+}
+
+.header::after {
+    content: '';
+    position: absolute;
+    bottom: -30%;
+    left: -10%;
+    width: 200px;
+    height: 200px;
+    background: rgba(255,255,255,0.04);
+    border-radius: 50%;
+}
+
+.phase-badge {
+    display: inline-block;
+    background: rgba(255,255,255,0.18);
+    color: #fff;
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 0.3rem 0.8rem;
+    border-radius: 20px;
+    letter-spacing: 0.5px;
+    margin-bottom: 0.75rem;
+    backdrop-filter: blur(4px);
+}
+
+.day-number {
+    font-size: 0.85rem;
+    font-weight: 500;
+    opacity: 0.85;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    margin-bottom: 0.3rem;
+}
+
+.title {
+    font-size: 1.75rem;
+    font-weight: 800;
+    margin-bottom: 0.4rem;
+    line-height: 1.3;
+}
+
+.subtitle {
+    font-size: 1rem;
+    opacity: 0.88;
+    font-weight: 400;
+}
+
+/* Progress bar */
+.progress-container {
+    background: var(--card-bg);
+    border-radius: var(--radius);
+    padding: 1rem 1.5rem;
+    margin-bottom: 2rem;
+    box-shadow: var(--shadow);
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.progress-label {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+    white-space: nowrap;
+}
+
+.progress-bar {
+    flex: 1;
+    height: 8px;
+    background: var(--border);
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--primary), var(--accent));
+    border-radius: 4px;
+    transition: width 0.5s ease;
+}
+
+.progress-text {
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--primary);
+    white-space: nowrap;
+}
+
+/* Sections */
+.section {
+    margin-bottom: 2rem;
+}
+
+.section-title {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--primary-dark);
+    padding: 0.6rem 0;
+    margin-bottom: 0.8rem;
+    border-bottom: 2px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+/* Expression Pairs */
+.pair {
+    background: var(--card-bg);
+    border-radius: 12px;
+    padding: 1rem 1.25rem;
+    margin-bottom: 0.6rem;
+    box-shadow: var(--shadow);
+    border-left: 4px solid var(--primary);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.pair:hover {
+    transform: translateX(4px);
+    box-shadow: var(--shadow-hover);
+}
+
+.pair .en {
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 0.2rem;
+    line-height: 1.5;
+}
+
+.pair .kr {
+    font-size: 0.92rem;
+    font-weight: 400;
+    color: var(--text-secondary);
+    line-height: 1.5;
+}
+
+/* Tip */
+.tip {
+    background: var(--tip-bg);
+    border-radius: var(--radius);
+    padding: 1.5rem;
+    border-left: 4px solid var(--tip-border);
+    margin-top: 2rem;
+}
+
+.tip-header {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--tip-text);
+    margin-bottom: 0.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+.tip-content {
+    font-size: 0.9rem;
+    color: var(--tip-text);
+    line-height: 1.8;
+}
+
+/* Navigation */
+.nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 2.5rem;
+    padding-top: 1.5rem;
+    border-top: 2px solid var(--border);
+    gap: 1rem;
+}
+
+.nav a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    color: var(--primary);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.9rem;
+    padding: 0.6rem 1.2rem;
+    border-radius: 10px;
+    background: var(--primary-light);
+    transition: all 0.2s ease;
+}
+
+.nav a:hover {
+    background: var(--primary);
+    color: #fff;
+}
+
+.nav-center a {
+    background: none;
+    color: var(--text-secondary);
+    font-weight: 500;
+}
+
+.nav-center a:hover {
+    background: var(--border);
+    color: var(--text);
+}
+
+.nav-placeholder {
+    width: 140px;
+}
+
+/* Footer */
+.footer {
+    text-align: center;
+    margin-top: 2rem;
+    padding: 1rem;
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+}
+
+/* ===== PRINT STYLES ===== */
+@media print {
+    body {
+        padding: 0;
+        background: #fff;
+        font-size: 11pt;
+        max-width: 100%;
+        color: #000;
+    }
+
+    .header {
+        background: none !important;
+        color: #000;
+        border: 2px solid #333;
+        padding: 1rem 1.5rem;
+        border-radius: 0;
+        page-break-after: avoid;
+    }
+
+    .header::before, .header::after {
+        display: none;
+    }
+
+    .phase-badge {
+        background: #eee;
+        color: #333;
+    }
+
+    .day-number {
+        color: #555;
+    }
+
+    .title {
+        font-size: 1.4rem;
+        color: #000;
+    }
+
+    .subtitle {
+        color: #444;
+    }
+
+    .progress-container {
+        display: none;
+    }
+
+    .section-title {
+        color: #000;
+        font-size: 1.1rem;
+        border-bottom-color: #999;
+    }
+
+    .pair {
+        box-shadow: none;
+        border: 1px solid #ddd;
+        border-left: 3px solid #333;
+        border-radius: 0;
+        padding: 0.5rem 0.8rem;
+        margin-bottom: 0.4rem;
+        page-break-inside: avoid;
+    }
+
+    .pair:hover {
+        transform: none;
+    }
+
+    .pair .en {
+        font-size: 10.5pt;
+        color: #000;
+    }
+
+    .pair .kr {
+        font-size: 9.5pt;
+        color: #444;
+    }
+
+    .tip {
+        border: 1px solid #ccc;
+        border-left: 3px solid #f59e0b;
+        border-radius: 0;
+        page-break-inside: avoid;
+    }
+
+    .nav, .footer {
+        display: none;
+    }
+
+    a {
+        color: #000 !important;
+        text-decoration: none !important;
+    }
+}
+
+@media print and (max-width: 210mm) {
+    .pair {
+        padding: 0.4rem 0.6rem;
+    }
+}
+</style>
+</head>
+<body>
+    <div class="header">
+        <div class="phase-badge">Phase 6 · 관용어 & 고급 표현</div>
+        <div class="day-number">Day 075 / 100</div>
+        <div class="title">Idioms for Confusion & Cluelessness</div>
+        <div class="subtitle">🎯 혼란과 무지 관련 관용어 — 도대체 무슨 일이 일어나는지 하나도 모를 때</div>
+    </div>
+
+    <div class="progress-container">
+        <span class="progress-label">진행률</span>
+        <div class="progress-bar"><div class="progress-fill" style="width: 75%"></div></div>
+        <span class="progress-text">75/100</span>
+    </div>
+
+
+        <div class="section">
+            <div class="section-title">📌 In the dark</div>
+            <div class="pair"><div class="en">I'm completely in the dark about the new management changes.</div><div class="kr">새 경영진 교체에 대해 전 완전히 어둠 속에 있어요(아무것도 몰라요).</div></div>
+            <div class="pair"><div class="en">Don't keep me in the dark. Tell me what's going on.</div><div class="kr">날 아무것도 모르게 내버려 두지 마. 무슨 일인지 말해줘.</div></div>
+
+        </div>
+
+        <div class="section">
+            <div class="section-title">📌 Over one's head</div>
+            <div class="pair"><div class="en">This advanced math is completely over my head.</div><div class="kr">이 고급 수학은 내 머리 위로 휙 날아가요 (내 수준을 벗어나서 전혀 이해 안 돼요).</div></div>
+            <div class="pair"><div class="en">I tried reading the documentation, but it was way over my head.</div><div class="kr">공식 문서를 읽어보려 했지만 내 수준을 한참 벗어나서 무슨 말인지 모르겠어.</div></div>
+
+        </div>
+
+        <div class="section">
+            <div class="section-title">📌 Wrap one's head around</div>
+            <div class="pair"><div class="en">I just can't wrap my head around this new framework.</div><div class="kr">이 새 프레임워크는 도무지 내 머리로 감싸(이해) 안을 수가 없어.</div></div>
+            <div class="pair"><div class="en">Give me a minute to wrap my head around these numbers.</div><div class="kr">이 수치들을 머리로 이해할 수 있게 1분만 시간 좀 줘.</div></div>
+
+        </div>
+
+        <div class="section">
+            <div class="section-title">📌 Lost one's train of thought</div>
+            <div class="pair"><div class="en">Wait, what was I saying? I lost my train of thought.</div><div class="kr">잠깐, 나 무슨 말 하고 있었지? 생각의 기차(흐름)를 놓쳐버렸어.</div></div>
+            <div class="pair"><div class="en">Your question completely derailed my train of thought.</div><div class="kr">네 질문 때문에 내 생각의 흐름이 완전히 탈선해버렸어(까먹었어).</div></div>
+
+        </div>
+
+
+        <div class="tip">
+            <div class="tip-header">💡 오늘의 TIP</div>
+            <div class="tip-content">"Over my head"는 상대의 농담이나 어려운 개념이 내 머리 위를 지나쳐 버려서 하나도 캐치(이해)하지 못했다는 매우 시각적이고 유용한 슬랭입니다.<br>"Train of thought"는 생각이 기차 칸처럼 줄줄이 이어지는 것을 묘사한 표현으로, 대화 중 갑자기 내가 하던 말을 까먹었을 때 원어민이 100% 쓰는 문장입니다.</div>
+        </div>
+
+
+    <div class="nav">
+        <a href="day_074.html">← Day 74</a>
+        <span class="nav-center"><a href="index.html">📋 목차</a></span>
+        <a href="day_076.html">Day 76 →</a>
+    </div>
+
+    <div class="footer">100일 영어 회화 챌린지 · Day 75</div>
+</body>
+</html>

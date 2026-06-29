@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Day 016: Sharing Updates & Progress | 100일 영어 챌린지</title>
+    <style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@400;500;600;700&display=swap');
+
+:root {
+    --primary: #4361ee;
+    --primary-dark: #3a0ca3;
+    --primary-light: #e8edff;
+    --accent: #f72585;
+    --bg: #f5f6fa;
+    --card-bg: #ffffff;
+    --text: #1a1a2e;
+    --text-secondary: #5a6178;
+    --border: #e4e7f1;
+    --shadow: 0 2px 12px rgba(67, 97, 238, 0.08);
+    --shadow-hover: 0 4px 20px rgba(67, 97, 238, 0.15);
+    --radius: 14px;
+    --tip-bg: #fffbeb;
+    --tip-border: #f59e0b;
+    --tip-text: #92400e;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Inter', 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    padding: 2rem 1rem;
+    max-width: 780px;
+    margin: 0 auto;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* Header */
+.header {
+    background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+    color: #fff;
+    padding: 2.5rem 2rem;
+    border-radius: var(--radius);
+    margin-bottom: 2rem;
+    position: relative;
+    overflow: hidden;
+}
+
+.header::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -20%;
+    width: 300px;
+    height: 300px;
+    background: rgba(255,255,255,0.06);
+    border-radius: 50%;
+}
+
+.header::after {
+    content: '';
+    position: absolute;
+    bottom: -30%;
+    left: -10%;
+    width: 200px;
+    height: 200px;
+    background: rgba(255,255,255,0.04);
+    border-radius: 50%;
+}
+
+.phase-badge {
+    display: inline-block;
+    background: rgba(255,255,255,0.18);
+    color: #fff;
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 0.3rem 0.8rem;
+    border-radius: 20px;
+    letter-spacing: 0.5px;
+    margin-bottom: 0.75rem;
+    backdrop-filter: blur(4px);
+}
+
+.day-number {
+    font-size: 0.85rem;
+    font-weight: 500;
+    opacity: 0.85;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    margin-bottom: 0.3rem;
+}
+
+.title {
+    font-size: 1.75rem;
+    font-weight: 800;
+    margin-bottom: 0.4rem;
+    line-height: 1.3;
+}
+
+.subtitle {
+    font-size: 1rem;
+    opacity: 0.88;
+    font-weight: 400;
+}
+
+/* Progress bar */
+.progress-container {
+    background: var(--card-bg);
+    border-radius: var(--radius);
+    padding: 1rem 1.5rem;
+    margin-bottom: 2rem;
+    box-shadow: var(--shadow);
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.progress-label {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+    white-space: nowrap;
+}
+
+.progress-bar {
+    flex: 1;
+    height: 8px;
+    background: var(--border);
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--primary), var(--accent));
+    border-radius: 4px;
+    transition: width 0.5s ease;
+}
+
+.progress-text {
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--primary);
+    white-space: nowrap;
+}
+
+/* Sections */
+.section {
+    margin-bottom: 2rem;
+}
+
+.section-title {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--primary-dark);
+    padding: 0.6rem 0;
+    margin-bottom: 0.8rem;
+    border-bottom: 2px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+/* Expression Pairs */
+.pair {
+    background: var(--card-bg);
+    border-radius: 12px;
+    padding: 1rem 1.25rem;
+    margin-bottom: 0.6rem;
+    box-shadow: var(--shadow);
+    border-left: 4px solid var(--primary);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.pair:hover {
+    transform: translateX(4px);
+    box-shadow: var(--shadow-hover);
+}
+
+.pair .en {
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 0.2rem;
+    line-height: 1.5;
+}
+
+.pair .kr {
+    font-size: 0.92rem;
+    font-weight: 400;
+    color: var(--text-secondary);
+    line-height: 1.5;
+}
+
+/* Tip */
+.tip {
+    background: var(--tip-bg);
+    border-radius: var(--radius);
+    padding: 1.5rem;
+    border-left: 4px solid var(--tip-border);
+    margin-top: 2rem;
+}
+
+.tip-header {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--tip-text);
+    margin-bottom: 0.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+.tip-content {
+    font-size: 0.9rem;
+    color: var(--tip-text);
+    line-height: 1.8;
+}
+
+/* Navigation */
+.nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 2.5rem;
+    padding-top: 1.5rem;
+    border-top: 2px solid var(--border);
+    gap: 1rem;
+}
+
+.nav a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    color: var(--primary);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.9rem;
+    padding: 0.6rem 1.2rem;
+    border-radius: 10px;
+    background: var(--primary-light);
+    transition: all 0.2s ease;
+}
+
+.nav a:hover {
+    background: var(--primary);
+    color: #fff;
+}
+
+.nav-center a {
+    background: none;
+    color: var(--text-secondary);
+    font-weight: 500;
+}
+
+.nav-center a:hover {
+    background: var(--border);
+    color: var(--text);
+}
+
+.nav-placeholder {
+    width: 140px;
+}
+
+/* Footer */
+.footer {
+    text-align: center;
+    margin-top: 2rem;
+    padding: 1rem;
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+}
+
+/* ===== PRINT STYLES ===== */
+@media print {
+    body {
+        padding: 0;
+        background: #fff;
+        font-size: 11pt;
+        max-width: 100%;
+        color: #000;
+    }
+
+    .header {
+        background: none !important;
+        color: #000;
+        border: 2px solid #333;
+        padding: 1rem 1.5rem;
+        border-radius: 0;
+        page-break-after: avoid;
+    }
+
+    .header::before, .header::after {
+        display: none;
+    }
+
+    .phase-badge {
+        background: #eee;
+        color: #333;
+    }
+
+    .day-number {
+        color: #555;
+    }
+
+    .title {
+        font-size: 1.4rem;
+        color: #000;
+    }
+
+    .subtitle {
+        color: #444;
+    }
+
+    .progress-container {
+        display: none;
+    }
+
+    .section-title {
+        color: #000;
+        font-size: 1.1rem;
+        border-bottom-color: #999;
+    }
+
+    .pair {
+        box-shadow: none;
+        border: 1px solid #ddd;
+        border-left: 3px solid #333;
+        border-radius: 0;
+        padding: 0.5rem 0.8rem;
+        margin-bottom: 0.4rem;
+        page-break-inside: avoid;
+    }
+
+    .pair:hover {
+        transform: none;
+    }
+
+    .pair .en {
+        font-size: 10.5pt;
+        color: #000;
+    }
+
+    .pair .kr {
+        font-size: 9.5pt;
+        color: #444;
+    }
+
+    .tip {
+        border: 1px solid #ccc;
+        border-left: 3px solid #f59e0b;
+        border-radius: 0;
+        page-break-inside: avoid;
+    }
+
+    .nav, .footer {
+        display: none;
+    }
+
+    a {
+        color: #000 !important;
+        text-decoration: none !important;
+    }
+}
+
+@media print and (max-width: 210mm) {
+    .pair {
+        padding: 0.4rem 0.6rem;
+    }
+}
+</style>
+</head>
+<body>
+    <div class="header">
+        <div class="phase-badge">Phase 2 · 직장 기본 회화</div>
+        <div class="day-number">Day 016 / 100</div>
+        <div class="title">Sharing Updates & Progress</div>
+        <div class="subtitle">🎯 진행 상황 공유하기 — 현재 업무 상태를 명확히 보고하는 기술</div>
+    </div>
+
+    <div class="progress-container">
+        <span class="progress-label">진행률</span>
+        <div class="progress-bar"><div class="progress-fill" style="width: 16%"></div></div>
+        <span class="progress-text">16/100</span>
+    </div>
+
+
+        <div class="section">
+            <div class="section-title">📌 진척 상황 보고 (순조로움)</div>
+            <div class="pair"><div class="en">Everything is on track.</div><div class="kr">모든 것이 순조롭게 진행 중입니다.</div></div>
+            <div class="pair"><div class="en">We are ahead of schedule.</div><div class="kr">우리는 일정보다 앞서 있습니다.</div></div>
+            <div class="pair"><div class="en">I'm almost done with the first phase.</div><div class="kr">첫 번째 단계를 거의 다 끝냈습니다.</div></div>
+            <div class="pair"><div class="en">Things are moving along nicely.</div><div class="kr">일이 잘 진행되고 있습니다.</div></div>
+            <div class="pair"><div class="en">I've made good progress on the backend integration.</div><div class="kr">백엔드 통합 작업에 진전이 많이 있었습니다.</div></div>
+            <div class="pair"><div class="en">We just hit a major milestone today.</div><div class="kr">오늘 주요 마일스톤을 하나 달성했습니다.</div></div>
+
+        </div>
+
+        <div class="section">
+            <div class="section-title">📌 지연 및 문제 보고</div>
+            <div class="pair"><div class="en">We're running a bit behind schedule.</div><div class="kr">일정이 조금 지연되고 있습니다.</div></div>
+            <div class="pair"><div class="en">I've hit a roadblock with the API.</div><div class="kr">API 쪽에 장애물(문제)을 만났습니다.</div></div>
+            <div class="pair"><div class="en">This is taking longer than expected.</div><div class="kr">이게 예상보다 오래 걸리네요.</div></div>
+            <div class="pair"><div class="en">We might need to push the deadline back.</div><div class="kr">마감일을 미뤄야 할지도 모르겠습니다.</div></div>
+            <div class="pair"><div class="en">I'm currently blocked by the design team.</div><div class="kr">현재 디자인 팀 쪽에 막혀(대기 중) 있습니다.</div></div>
+            <div class="pair"><div class="en">There's a slight hiccup in the deployment process.</div><div class="kr">배포 과정에 약간의 문제(딸꾹질)가 있습니다.</div></div>
+
+        </div>
+
+        <div class="section">
+            <div class="section-title">📌 향후 계획 (Next steps)</div>
+            <div class="pair"><div class="en">Next, I'll be working on...</div><div class="kr">다음으로는 ...를 작업할 예정입니다.</div></div>
+            <div class="pair"><div class="en">My top priority for this week is...</div><div class="kr">이번 주 제 최우선 과제는 ...입니다.</div></div>
+            <div class="pair"><div class="en">I expect to have this wrapped up by Friday.</div><div class="kr">금요일까지는 마무리될 것으로 예상합니다.</div></div>
+            <div class="pair"><div class="en">I'll keep you posted on any updates.</div><div class="kr">업데이트가 생기면 계속 알려드리겠습니다.</div></div>
+
+        </div>
+
+        <div class="section">
+            <div class="section-title">📌 다른 사람 진행 상황 묻기</div>
+            <div class="pair"><div class="en">Can you give us a quick status update?</div><div class="kr">현재 진행 상황 좀 짧게 알려주시겠어요?</div></div>
+            <div class="pair"><div class="en">Where do we stand on the new feature?</div><div class="kr">새 기능은 현재 어떤 상황(입장)인가요?</div></div>
+            <div class="pair"><div class="en">How are things coming along with the testing?</div><div class="kr">테스트는 어떻게 되어가고 있나요?</div></div>
+
+        </div>
+
+
+        <div class="tip">
+            <div class="tip-header">💡 오늘의 TIP</div>
+            <div class="tip-content">"Hiccup"은 원래 딸꾹질이라는 뜻이지만, 비즈니스에서는 "사소한/일시적인 문제"를 뜻하는 귀엽고 유용한 단어입니다.<br>"Blocked by ~"는 내 잘못이 아니라 다른 팀/사람 때문에 일을 진행하지 못하고 있음을 명확히 할 때 씁니다.</div>
+        </div>
+
+
+    <div class="nav">
+        <a href="day_015.html">← Day 15</a>
+        <span class="nav-center"><a href="index.html">📋 목차</a></span>
+        <a href="day_017.html">Day 17 →</a>
+    </div>
+
+    <div class="footer">100일 영어 회화 챌린지 · Day 16</div>
+</body>
+</html>

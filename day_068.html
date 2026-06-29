@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Day 068: Saying Goodbye & Farewell | 100일 영어 챌린지</title>
+    <style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@400;500;600;700&display=swap');
+
+:root {
+    --primary: #4361ee;
+    --primary-dark: #3a0ca3;
+    --primary-light: #e8edff;
+    --accent: #f72585;
+    --bg: #f5f6fa;
+    --card-bg: #ffffff;
+    --text: #1a1a2e;
+    --text-secondary: #5a6178;
+    --border: #e4e7f1;
+    --shadow: 0 2px 12px rgba(67, 97, 238, 0.08);
+    --shadow-hover: 0 4px 20px rgba(67, 97, 238, 0.15);
+    --radius: 14px;
+    --tip-bg: #fffbeb;
+    --tip-border: #f59e0b;
+    --tip-text: #92400e;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Inter', 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    padding: 2rem 1rem;
+    max-width: 780px;
+    margin: 0 auto;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* Header */
+.header {
+    background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+    color: #fff;
+    padding: 2.5rem 2rem;
+    border-radius: var(--radius);
+    margin-bottom: 2rem;
+    position: relative;
+    overflow: hidden;
+}
+
+.header::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -20%;
+    width: 300px;
+    height: 300px;
+    background: rgba(255,255,255,0.06);
+    border-radius: 50%;
+}
+
+.header::after {
+    content: '';
+    position: absolute;
+    bottom: -30%;
+    left: -10%;
+    width: 200px;
+    height: 200px;
+    background: rgba(255,255,255,0.04);
+    border-radius: 50%;
+}
+
+.phase-badge {
+    display: inline-block;
+    background: rgba(255,255,255,0.18);
+    color: #fff;
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 0.3rem 0.8rem;
+    border-radius: 20px;
+    letter-spacing: 0.5px;
+    margin-bottom: 0.75rem;
+    backdrop-filter: blur(4px);
+}
+
+.day-number {
+    font-size: 0.85rem;
+    font-weight: 500;
+    opacity: 0.85;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    margin-bottom: 0.3rem;
+}
+
+.title {
+    font-size: 1.75rem;
+    font-weight: 800;
+    margin-bottom: 0.4rem;
+    line-height: 1.3;
+}
+
+.subtitle {
+    font-size: 1rem;
+    opacity: 0.88;
+    font-weight: 400;
+}
+
+/* Progress bar */
+.progress-container {
+    background: var(--card-bg);
+    border-radius: var(--radius);
+    padding: 1rem 1.5rem;
+    margin-bottom: 2rem;
+    box-shadow: var(--shadow);
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.progress-label {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+    white-space: nowrap;
+}
+
+.progress-bar {
+    flex: 1;
+    height: 8px;
+    background: var(--border);
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--primary), var(--accent));
+    border-radius: 4px;
+    transition: width 0.5s ease;
+}
+
+.progress-text {
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--primary);
+    white-space: nowrap;
+}
+
+/* Sections */
+.section {
+    margin-bottom: 2rem;
+}
+
+.section-title {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--primary-dark);
+    padding: 0.6rem 0;
+    margin-bottom: 0.8rem;
+    border-bottom: 2px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+/* Expression Pairs */
+.pair {
+    background: var(--card-bg);
+    border-radius: 12px;
+    padding: 1rem 1.25rem;
+    margin-bottom: 0.6rem;
+    box-shadow: var(--shadow);
+    border-left: 4px solid var(--primary);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.pair:hover {
+    transform: translateX(4px);
+    box-shadow: var(--shadow-hover);
+}
+
+.pair .en {
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 0.2rem;
+    line-height: 1.5;
+}
+
+.pair .kr {
+    font-size: 0.92rem;
+    font-weight: 400;
+    color: var(--text-secondary);
+    line-height: 1.5;
+}
+
+/* Tip */
+.tip {
+    background: var(--tip-bg);
+    border-radius: var(--radius);
+    padding: 1.5rem;
+    border-left: 4px solid var(--tip-border);
+    margin-top: 2rem;
+}
+
+.tip-header {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--tip-text);
+    margin-bottom: 0.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+.tip-content {
+    font-size: 0.9rem;
+    color: var(--tip-text);
+    line-height: 1.8;
+}
+
+/* Navigation */
+.nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 2.5rem;
+    padding-top: 1.5rem;
+    border-top: 2px solid var(--border);
+    gap: 1rem;
+}
+
+.nav a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    color: var(--primary);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.9rem;
+    padding: 0.6rem 1.2rem;
+    border-radius: 10px;
+    background: var(--primary-light);
+    transition: all 0.2s ease;
+}
+
+.nav a:hover {
+    background: var(--primary);
+    color: #fff;
+}
+
+.nav-center a {
+    background: none;
+    color: var(--text-secondary);
+    font-weight: 500;
+}
+
+.nav-center a:hover {
+    background: var(--border);
+    color: var(--text);
+}
+
+.nav-placeholder {
+    width: 140px;
+}
+
+/* Footer */
+.footer {
+    text-align: center;
+    margin-top: 2rem;
+    padding: 1rem;
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+}
+
+/* ===== PRINT STYLES ===== */
+@media print {
+    body {
+        padding: 0;
+        background: #fff;
+        font-size: 11pt;
+        max-width: 100%;
+        color: #000;
+    }
+
+    .header {
+        background: none !important;
+        color: #000;
+        border: 2px solid #333;
+        padding: 1rem 1.5rem;
+        border-radius: 0;
+        page-break-after: avoid;
+    }
+
+    .header::before, .header::after {
+        display: none;
+    }
+
+    .phase-badge {
+        background: #eee;
+        color: #333;
+    }
+
+    .day-number {
+        color: #555;
+    }
+
+    .title {
+        font-size: 1.4rem;
+        color: #000;
+    }
+
+    .subtitle {
+        color: #444;
+    }
+
+    .progress-container {
+        display: none;
+    }
+
+    .section-title {
+        color: #000;
+        font-size: 1.1rem;
+        border-bottom-color: #999;
+    }
+
+    .pair {
+        box-shadow: none;
+        border: 1px solid #ddd;
+        border-left: 3px solid #333;
+        border-radius: 0;
+        padding: 0.5rem 0.8rem;
+        margin-bottom: 0.4rem;
+        page-break-inside: avoid;
+    }
+
+    .pair:hover {
+        transform: none;
+    }
+
+    .pair .en {
+        font-size: 10.5pt;
+        color: #000;
+    }
+
+    .pair .kr {
+        font-size: 9.5pt;
+        color: #444;
+    }
+
+    .tip {
+        border: 1px solid #ccc;
+        border-left: 3px solid #f59e0b;
+        border-radius: 0;
+        page-break-inside: avoid;
+    }
+
+    .nav, .footer {
+        display: none;
+    }
+
+    a {
+        color: #000 !important;
+        text-decoration: none !important;
+    }
+}
+
+@media print and (max-width: 210mm) {
+    .pair {
+        padding: 0.4rem 0.6rem;
+    }
+}
+</style>
+</head>
+<body>
+    <div class="header">
+        <div class="phase-badge">Phase 5 · 소셜 & 관계 구축</div>
+        <div class="day-number">Day 068 / 100</div>
+        <div class="title">Saying Goodbye & Farewell</div>
+        <div class="subtitle">🎯 퇴사자 및 친구와의 작별 인사 — 정든 동료가 떠날 때 아쉬움을 전하는 굿바이</div>
+    </div>
+
+    <div class="progress-container">
+        <span class="progress-label">진행률</span>
+        <div class="progress-bar"><div class="progress-fill" style="width: 68%"></div></div>
+        <span class="progress-text">68/100</span>
+    </div>
+
+
+        <div class="section">
+            <div class="section-title">📌 동료의 퇴사/이직 소식에</div>
+            <div class="pair"><div class="en">I heard you're leaving the company. Is it true?</div><div class="kr">회사 떠나신다고 들었어요. 진짜인가요?</div></div>
+            <div class="pair"><div class="en">I'm so bummed you're leaving, but I'm really happy for you.</div><div class="kr">떠나신다니 너무 아쉽지만(bummed), 당신을 위해선 정말 기뻐요.</div></div>
+            <div class="pair"><div class="en">You are going to be sorely missed around here.</div><div class="kr">여기서 당신 빈자리가 엄청나게(뼈저리게) 느껴질 거예요.</div></div>
+            <div class="pair"><div class="en">The office won't be the same without you.</div><div class="kr">당신 없이는 사무실이 예전 같지 않을 거예요.</div></div>
+            <div class="pair"><div class="en">Where are you headed next, if you don't mind me asking?</div><div class="kr">실례가 안 된다면, 다음은 어디로 가시나요 (이직하시나요)?</div></div>
+
+        </div>
+
+        <div class="section">
+            <div class="section-title">📌 작별 파티 및 카드 멘트 (Farewell Wishes)</div>
+            <div class="pair"><div class="en">Wishing you the absolute best in your next adventure.</div><div class="kr">당신의 다음 모험에 절대적인 행운이 깃들길 빕니다.</div></div>
+            <div class="pair"><div class="en">Thank you for being such an amazing mentor to me.</div><div class="kr">제게 그토록 멋진 멘토가 되어주셔서 감사합니다.</div></div>
+            <div class="pair"><div class="en">Your new team is incredibly lucky to have you.</div><div class="kr">당신의 새 팀은 당신을 얻다니 엄청난 행운이네요.</div></div>
+            <div class="pair"><div class="en">I'll always cherish the late-night coding sessions we had.</div><div class="kr">우리가 함께했던 심야 코딩 세션들을 항상 소중히 간직할게요.</div></div>
+            <div class="pair"><div class="en">Don't be a stranger! Keep in touch.</div><div class="kr">남처럼 멀어지지 마요! 계속 연락하고 지내요.</div></div>
+
+        </div>
+
+        <div class="section">
+            <div class="section-title">📌 떠나는 사람의 인사</div>
+            <div class="pair"><div class="en">It's been an absolute privilege working with all of you.</div><div class="kr">여러분 모두와 함께 일할 수 있어서 정말 특권이자 영광이었습니다.</div></div>
+            <div class="pair"><div class="en">I've learned so much from everyone in this room.</div><div class="kr">여기 계신 모든 분께 정말 많은 것을 배웠습니다.</div></div>
+            <div class="pair"><div class="en">This was one of the hardest decisions I've had to make.</div><div class="kr">이건 제가 내려야 했던 결정 중 가장 힘든 것 중 하나였습니다.</div></div>
+            <div class="pair"><div class="en">Let's connect on LinkedIn. My door is always open.</div><div class="kr">링크드인으로 계속 연결해요. 제 문은 언제든 열려 있습니다.</div></div>
+
+        </div>
+
+
+        <div class="tip">
+            <div class="tip-header">💡 오늘의 TIP</div>
+            <div class="tip-content">"Don't be a stranger"는 직역하면 낯선 사람이 되지 말라는 뜻으로, 회사를 떠나더라도 연락 뚝 끊지 말고 친하게 지내자는 서양식 최고의 다정한 작별 인사입니다.<br>"Sorely missed" (몹시 그리울 것이다)는 송별회 롤링 페이퍼나 이메일에 가장 많이 등장하는 품격 있는 아쉬움의 표현입니다.</div>
+        </div>
+
+
+    <div class="nav">
+        <a href="day_067.html">← Day 67</a>
+        <span class="nav-center"><a href="index.html">📋 목차</a></span>
+        <a href="day_069.html">Day 69 →</a>
+    </div>
+
+    <div class="footer">100일 영어 회화 챌린지 · Day 68</div>
+</body>
+</html>

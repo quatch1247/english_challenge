@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Day 098: Discussing the Future of Tech | 100일 영어 챌린지</title>
+    <style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@400;500;600;700&display=swap');
+
+:root {
+    --primary: #4361ee;
+    --primary-dark: #3a0ca3;
+    --primary-light: #e8edff;
+    --accent: #f72585;
+    --bg: #f5f6fa;
+    --card-bg: #ffffff;
+    --text: #1a1a2e;
+    --text-secondary: #5a6178;
+    --border: #e4e7f1;
+    --shadow: 0 2px 12px rgba(67, 97, 238, 0.08);
+    --shadow-hover: 0 4px 20px rgba(67, 97, 238, 0.15);
+    --radius: 14px;
+    --tip-bg: #fffbeb;
+    --tip-border: #f59e0b;
+    --tip-text: #92400e;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Inter', 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    padding: 2rem 1rem;
+    max-width: 780px;
+    margin: 0 auto;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* Header */
+.header {
+    background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+    color: #fff;
+    padding: 2.5rem 2rem;
+    border-radius: var(--radius);
+    margin-bottom: 2rem;
+    position: relative;
+    overflow: hidden;
+}
+
+.header::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -20%;
+    width: 300px;
+    height: 300px;
+    background: rgba(255,255,255,0.06);
+    border-radius: 50%;
+}
+
+.header::after {
+    content: '';
+    position: absolute;
+    bottom: -30%;
+    left: -10%;
+    width: 200px;
+    height: 200px;
+    background: rgba(255,255,255,0.04);
+    border-radius: 50%;
+}
+
+.phase-badge {
+    display: inline-block;
+    background: rgba(255,255,255,0.18);
+    color: #fff;
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 0.3rem 0.8rem;
+    border-radius: 20px;
+    letter-spacing: 0.5px;
+    margin-bottom: 0.75rem;
+    backdrop-filter: blur(4px);
+}
+
+.day-number {
+    font-size: 0.85rem;
+    font-weight: 500;
+    opacity: 0.85;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    margin-bottom: 0.3rem;
+}
+
+.title {
+    font-size: 1.75rem;
+    font-weight: 800;
+    margin-bottom: 0.4rem;
+    line-height: 1.3;
+}
+
+.subtitle {
+    font-size: 1rem;
+    opacity: 0.88;
+    font-weight: 400;
+}
+
+/* Progress bar */
+.progress-container {
+    background: var(--card-bg);
+    border-radius: var(--radius);
+    padding: 1rem 1.5rem;
+    margin-bottom: 2rem;
+    box-shadow: var(--shadow);
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.progress-label {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+    white-space: nowrap;
+}
+
+.progress-bar {
+    flex: 1;
+    height: 8px;
+    background: var(--border);
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--primary), var(--accent));
+    border-radius: 4px;
+    transition: width 0.5s ease;
+}
+
+.progress-text {
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--primary);
+    white-space: nowrap;
+}
+
+/* Sections */
+.section {
+    margin-bottom: 2rem;
+}
+
+.section-title {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--primary-dark);
+    padding: 0.6rem 0;
+    margin-bottom: 0.8rem;
+    border-bottom: 2px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+/* Expression Pairs */
+.pair {
+    background: var(--card-bg);
+    border-radius: 12px;
+    padding: 1rem 1.25rem;
+    margin-bottom: 0.6rem;
+    box-shadow: var(--shadow);
+    border-left: 4px solid var(--primary);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.pair:hover {
+    transform: translateX(4px);
+    box-shadow: var(--shadow-hover);
+}
+
+.pair .en {
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 0.2rem;
+    line-height: 1.5;
+}
+
+.pair .kr {
+    font-size: 0.92rem;
+    font-weight: 400;
+    color: var(--text-secondary);
+    line-height: 1.5;
+}
+
+/* Tip */
+.tip {
+    background: var(--tip-bg);
+    border-radius: var(--radius);
+    padding: 1.5rem;
+    border-left: 4px solid var(--tip-border);
+    margin-top: 2rem;
+}
+
+.tip-header {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--tip-text);
+    margin-bottom: 0.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+.tip-content {
+    font-size: 0.9rem;
+    color: var(--tip-text);
+    line-height: 1.8;
+}
+
+/* Navigation */
+.nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 2.5rem;
+    padding-top: 1.5rem;
+    border-top: 2px solid var(--border);
+    gap: 1rem;
+}
+
+.nav a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    color: var(--primary);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.9rem;
+    padding: 0.6rem 1.2rem;
+    border-radius: 10px;
+    background: var(--primary-light);
+    transition: all 0.2s ease;
+}
+
+.nav a:hover {
+    background: var(--primary);
+    color: #fff;
+}
+
+.nav-center a {
+    background: none;
+    color: var(--text-secondary);
+    font-weight: 500;
+}
+
+.nav-center a:hover {
+    background: var(--border);
+    color: var(--text);
+}
+
+.nav-placeholder {
+    width: 140px;
+}
+
+/* Footer */
+.footer {
+    text-align: center;
+    margin-top: 2rem;
+    padding: 1rem;
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+}
+
+/* ===== PRINT STYLES ===== */
+@media print {
+    body {
+        padding: 0;
+        background: #fff;
+        font-size: 11pt;
+        max-width: 100%;
+        color: #000;
+    }
+
+    .header {
+        background: none !important;
+        color: #000;
+        border: 2px solid #333;
+        padding: 1rem 1.5rem;
+        border-radius: 0;
+        page-break-after: avoid;
+    }
+
+    .header::before, .header::after {
+        display: none;
+    }
+
+    .phase-badge {
+        background: #eee;
+        color: #333;
+    }
+
+    .day-number {
+        color: #555;
+    }
+
+    .title {
+        font-size: 1.4rem;
+        color: #000;
+    }
+
+    .subtitle {
+        color: #444;
+    }
+
+    .progress-container {
+        display: none;
+    }
+
+    .section-title {
+        color: #000;
+        font-size: 1.1rem;
+        border-bottom-color: #999;
+    }
+
+    .pair {
+        box-shadow: none;
+        border: 1px solid #ddd;
+        border-left: 3px solid #333;
+        border-radius: 0;
+        padding: 0.5rem 0.8rem;
+        margin-bottom: 0.4rem;
+        page-break-inside: avoid;
+    }
+
+    .pair:hover {
+        transform: none;
+    }
+
+    .pair .en {
+        font-size: 10.5pt;
+        color: #000;
+    }
+
+    .pair .kr {
+        font-size: 9.5pt;
+        color: #444;
+    }
+
+    .tip {
+        border: 1px solid #ccc;
+        border-left: 3px solid #f59e0b;
+        border-radius: 0;
+        page-break-inside: avoid;
+    }
+
+    .nav, .footer {
+        display: none;
+    }
+
+    a {
+        color: #000 !important;
+        text-decoration: none !important;
+    }
+}
+
+@media print and (max-width: 210mm) {
+    .pair {
+        padding: 0.4rem 0.6rem;
+    }
+}
+</style>
+</head>
+<body>
+    <div class="header">
+        <div class="phase-badge">Phase 7 · 실전 시나리오 & 마스터리</div>
+        <div class="day-number">Day 098 / 100</div>
+        <div class="title">Discussing the Future of Tech</div>
+        <div class="subtitle">🎯 테크의 미래 비전 토론 — AGI, 양자 컴퓨터 등 미래 기술을 영어로 논하기</div>
+    </div>
+
+    <div class="progress-container">
+        <span class="progress-label">진행률</span>
+        <div class="progress-bar"><div class="progress-fill" style="width: 98%"></div></div>
+        <span class="progress-text">98/100</span>
+    </div>
+
+
+        <div class="section">
+            <div class="section-title">📌 AGI와 AI의 발전</div>
+            <div class="pair"><div class="en">How far away do you think we are from true AGI (Artificial General Intelligence)?</div><div class="kr">우리가 진정한 범용 인공지능(AGI)으로부터 얼마나 멀리 떨어져 있다고 생각하시나요?</div></div>
+            <div class="pair"><div class="en">I think the pace of AI innovation is both exciting and terrifying.</div><div class="kr">AI 혁신의 속도는 흥분되면서도 동시에 공포스럽다고 생각합니다.</div></div>
+            <div class="pair"><div class="en">It's going to completely disrupt the knowledge worker industry.</div><div class="kr">이것은 지식 노동자 산업을 완전히 붕괴(파괴적 혁신)시킬 것입니다.</div></div>
+            <div class="pair"><div class="en">Will AI replace programmers, or just make them 10x faster?</div><div class="kr">AI가 프로그래머를 대체할까요, 아니면 단지 10배 더 빠르게 만들어 줄까요?</div></div>
+
+        </div>
+
+        <div class="section">
+            <div class="section-title">📌 Web3, 블록체인, 메타버스</div>
+            <div class="pair"><div class="en">The hype around the metaverse seems to have died down a bit.</div><div class="kr">메타버스를 둘러싼 과대광고(거품)가 좀 가라앉은(죽은) 것 같네요.</div></div>
+            <div class="pair"><div class="en">I'm still bullish on the underlying blockchain technology.</div><div class="kr">저는 여전히 근간이 되는 블록체인 기술에 대해서는 낙관적(상승장 예상)입니다.</div></div>
+            <div class="pair"><div class="en">Decentralization is going to be crucial for data privacy.</div><div class="kr">탈중앙화는 데이터 프라이버시를 위해 대단히 중요해질 것입니다.</div></div>
+
+        </div>
+
+        <div class="section">
+            <div class="section-title">📌 기술의 윤리적 문제 (Ethics)</div>
+            <div class="pair"><div class="en">We need to think seriously about AI alignment and safety.</div><div class="kr">우리는 AI 정렬(인간의 의도와 일치시키는 것)과 안전에 대해 진지하게 고민해야 합니다.</div></div>
+            <div class="pair"><div class="en">Bias in training data is a massive unsolved problem.</div><div class="kr">학습 데이터의 편향(Bias) 문제는 여전히 풀리지 않은 거대한 숙제입니다.</div></div>
+            <div class="pair"><div class="en">Who owns the copyright when an AI generates the code?</div><div class="kr">AI가 코드를 생성했을 때 저작권은 누구에게 있는 걸까요?</div></div>
+
+        </div>
+
+
+        <div class="tip">
+            <div class="tip-header">💡 오늘의 TIP</div>
+            <div class="tip-content">"Disrupt"는 원래 방해하고 붕괴시킨다는 뜻이지만, 실리콘밸리에서는 기존의 낡은 시장을 기술로 완전히 뒤엎어버리는 "파괴적 혁신"을 뜻하는 매우 긍정적인 단어입니다.<br>"Bullish"는 소가 뿔을 위로 들이받는 모습에서 유래한 주식 용어로, 특정 기술이나 시장의 미래를 "낙관적으로(성장할 것으로) 본다"는 뜻입니다.</div>
+        </div>
+
+
+    <div class="nav">
+        <a href="day_097.html">← Day 97</a>
+        <span class="nav-center"><a href="index.html">📋 목차</a></span>
+        <a href="day_099.html">Day 99 →</a>
+    </div>
+
+    <div class="footer">100일 영어 회화 챌린지 · Day 98</div>
+</body>
+</html>

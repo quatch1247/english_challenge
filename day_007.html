@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Day 007: Asking for Help & Favors | 100일 영어 챌린지</title>
+    <style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@400;500;600;700&display=swap');
+
+:root {
+    --primary: #4361ee;
+    --primary-dark: #3a0ca3;
+    --primary-light: #e8edff;
+    --accent: #f72585;
+    --bg: #f5f6fa;
+    --card-bg: #ffffff;
+    --text: #1a1a2e;
+    --text-secondary: #5a6178;
+    --border: #e4e7f1;
+    --shadow: 0 2px 12px rgba(67, 97, 238, 0.08);
+    --shadow-hover: 0 4px 20px rgba(67, 97, 238, 0.15);
+    --radius: 14px;
+    --tip-bg: #fffbeb;
+    --tip-border: #f59e0b;
+    --tip-text: #92400e;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Inter', 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    padding: 2rem 1rem;
+    max-width: 780px;
+    margin: 0 auto;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* Header */
+.header {
+    background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+    color: #fff;
+    padding: 2.5rem 2rem;
+    border-radius: var(--radius);
+    margin-bottom: 2rem;
+    position: relative;
+    overflow: hidden;
+}
+
+.header::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -20%;
+    width: 300px;
+    height: 300px;
+    background: rgba(255,255,255,0.06);
+    border-radius: 50%;
+}
+
+.header::after {
+    content: '';
+    position: absolute;
+    bottom: -30%;
+    left: -10%;
+    width: 200px;
+    height: 200px;
+    background: rgba(255,255,255,0.04);
+    border-radius: 50%;
+}
+
+.phase-badge {
+    display: inline-block;
+    background: rgba(255,255,255,0.18);
+    color: #fff;
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 0.3rem 0.8rem;
+    border-radius: 20px;
+    letter-spacing: 0.5px;
+    margin-bottom: 0.75rem;
+    backdrop-filter: blur(4px);
+}
+
+.day-number {
+    font-size: 0.85rem;
+    font-weight: 500;
+    opacity: 0.85;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    margin-bottom: 0.3rem;
+}
+
+.title {
+    font-size: 1.75rem;
+    font-weight: 800;
+    margin-bottom: 0.4rem;
+    line-height: 1.3;
+}
+
+.subtitle {
+    font-size: 1rem;
+    opacity: 0.88;
+    font-weight: 400;
+}
+
+/* Progress bar */
+.progress-container {
+    background: var(--card-bg);
+    border-radius: var(--radius);
+    padding: 1rem 1.5rem;
+    margin-bottom: 2rem;
+    box-shadow: var(--shadow);
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.progress-label {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+    white-space: nowrap;
+}
+
+.progress-bar {
+    flex: 1;
+    height: 8px;
+    background: var(--border);
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--primary), var(--accent));
+    border-radius: 4px;
+    transition: width 0.5s ease;
+}
+
+.progress-text {
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--primary);
+    white-space: nowrap;
+}
+
+/* Sections */
+.section {
+    margin-bottom: 2rem;
+}
+
+.section-title {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--primary-dark);
+    padding: 0.6rem 0;
+    margin-bottom: 0.8rem;
+    border-bottom: 2px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+/* Expression Pairs */
+.pair {
+    background: var(--card-bg);
+    border-radius: 12px;
+    padding: 1rem 1.25rem;
+    margin-bottom: 0.6rem;
+    box-shadow: var(--shadow);
+    border-left: 4px solid var(--primary);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.pair:hover {
+    transform: translateX(4px);
+    box-shadow: var(--shadow-hover);
+}
+
+.pair .en {
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 0.2rem;
+    line-height: 1.5;
+}
+
+.pair .kr {
+    font-size: 0.92rem;
+    font-weight: 400;
+    color: var(--text-secondary);
+    line-height: 1.5;
+}
+
+/* Tip */
+.tip {
+    background: var(--tip-bg);
+    border-radius: var(--radius);
+    padding: 1.5rem;
+    border-left: 4px solid var(--tip-border);
+    margin-top: 2rem;
+}
+
+.tip-header {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--tip-text);
+    margin-bottom: 0.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+.tip-content {
+    font-size: 0.9rem;
+    color: var(--tip-text);
+    line-height: 1.8;
+}
+
+/* Navigation */
+.nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 2.5rem;
+    padding-top: 1.5rem;
+    border-top: 2px solid var(--border);
+    gap: 1rem;
+}
+
+.nav a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    color: var(--primary);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.9rem;
+    padding: 0.6rem 1.2rem;
+    border-radius: 10px;
+    background: var(--primary-light);
+    transition: all 0.2s ease;
+}
+
+.nav a:hover {
+    background: var(--primary);
+    color: #fff;
+}
+
+.nav-center a {
+    background: none;
+    color: var(--text-secondary);
+    font-weight: 500;
+}
+
+.nav-center a:hover {
+    background: var(--border);
+    color: var(--text);
+}
+
+.nav-placeholder {
+    width: 140px;
+}
+
+/* Footer */
+.footer {
+    text-align: center;
+    margin-top: 2rem;
+    padding: 1rem;
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+}
+
+/* ===== PRINT STYLES ===== */
+@media print {
+    body {
+        padding: 0;
+        background: #fff;
+        font-size: 11pt;
+        max-width: 100%;
+        color: #000;
+    }
+
+    .header {
+        background: none !important;
+        color: #000;
+        border: 2px solid #333;
+        padding: 1rem 1.5rem;
+        border-radius: 0;
+        page-break-after: avoid;
+    }
+
+    .header::before, .header::after {
+        display: none;
+    }
+
+    .phase-badge {
+        background: #eee;
+        color: #333;
+    }
+
+    .day-number {
+        color: #555;
+    }
+
+    .title {
+        font-size: 1.4rem;
+        color: #000;
+    }
+
+    .subtitle {
+        color: #444;
+    }
+
+    .progress-container {
+        display: none;
+    }
+
+    .section-title {
+        color: #000;
+        font-size: 1.1rem;
+        border-bottom-color: #999;
+    }
+
+    .pair {
+        box-shadow: none;
+        border: 1px solid #ddd;
+        border-left: 3px solid #333;
+        border-radius: 0;
+        padding: 0.5rem 0.8rem;
+        margin-bottom: 0.4rem;
+        page-break-inside: avoid;
+    }
+
+    .pair:hover {
+        transform: none;
+    }
+
+    .pair .en {
+        font-size: 10.5pt;
+        color: #000;
+    }
+
+    .pair .kr {
+        font-size: 9.5pt;
+        color: #444;
+    }
+
+    .tip {
+        border: 1px solid #ccc;
+        border-left: 3px solid #f59e0b;
+        border-radius: 0;
+        page-break-inside: avoid;
+    }
+
+    .nav, .footer {
+        display: none;
+    }
+
+    a {
+        color: #000 !important;
+        text-decoration: none !important;
+    }
+}
+
+@media print and (max-width: 210mm) {
+    .pair {
+        padding: 0.4rem 0.6rem;
+    }
+}
+</style>
+</head>
+<body>
+    <div class="header">
+        <div class="phase-badge">Phase 1 · 기초 일상 회화</div>
+        <div class="day-number">Day 007 / 100</div>
+        <div class="title">Asking for Help & Favors</div>
+        <div class="subtitle">🎯 도움과 부탁 요청하기 — 정중하고 자연스럽게 상대방에게 부탁하기</div>
+    </div>
+
+    <div class="progress-container">
+        <span class="progress-label">진행률</span>
+        <div class="progress-bar"><div class="progress-fill" style="width: 7%"></div></div>
+        <span class="progress-text">7/100</span>
+    </div>
+
+
+        <div class="section">
+            <div class="section-title">📌 동료/상사에게 정중한 부탁 (Formal)</div>
+            <div class="pair"><div class="en">Would you mind helping me with this report?</div><div class="kr">이 보고서 작성하는 것 좀 도와주실 수 있을까요?</div></div>
+            <div class="pair"><div class="en">Could you do me a huge favor?</div><div class="kr">큰 부탁 하나 드려도 될까요?</div></div>
+            <div class="pair"><div class="en">I was wondering if you had some time to review my code.</div><div class="kr">제 코드 리뷰해 주실 시간이 있으신지 해서요.</div></div>
+            <div class="pair"><div class="en">Could you point me in the right direction?</div><div class="kr">올바른 방향을 좀 짚어(가이드해) 주시겠어요?</div></div>
+            <div class="pair"><div class="en">If you have a moment, could we look at this bug together?</div><div class="kr">시간 나실 때 이 버그 같이 좀 볼 수 있을까요?</div></div>
+            <div class="pair"><div class="en">I hate to bother you, but I need some assistance.</div><div class="kr">번거롭게 해드려 죄송하지만 도움이 좀 필요합니다.</div></div>
+
+        </div>
+
+        <div class="section">
+            <div class="section-title">📌 친구/지인에게 캐주얼한 부탁 (Casual)</div>
+            <div class="pair"><div class="en">Hey, can you give me a hand with this?</div><div class="kr">야, 이것 좀 도와줄 수 있어? (손 좀 빌려줘)</div></div>
+            <div class="pair"><div class="en">Can I pick your brain for a second?</div><div class="kr">잠깐 네 아이디어 좀 빌릴 수 있을까? (조언 좀 구할게)</div></div>
+            <div class="pair"><div class="en">Are you free to help me move this weekend?</div><div class="kr">이번 주말에 나 이사하는 것 좀 도와줄 수 있어?</div></div>
+            <div class="pair"><div class="en">I need a solid. Can you cover for me today?</div><div class="kr">나 진짜 부탁 하나만. 오늘 나 대신 좀 커버해 줄 수 있어?</div></div>
+            <div class="pair"><div class="en">Do you happen to have a phone charger I could borrow?</div><div class="kr">혹시 빌릴 수 있는 핸드폰 충전기 있어?</div></div>
+
+        </div>
+
+        <div class="section">
+            <div class="section-title">📌 부탁 수락하기 (Accepting)</div>
+            <div class="pair"><div class="en">Sure, I'd be happy to help.</div><div class="kr">그럼요, 기꺼이 도와드릴게요.</div></div>
+            <div class="pair"><div class="en">No problem. What do you need?</div><div class="kr">문제없어요. 뭐가 필요하신가요?</div></div>
+            <div class="pair"><div class="en">I've got your back. Don't worry.</div><div class="kr">내가 도와줄게. 걱정 마. (내가 뒤를 지켜줄게)</div></div>
+            <div class="pair"><div class="en">Give me five minutes and I'll be right with you.</div><div class="kr">5분만 주세요. 금방 갈게요.</div></div>
+
+        </div>
+
+        <div class="section">
+            <div class="section-title">📌 부탁 거절하기 (Declining gently)</div>
+            <div class="pair"><div class="en">I'd love to, but I'm completely swamped right now.</div><div class="kr">도와드리고 싶지만 지금 일이 너무 산더미라(늪에 빠져)서요.</div></div>
+            <div class="pair"><div class="en">I'm afraid I don't have the bandwidth for that today.</div><div class="kr">유감스럽지만 오늘 제가 그걸 할 업무 여력(대역폭)이 안 되네요.</div></div>
+            <div class="pair"><div class="en">Can I get back to you on that later?</div><div class="kr">그건 나중에 다시 답변드려도 될까요?</div></div>
+            <div class="pair"><div class="en">I wish I could, but I have a hard deadline today.</div><div class="kr">그러고 싶지만, 오늘 절대 어길 수 없는 마감일이 있어서요.</div></div>
+
+        </div>
+
+
+        <div class="tip">
+            <div class="tip-header">💡 오늘의 TIP</div>
+            <div class="tip-content">"Can I pick your brain?"은 "네 뇌 좀 빌리자", 즉 지식이나 조언을 구하고 싶을 때 쓰는 매우 원어민스럽고 위트 있는 표현입니다.<br>거절할 때는 "No" 대신 "I'd love to, but..."(그러고 싶지만...)으로 시작하면 부드럽습니다.</div>
+        </div>
+
+
+    <div class="nav">
+        <a href="day_006.html">← Day 6</a>
+        <span class="nav-center"><a href="index.html">📋 목차</a></span>
+        <a href="day_008.html">Day 8 →</a>
+    </div>
+
+    <div class="footer">100일 영어 회화 챌린지 · Day 7</div>
+</body>
+</html>

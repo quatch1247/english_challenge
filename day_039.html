@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Day 039: Tech Interviews — Both Sides | 100일 영어 챌린지</title>
+    <style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@400;500;600;700&display=swap');
+
+:root {
+    --primary: #4361ee;
+    --primary-dark: #3a0ca3;
+    --primary-light: #e8edff;
+    --accent: #f72585;
+    --bg: #f5f6fa;
+    --card-bg: #ffffff;
+    --text: #1a1a2e;
+    --text-secondary: #5a6178;
+    --border: #e4e7f1;
+    --shadow: 0 2px 12px rgba(67, 97, 238, 0.08);
+    --shadow-hover: 0 4px 20px rgba(67, 97, 238, 0.15);
+    --radius: 14px;
+    --tip-bg: #fffbeb;
+    --tip-border: #f59e0b;
+    --tip-text: #92400e;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Inter', 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    padding: 2rem 1rem;
+    max-width: 780px;
+    margin: 0 auto;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* Header */
+.header {
+    background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+    color: #fff;
+    padding: 2.5rem 2rem;
+    border-radius: var(--radius);
+    margin-bottom: 2rem;
+    position: relative;
+    overflow: hidden;
+}
+
+.header::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -20%;
+    width: 300px;
+    height: 300px;
+    background: rgba(255,255,255,0.06);
+    border-radius: 50%;
+}
+
+.header::after {
+    content: '';
+    position: absolute;
+    bottom: -30%;
+    left: -10%;
+    width: 200px;
+    height: 200px;
+    background: rgba(255,255,255,0.04);
+    border-radius: 50%;
+}
+
+.phase-badge {
+    display: inline-block;
+    background: rgba(255,255,255,0.18);
+    color: #fff;
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 0.3rem 0.8rem;
+    border-radius: 20px;
+    letter-spacing: 0.5px;
+    margin-bottom: 0.75rem;
+    backdrop-filter: blur(4px);
+}
+
+.day-number {
+    font-size: 0.85rem;
+    font-weight: 500;
+    opacity: 0.85;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    margin-bottom: 0.3rem;
+}
+
+.title {
+    font-size: 1.75rem;
+    font-weight: 800;
+    margin-bottom: 0.4rem;
+    line-height: 1.3;
+}
+
+.subtitle {
+    font-size: 1rem;
+    opacity: 0.88;
+    font-weight: 400;
+}
+
+/* Progress bar */
+.progress-container {
+    background: var(--card-bg);
+    border-radius: var(--radius);
+    padding: 1rem 1.5rem;
+    margin-bottom: 2rem;
+    box-shadow: var(--shadow);
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.progress-label {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+    white-space: nowrap;
+}
+
+.progress-bar {
+    flex: 1;
+    height: 8px;
+    background: var(--border);
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--primary), var(--accent));
+    border-radius: 4px;
+    transition: width 0.5s ease;
+}
+
+.progress-text {
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--primary);
+    white-space: nowrap;
+}
+
+/* Sections */
+.section {
+    margin-bottom: 2rem;
+}
+
+.section-title {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--primary-dark);
+    padding: 0.6rem 0;
+    margin-bottom: 0.8rem;
+    border-bottom: 2px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+/* Expression Pairs */
+.pair {
+    background: var(--card-bg);
+    border-radius: 12px;
+    padding: 1rem 1.25rem;
+    margin-bottom: 0.6rem;
+    box-shadow: var(--shadow);
+    border-left: 4px solid var(--primary);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.pair:hover {
+    transform: translateX(4px);
+    box-shadow: var(--shadow-hover);
+}
+
+.pair .en {
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 0.2rem;
+    line-height: 1.5;
+}
+
+.pair .kr {
+    font-size: 0.92rem;
+    font-weight: 400;
+    color: var(--text-secondary);
+    line-height: 1.5;
+}
+
+/* Tip */
+.tip {
+    background: var(--tip-bg);
+    border-radius: var(--radius);
+    padding: 1.5rem;
+    border-left: 4px solid var(--tip-border);
+    margin-top: 2rem;
+}
+
+.tip-header {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--tip-text);
+    margin-bottom: 0.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+.tip-content {
+    font-size: 0.9rem;
+    color: var(--tip-text);
+    line-height: 1.8;
+}
+
+/* Navigation */
+.nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 2.5rem;
+    padding-top: 1.5rem;
+    border-top: 2px solid var(--border);
+    gap: 1rem;
+}
+
+.nav a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    color: var(--primary);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.9rem;
+    padding: 0.6rem 1.2rem;
+    border-radius: 10px;
+    background: var(--primary-light);
+    transition: all 0.2s ease;
+}
+
+.nav a:hover {
+    background: var(--primary);
+    color: #fff;
+}
+
+.nav-center a {
+    background: none;
+    color: var(--text-secondary);
+    font-weight: 500;
+}
+
+.nav-center a:hover {
+    background: var(--border);
+    color: var(--text);
+}
+
+.nav-placeholder {
+    width: 140px;
+}
+
+/* Footer */
+.footer {
+    text-align: center;
+    margin-top: 2rem;
+    padding: 1rem;
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+}
+
+/* ===== PRINT STYLES ===== */
+@media print {
+    body {
+        padding: 0;
+        background: #fff;
+        font-size: 11pt;
+        max-width: 100%;
+        color: #000;
+    }
+
+    .header {
+        background: none !important;
+        color: #000;
+        border: 2px solid #333;
+        padding: 1rem 1.5rem;
+        border-radius: 0;
+        page-break-after: avoid;
+    }
+
+    .header::before, .header::after {
+        display: none;
+    }
+
+    .phase-badge {
+        background: #eee;
+        color: #333;
+    }
+
+    .day-number {
+        color: #555;
+    }
+
+    .title {
+        font-size: 1.4rem;
+        color: #000;
+    }
+
+    .subtitle {
+        color: #444;
+    }
+
+    .progress-container {
+        display: none;
+    }
+
+    .section-title {
+        color: #000;
+        font-size: 1.1rem;
+        border-bottom-color: #999;
+    }
+
+    .pair {
+        box-shadow: none;
+        border: 1px solid #ddd;
+        border-left: 3px solid #333;
+        border-radius: 0;
+        padding: 0.5rem 0.8rem;
+        margin-bottom: 0.4rem;
+        page-break-inside: avoid;
+    }
+
+    .pair:hover {
+        transform: none;
+    }
+
+    .pair .en {
+        font-size: 10.5pt;
+        color: #000;
+    }
+
+    .pair .kr {
+        font-size: 9.5pt;
+        color: #444;
+    }
+
+    .tip {
+        border: 1px solid #ccc;
+        border-left: 3px solid #f59e0b;
+        border-radius: 0;
+        page-break-inside: avoid;
+    }
+
+    .nav, .footer {
+        display: none;
+    }
+
+    a {
+        color: #000 !important;
+        text-decoration: none !important;
+    }
+}
+
+@media print and (max-width: 210mm) {
+    .pair {
+        padding: 0.4rem 0.6rem;
+    }
+}
+</style>
+</head>
+<body>
+    <div class="header">
+        <div class="phase-badge">Phase 3 · 개발자 & 테크 회화</div>
+        <div class="day-number">Day 039 / 100</div>
+        <div class="title">Tech Interviews — Both Sides</div>
+        <div class="subtitle">🎯 기술 면접 (면접관 & 지원자) — 영어로 기술 면접을 볼 때의 모범 답안과 질문</div>
+    </div>
+
+    <div class="progress-container">
+        <span class="progress-label">진행률</span>
+        <div class="progress-bar"><div class="progress-fill" style="width: 39%"></div></div>
+        <span class="progress-text">39/100</span>
+    </div>
+
+
+        <div class="section">
+            <div class="section-title">📌 지원자: 자기소개 및 경험 어필</div>
+            <div class="pair"><div class="en">Thanks for having me today. I'm excited to be here.</div><div class="kr">오늘 면접 기회를 주셔서 감사합니다. 기대가 됩니다.</div></div>
+            <div class="pair"><div class="en">In my current role, I'm responsible for designing backend architectures.</div><div class="kr">현재 직장에서 저는 백엔드 아키텍처 설계를 책임지고 있습니다.</div></div>
+            <div class="pair"><div class="en">One of my biggest achievements was reducing query time by 50%.</div><div class="kr">제 가장 큰 성과 중 하나는 쿼리 시간을 50% 단축한 것입니다.</div></div>
+            <div class="pair"><div class="en">I literally built that system from scratch.</div><div class="kr">제가 그 시스템을 말 그대로 밑바닥(처음)부터 만들었습니다.</div></div>
+            <div class="pair"><div class="en">Our platform handles roughly 10K concurrent users.</div><div class="kr">저희 플랫폼은 대략 1만 명의 동시 접속자를 처리합니다.</div></div>
+
+        </div>
+
+        <div class="section">
+            <div class="section-title">📌 지원자: 문제 해결 (STAR 기법)</div>
+            <div class="pair"><div class="en">The main challenge we faced was scaling the database.</div><div class="kr">우리가 직면한 주요 과제는 데이터베이스 확장이었습니다. (Situation)</div></div>
+            <div class="pair"><div class="en">My approach was to implement a robust caching layer.</div><div class="kr">제 접근 방식은 견고한 캐싱 레이어를 도입하는 것이었습니다. (Action)</div></div>
+            <div class="pair"><div class="en">As a result, we significantly lowered the server costs.</div><div class="kr">그 결과, 우리는 서버 비용을 크게 낮췄습니다. (Result)</div></div>
+            <div class="pair"><div class="en">If I had more time, I would have explored a microservices route.</div><div class="kr">시간이 더 주어졌다면, 마이크로서비스 경로를 탐색해 보았을 겁니다.</div></div>
+
+        </div>
+
+        <div class="section">
+            <div class="section-title">📌 지원자: 역질문 하기 (면접관에게)</div>
+            <div class="pair"><div class="en">What does a typical day look like for a developer in this team?</div><div class="kr">이 팀 개발자의 일반적인 하루는 어떤 모습인가요?</div></div>
+            <div class="pair"><div class="en">What is the biggest technical challenge your team is facing right now?</div><div class="kr">현재 팀이 직면한 가장 큰 기술적 도전 과제는 무엇인가요?</div></div>
+            <div class="pair"><div class="en">How does the team handle technical debt?</div><div class="kr">팀에서 기술 부채는 어떻게 관리하시나요?</div></div>
+
+        </div>
+
+        <div class="section">
+            <div class="section-title">📌 면접관: 질문 및 진행</div>
+            <div class="pair"><div class="en">Can you walk me through your resume?</div><div class="kr">이력서에 대해 설명 좀 해주시겠어요?</div></div>
+            <div class="pair"><div class="en">Could you elaborate on your role in this specific project?</div><div class="kr">이 특정 프로젝트에서 본인의 역할에 대해 좀 더 자세히 설명해주시겠어요?</div></div>
+            <div class="pair"><div class="en">How would you optimize this algorithm?</div><div class="kr">이 알고리즘을 어떻게 최적화하시겠습니까?</div></div>
+            <div class="pair"><div class="en">Thanks for your time. We'll be in touch soon.</div><div class="kr">시간 내주셔서 감사합니다. 조만간 연락드리겠습니다.</div></div>
+
+        </div>
+
+
+        <div class="tip">
+            <div class="tip-header">💡 오늘의 TIP</div>
+            <div class="tip-content">면접 경험은 STAR(Situation 상황, Task 과제, Action 행동, Result 결과) 순서로 답변하는 것이 글로벌 스탠다드입니다.<br>"Built from scratch" (처음부터 아무것도 없는 상태에서 구축했다)는 실력을 증명하는 아주 강력한 키워드입니다.<br>면접 마지막에 면접관에게 역질문(Reverse question)을 하지 않으면 열정이 없다고 평가받을 수 있습니다.</div>
+        </div>
+
+
+    <div class="nav">
+        <a href="day_038.html">← Day 38</a>
+        <span class="nav-center"><a href="index.html">📋 목차</a></span>
+        <a href="day_040.html">Day 40 →</a>
+    </div>
+
+    <div class="footer">100일 영어 회화 챌린지 · Day 39</div>
+</body>
+</html>

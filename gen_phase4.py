@@ -1,0 +1,473 @@
+#!/usr/bin/env python3
+"""Phase 4: 비즈니스 커뮤니케이션 (Day 43-56) - 대폭 확장판"""
+import os, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from template import write_days
+
+DAYS = [
+    {
+        "day": 43, "phase": 4,
+        "title_en": "First Meeting with Clients",
+        "title_kr": "거래처 첫 미팅",
+        "desc": "비즈니스 파트너와의 첫 만남에서 쓰는 세련된 표현",
+        "sections": [
+            {"title": "📌 첫인사 & 분위기 잡기 (Ice-breaking)", "pairs": [
+                ("Thank you for taking the time to meet with us today.", "오늘 저희와 만날 시간 내주셔서 감사합니다."),
+                ("We've been really looking forward to this meeting.", "이번 미팅을 정말 고대하고 있었습니다."),
+                ("Did you have any trouble finding our office?", "저희 사무실 찾으시는 데 어려움은 없으셨나요?"),
+                ("Can I get you anything to drink? Coffee, tea, or water?", "마실 것 좀 내어드릴까요? 커피, 차, 물 중에요?"),
+                ("Please, have a seat. Make yourself comfortable.", "자, 앉으시죠. 편하게 계세요."),
+                ("How's business been for you lately?", "요즘 사업(업무)은 좀 어떠신가요?"),
+            ]},
+            {"title": "📌 회사 및 팀 간략 소개", "pairs": [
+                ("Let me give you a quick high-level overview of our company.", "저희 회사에 대해 간단히 큰 그림을 설명해 드릴게요."),
+                ("We specialize in delivering AI-powered B2B solutions.", "저희는 AI 기반 B2B 솔루션 제공을 전문으로 하고 있습니다."),
+                ("We've been in this space for about three years.", "이 분야(업계)에서 일한 지 약 3년 되었습니다."),
+                ("Our portfolio includes several Fortune 500 enterprises.", "저희 포트폴리오에는 포춘 500대 기업 몇 곳이 포함되어 있습니다."),
+                ("What truly sets us apart from the competition is our customer success team.", "경쟁사와 저희를 진짜 차별화하는 것은 저희의 고객 성공(CS) 팀입니다."),
+            ]},
+            {"title": "📌 상대방의 니즈(Pain points) 파악하기", "pairs": [
+                ("What are your main pain points right now in terms of data processing?", "데이터 처리 측면에서 현재 가장 큰 고충(Pain points)이 무엇인가요?"),
+                ("What exactly are you hoping to achieve with this partnership?", "이 파트너십을 통해 정확히 어떤 결과를 달성하길 기대하시나요?"),
+                ("Could you walk me through what your current workflow looks like?", "현재 귀사의 워크플로우가 어떻게 진행되는지 설명해주실 수 있나요?"),
+                ("Have you tried implementing any other software solutions?", "다른 소프트웨어 솔루션을 도입해 보신 적이 있나요?"),
+                ("What's your ideal timeline for deploying a solution like this?", "이런 솔루션을 배포하는 데 이상적으로 생각하는 타임라인이 어떻게 되시나요?"),
+            ]},
+            {"title": "📌 미팅 긍정적으로 마무리하기", "pairs": [
+                ("This was a highly productive meeting. Thank you for your insights.", "매우 생산적인 미팅이었습니다. 좋은 인사이트 감사합니다."),
+                ("I'll have my team send over a formal proposal by early next week.", "저희 팀에서 다음 주 초까지 공식 제안서를 보내드리도록 하겠습니다."),
+                ("Let's schedule a brief follow-up call to review the proposal.", "제안서 검토를 위해 짧게 후속 통화를 잡읍시다."),
+                ("It was an absolute pleasure meeting you.", "만나 뵙게 되어 정말 큰 기쁨이었습니다."),
+            ]},
+        ],
+        "tip": '비즈니스 첫 미팅에서는 내 자랑을 하기보다 80%를 듣고 질문하여 상대의 "Pain points(고충)"를 파악하는 것이 글로벌 세일즈의 정석입니다.\n"What sets us apart"는 자사의 USP(Unique Selling Proposition, 독보적 강점)를 부드럽고 세련되게 어필하는 필수 패턴입니다.',
+    },
+    {
+        "day": 44, "phase": 4,
+        "title_en": "Product & Service Introduction",
+        "title_kr": "제품/서비스 소개 및 데모",
+        "desc": "자사 제품의 가치를 매력적으로 프레젠테이션하기",
+        "sections": [
+            {"title": "📌 제품 철학 및 소개 시작", "pairs": [
+                ("Let me show you what we've been working so hard to build.", "저희가 그토록 열심히 만들어온 것을 보여드리겠습니다."),
+                ("This is our flagship product, 'AI-Flow'.", "이것이 저희의 주력(대표) 제품인 'AI-Flow'입니다."),
+                ("It was fundamentally designed to solve the data bottleneck issue.", "이것은 근본적으로 데이터 병목 현상을 해결하기 위해 설계되었습니다."),
+                ("Let's jump right into a quick live demo.", "바로 라이브 데모 시연으로 들어가 보시죠."),
+                ("As you can see on the screen, the interface is extremely intuitive.", "화면에서 보시다시피, 인터페이스가 대단히 직관적입니다."),
+            ]},
+            {"title": "📌 가치 제안 (Value Proposition) & 기대 효과", "pairs": [
+                ("By using this, you will save roughly 30% of your manual processing time.", "이것을 사용하시면 수동 처리 시간의 약 30%를 절약할 수 있습니다."),
+                ("Our average clients typically see positive ROI within just three months.", "저희 평균 고객사들은 보통 3개월 이내에 긍정적인 투자수익률(ROI)을 봅니다."),
+                ("It integrates seamlessly with your existing tools like Slack and Jira.", "슬랙이나 지라 같은 기존 도구들과 매끄럽게(Seamlessly) 연동됩니다."),
+                ("The numbers speak for themselves.", "수치(결과)가 스스로 증명해 줍니다."),
+                ("We provide round-the-clock (24/7) enterprise support.", "저희는 연중무휴 24시간 엔터프라이즈급 고객 지원을 제공합니다."),
+            ]},
+            {"title": "📌 핵심 기능(Features) 강조", "pairs": [
+                ("One of the key killer features is the automated reporting.", "핵심 킬러 기능 중 하나는 자동화된 리포팅입니다."),
+                ("What's truly unique about our architecture is...", "저희 아키텍처의 진정 독특한 점은..."),
+                ("The platform is highly customizable to fit your specific needs.", "플랫폼은 귀사의 구체적인 니즈에 맞게 고도로 커스터마이징 가능합니다."),
+                ("It easily scales as your business volume grows.", "귀사의 비즈니스 볼륨이 성장함에 따라 쉽게 확장(스케일업)됩니다."),
+            ]},
+            {"title": "📌 고객 질문/방어 대응", "pairs": [
+                ("That's a great question. Let me address that right now.", "훌륭한 질문입니다. 그 부분에 대해 지금 바로 답변해 드리겠습니다."),
+                ("Security is actually one of our biggest strengths.", "보안은 사실 저희의 가장 큰 강점 중 하나입니다."),
+                ("I don't have the exact numbers on me, but I'll get back to you on that.", "지금 정확한 수치를 갖고 있지 않은데, 확인 후 다시 연락드리겠습니다."),
+                ("Yes, we can definitely accommodate custom feature requests.", "네, 맞춤형 기능 요청도 충분히 수용(Accommodate)할 수 있습니다."),
+            ]},
+        ],
+        "tip": '"Flagship"은 함대의 사령관이 탄 배(기함)를 뜻하며, 비즈니스에서는 회사를 대표하는 "주력 제품"을 뜻합니다.\n소프트웨어나 서비스를 팔 때는 기능 나열보다 "Seamlessly integrate" (매끄러운 연동)과 "ROI" (투자 대비 시간/비용 절약 효과)를 강조하는 것이 핵심입니다.',
+    },
+    {
+        "day": 45, "phase": 4,
+        "title_en": "Negotiation & Pricing",
+        "title_kr": "협상 & 가격 논의",
+        "desc": "유리하게 조건을 이끌어내는 영어 협상 스킬",
+        "sections": [
+            {"title": "📌 가격 제안 및 패키지 설명", "pairs": [
+                ("Let me walk you through our standard pricing structure.", "저희 표준 가격(과금) 체계에 대해 설명해 드릴게요."),
+                ("Our enterprise base plan starts at $5,000 a month.", "저희 엔터프라이즈 기본 플랜은 월 5천 달러부터 시작합니다."),
+                ("We are willing to offer a 15% discount for upfront annual contracts.", "연간 선불 계약 시 15% 할인을 제공해 드릴 의향이 있습니다."),
+                ("This flat fee includes everything — setup, onboarding, and premium support.", "이 정액 요금(Flat fee)에는 셋업, 온보딩, 프리미엄 지원이 전부 포함됩니다."),
+                ("There are no hidden fees whatsoever.", "어떠한 숨겨진 비용도 전혀 없습니다."),
+            ]},
+            {"title": "📌 고객의 협상 시도 및 밀당", "pairs": [
+                ("Is there any flexibility or wiggle room on the pricing?", "가격에 좀 유연성이나 조율할 여지(Wiggle room)가 있나요?"),
+                ("To be frank, that quote is a bit outside our allocated budget.", "솔직히 말씀드리면, 그 견적은 저희 배정된 예산을 좀 벗어납니다."),
+                ("What if we committed to a 2-year contract instead of 1 year?", "1년 대신 2년 계약을 확약(약속)한다면 어떨까요?"),
+                ("Can you meet us halfway on the implementation fee?", "초기 구축 비용에서 중간쯤으로 타협(Meet halfway)할 수 있을까요?"),
+            ]},
+            {"title": "📌 상부 보고 및 타협", "pairs": [
+                ("Let me see what strings I can pull for you.", "제가 뭘 알아봐 줄 수 있을지(인맥/권한을 동원해볼지) 확인해 볼게요."),
+                ("I can't authorize that discount myself. I'll need to run this by my VP.", "제가 스스로 그 할인을 승인할 권한이 없네요. 부사장님께 확인(보고)받아야 합니다."),
+                ("If you can sign by Friday, I can waive the setup fee.", "이번 주 금요일까지 서명해주신다면, 셋업 비용은 면제(Waive)해 드릴 수 있습니다."),
+            ]},
+            {"title": "📌 계약 조건 및 결제 방식", "pairs": [
+                ("What are the standard payment terms?", "표준 결제 조건이 어떻게 되나요?"),
+                ("We typically operate on a net-30 or net-60 basis.", "저희는 보통 청구서 발행 후 30일(Net-30) 또는 60일 후불 조건으로 운영합니다."),
+                ("Can we start with a small pilot project to test the waters?", "분위기를 먼저 파악(Test the waters)하기 위해 작은 파일럿 프로젝트로 시작할 수 있을까요?"),
+                ("Let's do a 30-day paid trial period first.", "먼저 30일 유료 시범 기간을 가져봅시다."),
+            ]},
+        ],
+        "tip": '"Meet someone halfway"는 직역하면 중간에서 만나자는 뜻으로, 협상에서 "서로 양보해서 중간 가격에 합의하자"는 아주 나이스한 표현입니다.\n"Waive"는 수수료나 규칙 등을 면제해/포기해 준다는 고급 비즈니스 어휘입니다.\n"Run it by someone"은 상사나 관련자에게 승인이나 의견을 구하기 위해 보고한다는 뜻의 필수 구동사입니다.',
+    },
+    {
+        "day": 46, "phase": 4,
+        "title_en": "Writing & Presenting Proposals",
+        "title_kr": "제안서 작성 & 발표",
+        "desc": "프로젝트 제안서를 논리적으로 발표하고 설득하기",
+        "sections": [
+            {"title": "📌 제안서 요약 및 구조 안내", "pairs": [
+                ("Thank you for joining. I'd like to briefly walk you through our proposal.", "참석해 주셔서 감사합니다. 저희 제안서를 짧게 훑어봐 드리겠습니다."),
+                ("We've put together a comprehensive, tailored plan just for your team.", "귀사 팀만을 위해 포괄적이고 맞춤화된 계획을 수립했습니다."),
+                ("The proposed timeline spans across three months, divided into two phases.", "제안하는 타임라인은 총 3개월에 걸쳐 있으며, 두 단계로 나뉩니다."),
+                ("The total estimated cost for the entire scope is $50K.", "전체 업무 범위에 대한 총 예상 비용은 5만 달러입니다."),
+                ("Let's look at the breakdown of the deliverables on slide 4.", "슬라이드 4번에 있는 산출물 세부 내역(분석)을 보시죠."),
+            ]},
+            {"title": "📌 자사의 강점과 신뢰성 어필", "pairs": [
+                ("We have a highly proven track record in the fintech sector.", "저희는 핀테크 분야에서 고도로 검증된 실적(Track record)을 가지고 있습니다."),
+                ("Our engineering team has deep domain expertise in machine learning.", "저희 엔지니어링 팀은 머신러닝에 있어 깊은 도메인 전문성을 보유하고 있습니다."),
+                ("We've successfully executed similar migration projects for Company X.", "저희는 X사를 위해 유사한 마이그레이션 프로젝트를 성공적으로 수행한 바 있습니다."),
+                ("What makes us the absolute right fit is our agile methodology.", "저희를 절대적으로 적합한 파트너로 만드는 것은 저희의 애자일 방법론입니다."),
+                ("Because of our pre-built modules, we can hit the ground running on day one.", "저희의 사전 구축된 모듈 덕분에, 계약 첫날부터 바로 맹렬히 작업에 착수할(Hit the ground running) 수 있습니다."),
+            ]},
+            {"title": "📌 피드백 수렴 및 유연성 어필", "pairs": [
+                ("Does this general direction align with what you had in mind?", "이 전반적인 방향이 귀사가 염두에 두셨던 것과 일치(Align)하나요?"),
+                ("We are completely open to adjusting the scope to fit your budget.", "귀사의 예산에 맞게 업무 범위를 조정하는 것에 대해 완전히 열려 있습니다."),
+                ("If it's too heavy, we can phase this out over a longer period.", "만약 부담스럽다면, 더 긴 기간에 걸쳐 단계적으로 진행(Phase out)할 수도 있습니다."),
+                ("I'd love to hear your honest feedback on the proposal.", "제안서에 대한 귀하의 솔직한 피드백을 듣고 싶습니다."),
+                ("I'll revise the proposal based on your valuable input and send a V2.", "귀하의 귀중한 의견을 반영하여 제안서를 수정하고 버전 2를 보내드리겠습니다."),
+            ]},
+        ],
+        "tip": '"Hit the ground running"은 낙하산 부대가 땅에 발이 닿자마자 달린다는 데서 유래하여 "사전 준비나 지체 없이 즉시 실전에 돌입하다"라는 뜻의 매우 다이내믹한 비즈니스 관용어입니다.\n"Track record" (실적/이력)와 "Deliverables" (산출물/결과물)은 제안서 작성 시 무조건 들어가는 필수 어휘입니다.',
+    },
+    {
+        "day": 47, "phase": 4,
+        "title_en": "Contract & Legal Discussions",
+        "title_kr": "계약 & 법적 조건 논의",
+        "desc": "계약서 조항을 꼼꼼하게 검토하고 수정 요구하기",
+        "sections": [
+            {"title": "📌 계약서 검토 및 법무팀 연계", "pairs": [
+                ("Thanks for sending the draft. Let me review the terms and conditions.", "초안 보내주셔서 감사합니다. 이용 약관(T&C)을 검토해 보겠습니다."),
+                ("I'd like to pass this over to our legal team to take a closer look.", "저희 법무팀에 넘겨서 좀 더 자세히 검토해보도록 하고 싶습니다."),
+                ("Are there any specific hidden clauses we should be aware of?", "저희가 특별히 인지해야 할 숨겨진 조항(Clause)이 있나요?"),
+                ("Could you clarify the early termination clause on page 3?", "3페이지에 있는 조기 해지 조항을 좀 명확히 설명해 주시겠어요?"),
+            ]},
+            {"title": "📌 조건 수정(Amendment) 및 이의 제기", "pairs": [
+                ("We'd like to request a few minor amendments to the draft.", "초안에 대해 몇 가지 사소한 수정(Amendment)을 요청하고 싶습니다."),
+                ("Can we negotiate this particular liability clause? It's too risky for us.", "이 특정 책임(배상) 조항을 협상할 수 있을까요? 저희에겐 리스크가 너무 큽니다."),
+                ("We are not comfortable agreeing to the non-compete clause as written.", "현재 작성된 형태의 경업금지 조항에 동의하는 것은 다소 불편합니다."),
+                ("We'd strongly prefer a shorter lock-in commitment period.", "저희는 락인(의무 유지) 기간이 더 짧은 것을 강력히 선호합니다."),
+                ("Before we proceed, we need to sign a mutual NDA (Non-Disclosure Agreement).", "진행하기 전에, 상호 비밀유지계약(NDA)에 서명해야 합니다."),
+            ]},
+            {"title": "📌 계약 범위(Scope)와 책임(SLA)", "pairs": [
+                ("Just to be clear, does server maintenance fall under the scope of work?", "명확히 하자면, 서버 유지보수도 작업 범위(SOW)에 포함되나요?"),
+                ("I'm afraid that feature request is outside the scope of the current contract.", "유감스럽지만 그 기능 요청은 현재 계약 범위를 벗어납니다."),
+                ("We need to strictly define the SLA (Service Level Agreement) for downtime.", "다운타임에 대한 SLA(서비스 수준 계약)를 엄격하게 정의해야 합니다."),
+                ("Is there a financial penalty for late delivery of milestones?", "마일스톤 납기 지연에 대한 금전적 페널티 조항이 있습니까?"),
+            ]},
+            {"title": "📌 서명 및 킥오프 준비", "pairs": [
+                ("Everything looks in order. Let's move forward and get it signed.", "모든 게 제대로 된 것 같네요. 진행해서 서명합시다."),
+                ("I'll execute the contract through DocuSign and send it back by Friday.", "DocuSign을 통해 계약을 체결(Execute)하고 금요일까지 회신하겠습니다."),
+                ("Awesome! Let's get the kickoff meeting scheduled for next week.", "멋집니다! 다음 주에 킥오프 미팅 일정을 잡읍시다."),
+            ]},
+        ],
+        "tip": '비즈니스에서 "NDA" (Non-Disclosure Agreement, 비밀유지계약), "SLA" (Service Level Agreement, 서비스 수준 보장 계약), "SOW" (Scope of Work, 작업 범위)는 숨 쉬듯 나오는 3대 약어입니다.\n계약서에 서명하여 효력을 발생시킬 때 sign 외에도 "Execute the contract"라는 격식 있는 표현을 많이 사용합니다.',
+    },
+    {
+        "day": 48, "phase": 4,
+        "title_en": "Conferences & Networking Events",
+        "title_kr": "컨퍼런스 & 글로벌 네트워킹",
+        "desc": "해외 행사에서 낯선 사람들과 자연스럽게 인맥 쌓기",
+        "sections": [
+            {"title": "📌 자연스럽게 다가가 대화 시작하기", "pairs": [
+                ("Hi there! Are you enjoying the conference so far?", "안녕하세요! 지금까지 컨퍼런스 좀 즐기고 계신가요?"),
+                ("That last keynote was incredibly insightful. What did you think?", "아까 기조연설 정말 통찰력 있었죠. 어떻게 생각하셨어요?"),
+                ("So, what brings you to this event today?", "그래, 오늘 이 행사에는 어쩐 일로(어떤 목적으로) 오시게 되었나요?"),
+                ("Is this your first time attending AWS re:Invent?", "AWS 리인벤트 참석하시는 건 이번이 처음이신가요?"),
+                ("Where are you based? Did you fly in for this?", "어디 거주하세요? 이거 참석하려고 비행기 타고 오셨나요?"),
+            ]},
+            {"title": "📌 매력적인 자기소개 및 엘리베이터 피치", "pairs": [
+                ("Nice to meet you. I'm Gun, and I'm a software engineer at a startup in Seoul.", "반갑습니다. 저는 건이라고 하고, 서울 스타트업에서 소프트웨어 엔지니어로 일하고 있어요."),
+                ("Our company operates in the B2B SaaS space.", "저희 회사는 B2B SaaS 분야에서 사업을 운영하고 있습니다."),
+                ("I'm mainly here to learn about the latest trends in GenAI.", "저는 주로 생성형 AI의 최신 트렌드를 배우러 이곳에 왔습니다."),
+                ("Actually, I'm keeping my eyes open for potential global partners.", "사실, 잠재적인 글로벌 파트너를 찾기 위해 눈여겨보고(탐색하고) 있는 중이에요."),
+            ]},
+            {"title": "📌 공통 관심사로 딥 다이브 (Deep dive)", "pairs": [
+                ("What specific area of AI are you most interested in?", "AI 중에서도 구체적으로 어떤 분야에 가장 관심이 많으세요?"),
+                ("No way! I'm really into RAG architectures right now too.", "말도 안 돼! 저도 지금 RAG 아키텍처에 완전 빠져있거든요."),
+                ("Have you guys tried using that framework in a production environment?", "그 프레임워크를 운영(프로덕션) 환경에서 실제로 써보신 적이 있나요?"),
+                ("We should definitely exchange some ideas on this later.", "우리 나중에 이거에 대해서 아이디어 교환을 꼭 좀 해야겠네요."),
+            ]},
+            {"title": "📌 연락처 교환 및 매너 있는 마무리", "pairs": [
+                ("It was fantastic chatting with you, but I should go catch the next session.", "대화 정말 즐거웠는데, 저 다음 세션 들으러 가봐야 할 것 같아요."),
+                ("Do you have a business card on you?", "혹시 명함 가지고 계신 거 있으세요?"),
+                ("Let's skip the cards. Can I just connect with you on LinkedIn?", "명함은 됐고(생략하고), 그냥 링크드인으로 일촌 맺어도 될까요?"),
+                ("I'll shoot you an email next week when things settle down.", "행사 좀 진정되면(정리되면) 다음 주에 이메일 쏠게요(보낼게요)."),
+                ("Enjoy the rest of the conference!", "남은 컨퍼런스 기간 즐겁게 보내세요!"),
+            ]},
+        ],
+        "tip": '서구권 네트워킹 파티에서 "What is your job?"이라고 묻는 건 취조하는 느낌을 줍니다. 대신 "What brings you here?" (여긴 어쩐 일로 오셨어요?)나 "What do you do?"가 훨씬 부드럽습니다.\n요즘 글로벌 IT 업계에서는 실물 명함(business card)보다는 LinkedIn 앱 큐알코드로 즉석에서 연결(connect)하는 것이 대세입니다.',
+    },
+    {
+        "day": 49, "phase": 4,
+        "title_en": "Giving Presentations",
+        "title_kr": "프레젠테이션 (발표) 하기",
+        "desc": "영어로 수십 명 앞에서 당당하게 프레젠테이션 이끌기",
+        "sections": [
+            {"title": "📌 힘차게 시작하기 (Hook & Introduction)", "pairs": [
+                ("Good morning, everyone. Thanks so much for being here today.", "안녕하세요 여러분. 오늘 이곳에 참석해 주셔서 대단히 감사합니다."),
+                ("Today, I'm going to talk to you about the future of our data pipeline.", "오늘 저는 우리 데이터 파이프라인의 미래에 대해 말씀드리고자 합니다."),
+                ("I promise to keep this brief — it should take about 15 minutes.", "최대한 간략하게 하겠습니다. 약 15분 정도 걸릴 예정입니다."),
+                ("Please feel free to jump in with questions at any time.", "언제든지 편하게 끼어들어서 질문해 주셔도 좋습니다."),
+                ("Before we dive into the details, let's start with the big picture.", "세부 사항으로 들어가기 전에, 큰 그림부터 시작해 봅시다."),
+            ]},
+            {"title": "📌 슬라이드 전환 및 데이터 설명 (Signposting)", "pairs": [
+                ("Moving on to the next point on our agenda...", "우리 안건의 다음 포인트로 넘어가자면..."),
+                ("Now, let's take a closer look at the user growth data.", "이제, 유저 성장 데이터를 좀 더 자세히 살펴보겠습니다."),
+                ("As you can clearly see in this chart on the right...", "오른쪽에 있는 이 차트에서 명확히 보실 수 있듯이..."),
+                ("This is exactly where things get interesting.", "바로 이 지점이 상황이 흥미로워지는 부분입니다."),
+                ("Let me put these numbers into context for you.", "여러분의 이해를 돕기 위해 이 수치들의 맥락을 좀 설명해 드릴게요."),
+                ("To give you a concrete example of how this works...", "이게 어떻게 작동하는지 구체적인 예를 하나 들어보겠습니다..."),
+            ]},
+            {"title": "📌 핵심 메시지 쾅 박아주기 (Emphasizing)", "pairs": [
+                ("If you remember one thing today, the key takeaway here is...", "오늘 한 가지만 기억하신다면, 여기서의 핵심 요점(Takeaway)은..."),
+                ("What this practically means for our team is...", "이것이 우리 팀에게 실질적으로 의미하는 바는..."),
+                ("The bottom line is that we need to act fast.", "결론(핵심)은 우리가 빨리 움직여야 한다는 것입니다."),
+                ("I can't stress this point enough.", "이 포인트는 아무리 강조해도 지나치지 않습니다."),
+                ("Let me say that again, because it's crucial.", "정말 중요하니까 한 번 더 말씀드릴게요."),
+            ]},
+            {"title": "📌 발표 마무리 및 질의응답 (Q&A)", "pairs": [
+                ("To sum everything up in a nutshell...", "모든 것을 아주 간단히 요약(Nutshell)하자면..."),
+                ("Let me wrap up with one final thought.", "마지막 생각(당부)을 전하며 마무리하겠습니다."),
+                ("Thank you for your time and undivided attention.", "시간 내주시고 경청해(온전한 집중) 주셔서 감사합니다."),
+                ("We now have about 5 minutes. I'd love to open the floor to any questions.", "이제 한 5분 정도 남았네요. 질문을 위해 발언권(바닥)을 열어두겠습니다."),
+            ]},
+        ],
+        "tip": '"In a nutshell"은 "호두껍질 안에 쏙 들어갈 만큼 아주 간단히/요약하자면"이라는 뜻으로 프레젠테이션의 마무리를 장식하는 최고급 표현입니다.\n발표 중 그래프나 수치를 설명할 때 "Let me put this in context" (맥락을 설명해 드릴게요)라고 하면 청중이 훨씬 이해하기 쉬운 친절한 발표자가 됩니다.',
+    },
+    {
+        "day": 50, "phase": 4,
+        "title_en": "Video Call Etiquette & Phrases",
+        "title_kr": "화상회의 에티켓 & 필수 표현",
+        "desc": "Zoom, Teams에서 기술 문제 해결하고 유연하게 진행하기",
+        "sections": [
+            {"title": "📌 기술적 문제 (음향/화면) 대처", "pairs": [
+                ("Can everyone hear me and see my screen okay?", "다들 제 목소리 잘 들리고 화면 잘 보이시나요?"),
+                ("Your audio is a bit choppy. It's breaking up.", "당신 오디오가 좀 뚝뚝 끊기네요(Choppy). 목소리가 깨져요."),
+                ("I think there's a terrible echo coming from someone's mic.", "누군가의 마이크에서 에코(울림)가 심하게 들어오고 있는 것 같아요."),
+                ("Let me try dropping off and reconnecting.", "잠깐 나갔다가 다시 접속해 볼게요."),
+                ("Sorry, my home internet is acting up today. I'll turn off my video.", "죄송해요, 오늘 집 인터넷이 말썽이네요. 비디오는 끌게요."),
+            ]},
+            {"title": "📌 화상회의 호스트(진행자)의 멘트", "pairs": [
+                ("Let's wait one more minute for the stragglers to join.", "늦게 오는 분들(Stragglers) 들어오게 1분만 더 기다립시다."),
+                ("Let's go around the virtual room for quick intros.", "가상 방을 둥글게 돌면서(돌아가며) 짧게 자기소개합시다."),
+                ("Hey John, you're on mute. We can't hear you.", "존, 지금 음소거 상태예요. 목소리가 안 들려요."),
+                ("I'll share my screen. Give me a thumbs up when you see it.", "제 화면 공유할게요. 보이시면 엄지 척 들어주세요."),
+                ("I'll drop the Notion link right in the Zoom chat.", "줌 채팅창에 바로 노션 링크 올려놓을게요."),
+            ]},
+            {"title": "📌 매너 있게 발언권 얻기 / 양보하기", "pairs": [
+                ("I'd love to get your input on this, Sarah.", "이 부분에 대해 사라의 의견(Input)을 듣고 싶네요."),
+                ("Oh, go ahead. You're not cutting me off.", "아, 계속 말씀하세요. 제 말 끊으신 거 아니에요."),
+                ("Sorry, I think there was a slight lag. You were saying?", "죄송해요, 인터넷 지연(Lag)이 살짝 있었나 봐요. 무슨 말씀 하고 계셨죠?"),
+                ("Sorry, I didn't mean to talk over you.", "죄송해요, 당신 말하는데 겹치게 말할(덮어씌울) 의도는 아니었어요."),
+                ("Can I just chime in real quick on that point?", "그 포인트에 대해 제가 아주 짧게 거들어도(끼어들어도) 될까요?"),
+            ]},
+            {"title": "📌 회의 분위기 좋게 닫기", "pairs": [
+                ("I think we covered everything on the list.", "리스트에 있는 건 다 다룬 것 같네요."),
+                ("We finished early! Let's give everyone 5 minutes back to their day.", "일찍 끝났네요! 모두의 하루에 5분의 자유시간을 돌려드릴게요."),
+                ("I'll make sure to send the cloud recording to everyone.", "모두에게 클라우드 녹화본을 꼭 보내드리겠습니다."),
+                ("Same time, same link next week?", "다음 주도 같은 시간, 같은 링크에서 뵙죠?"),
+            ]},
+        ],
+        "tip": '"You\'re on mute" (음소거 상태예요)는 전 세계 직장인이 화상회의에서 가장 많이 쓰는 문장 1위입니다.\n"Give everyone 5 minutes back" (예정보다 일찍 끝났으니 5분을 돌려주겠다)는 회의를 주재하는 사람이 참가자들을 기분 좋게 만들어주는 마법의 클로징 멘트입니다.\n"Chime in"은 시계 종소리처럼 대화에 기분 좋게 숟가락을 얹으며 끼어드는 것을 뜻합니다.',
+    },
+    {
+        "day": 51, "phase": 4,
+        "title_en": "Handling Complaints & Difficult Situations",
+        "title_kr": "클레임 & 어려운 상황 대처",
+        "desc": "화난 고객이나 파트너를 진정시키는 프로의 화법",
+        "sections": [
+            {"title": "📌 불만 접수 및 강력한 공감 (Empathy First)", "pairs": [
+                ("I completely understand your frustration regarding this.", "이 건에 대해 화가 나신(답답하신) 마음을 완전히 이해합니다."),
+                ("I'm genuinely sorry you've had this negative experience.", "이런 부정적인 경험을 하시게 되어 진심으로 죄송합니다."),
+                ("Thank you for bringing this critical issue to our attention.", "이 중대한 문제를 저희에게 알려주셔서 정말 감사합니다."),
+                ("Let me drop everything and look into this right away.", "제가 하던 일을 다 멈추고 당장 이 문제를 알아보겠습니다."),
+                ("I hear you loud and clear. Let's figure this out together.", "무슨 말씀이신지 뼈저리게 이해했습니다. 이 문제를 함께 해결해 보시죠."),
+            ]},
+            {"title": "📌 해결책 제안 (Action-Oriented)", "pairs": [
+                ("Here is exactly what I can do for you today.", "오늘 제가 고객님을 위해 정확히 해드릴 수 있는 조치는 이렇습니다."),
+                ("We're going to do whatever it takes to make this right.", "이 문제를 바로잡기 위해 저희가 할 수 있는 모든 것을 다 하겠습니다."),
+                ("I will personally oversee this ticket until it gets resolved.", "이 티켓이 해결될 때까지 제가 개인적으로 끝까지 감독하겠습니다."),
+                ("As a gesture of goodwill, can I offer you a full refund or account credit?", "사과의 의미(호의의 제스처)로 전액 환불이나 계정 크레딧을 제공해 드려도 될까요?"),
+                ("Our engineering team will have a hotfix in place by tomorrow morning.", "저희 엔지니어링 팀이 내일 아침까지 핫픽스를 적용해 둘 것입니다."),
+            ]},
+            {"title": "📌 에스컬레이션 및 후속 조치 (Follow-up)", "pairs": [
+                ("I'll make sure to follow up with you by the end of business today.", "오늘 영업시간 종료 전까지 반드시 후속 연락(업데이트)을 드리겠습니다."),
+                ("I've escalated this directly to our senior leadership team.", "이 건을 저희 시니어 임원진 팀에 직접 에스컬레이션(보고)했습니다."),
+                ("We've already taken internal steps to prevent this from happening again.", "이런 일이 재발하지 않도록 이미 내부적인 조치를 취했습니다."),
+                ("Is there absolutely anything else I can help you with today?", "오늘 제가 도와드릴 수 있는 다른 일이 조금이라도 더 있을까요?"),
+            ]},
+        ],
+        "tip": '고객 불만 처리의 4단계 황금률: 1) 강력한 공감 2) 진심 어린 사과 3) 즉각적 해결책 4) 재발 방지 팔로업.\n"I hear you"는 단순히 "네 말이 들려"가 아니라 "당신의 불만과 심정을 100% 이해한다"는 매우 강력한 심리적 공감 표현입니다.\n절대로 고객에게 "That\'s not our fault" (우리 잘못이 아니다)라거나 방어적으로 나서지 마세요. 우선 공감부터 하는 것이 글로벌 CS의 기본입니다.',
+    },
+    {
+        "day": 52, "phase": 4,
+        "title_en": "Follow-up & Relationship Management",
+        "title_kr": "팔로업 & 비즈니스 관계 관리",
+        "desc": "미팅 후 연락을 지속하며 내 사람으로 만드는 스킬",
+        "sections": [
+            {"title": "📌 미팅 직후의 깔끔한 팔로업 이메일", "pairs": [
+                ("Thanks again for taking the time to meet with me today.", "오늘 저와 만나기 위해 시간 내주셔서 다시 한번 감사드립니다."),
+                ("As promised during our chat, I've attached the presentation materials.", "우리 대화 중에 약속드린 대로, 프레젠테이션 자료를 첨부했습니다."),
+                ("I just wanted to briefly recap the main points we discussed.", "우리가 논의했던 주요 포인트들을 짧게 요약(Recap)해 드리고 싶었습니다."),
+                ("Here are the next action steps we agreed upon.", "우리가 합의한 다음 액션 스텝들은 다음과 같습니다."),
+                ("Please let me know if I missed anything important.", "제가 중요한 걸 빠뜨렸다면 꼭 알려주세요."),
+            ]},
+            {"title": "📌 진행 상황 중간 공유 (Keeping them warm)", "pairs": [
+                ("I just wanted to drop a quick note to give you an update.", "업데이트 상황을 전해드리기 위해 짧게 메시지를 남깁니다."),
+                ("We are perfectly on schedule for the upcoming delivery.", "다가오는 납품(출시) 일정에 맞춰 완벽하게 진행 중입니다."),
+                ("We hit a minor snag with the API, but it's already been resolved.", "API 쪽에 사소한 문제(Snag)가 있었지만 이미 다 해결되었습니다."),
+                ("We'll be 100% ready for the live demo by next Wednesday.", "다음 주 수요일까지 라이브 데모 준비를 100% 마치겠습니다."),
+            ]},
+            {"title": "📌 시간이 지난 후 관계 유지 (Networking touches)", "pairs": [
+                ("Just checking in. How are things going on your end?", "그냥 안부 차 연락드렸어요. 그쪽 상황은 좀 잘 돌아가고 있나요?"),
+                ("I immediately thought of you when I read this tech article.", "이 테크 기사를 읽자마자 당신 생각이 나서 보내드립니다."),
+                ("Let's definitely grab lunch or coffee next time you're in Seoul.", "다음에 서울 오시면 무조건 점심이나 커피 한잔 하시죠."),
+                ("Happy holidays! I hope you have a restful break with your family.", "행복한 연말 보내세요! 가족들과 함께 푹 쉬는 휴가 되시길 바랍니다."),
+                ("Huge congrats on the successful Series B launch!", "성공적인 시리즈 B 투자 유치(출시)를 진심으로 축하드립니다!"),
+            ]},
+        ],
+        "tip": '"Checking in"은 비즈니스나 네트워킹에서 특별한 목적 없이 "안부를 묻다/상황을 확인하다"는 뜻으로 팔로업 이메일 제목으로 가장 많이 쓰이는 문구입니다.\n"Snag"는 옷에 난 작은 올 풀림에서 유래하여, 치명적이지 않은 "아주 사소한 문제나 장애물"을 뜻하는 유용한 단어입니다.\n세일즈와 네트워킹의 핵심은 잊혀지지 않도록 가끔씩 부담 없는 기사나 축하 메시지를 던져(Touches) 관계를 유지하는 것입니다.',
+    },
+    {
+        "day": 53, "phase": 4,
+        "title_en": "Investor Meetings & Fundraising",
+        "title_kr": "투자자 미팅 & 펀드레이징",
+        "desc": "VC(벤처캐피탈)에게 우리 사업을 매력적으로 어필하기",
+        "sections": [
+            {"title": "📌 문제와 시장 규모 어필 (The Problem & Market)", "pairs": [
+                ("We are solving a massive, deeply painful problem in the B2B market.", "저희는 B2B 시장에서 매우 거대하고 고통스러운 문제를 해결하고 있습니다."),
+                ("The Total Addressable Market (TAM) is estimated at $10 billion.", "전체 접근 가능 시장(TAM) 규모는 약 100억 달러로 추정됩니다."),
+                ("Our active user base has organically grown 300% year-over-year (YoY).", "저희의 활성 유저 베이스는 전년 대비(YoY) 300% 자연 성장(오가닉)했습니다."),
+                ("We have incredibly strong unit economics.", "저희는 엄청나게 건전한 단위경제학(Unit economics)을 갖추고 있습니다."),
+                ("We are currently sitting at $500K in ARR (Annual Recurring Revenue).", "저희는 현재 연간 반복 매출(ARR) 50만 달러 고지에 서 있습니다."),
+            ]},
+            {"title": "📌 팀의 역량과 경쟁 우위 (Moat)", "pairs": [
+                ("Our founding team has deep, specialized domain expertise.", "저희 창업 팀은 깊고 전문화된 도메인 전문성을 보유하고 있습니다."),
+                ("Our biggest moat is our proprietary AI training data.", "저희의 가장 큰 해자(경쟁 우위 방어벽)는 독자적인 AI 학습 데이터입니다."),
+                ("Literally no one else in the market is approaching it this way.", "시장에서 문자 그대로 그 누구도 이런 방식으로 접근하고 있지 않습니다."),
+                ("We have a clear first-mover advantage in the Southeast Asian market.", "저희는 동남아시아 시장에서 명확한 선발주자 이점(First-mover advantage)을 쥐고 있습니다."),
+            ]},
+            {"title": "📌 자금 조달 요청 (The Ask)", "pairs": [
+                ("We are currently raising a $5M Series A round.", "저희는 현재 500만 달러 규모의 시리즈 A 라운드를 진행(모금) 중입니다."),
+                ("The fresh capital will be heavily invested in hiring and global expansion.", "이 신규 자금은 채용과 글로벌 확장에 집중적으로 투자될 예정입니다."),
+                ("We already have a term sheet from a top-tier lead investor.", "저희는 이미 탑티어 리드 투자자로부터 텀시트(투자의향서)를 받았습니다."),
+                ("Would your firm be interested in participating in this round?", "귀사의 펀드도 이번 라운드에 참여하실 의향이 있으신가요?"),
+            ]},
+            {"title": "📌 투자자의 흔한 압박 질문 방어", "pairs": [
+                ("What's your current monthly burn rate?", "현재 월간 현금 소진율(Burn rate)이 어떻게 되나요?"),
+                ("We have a solid 18 months of runway left in the bank.", "은행에 든든하게 18개월 치의 런웨이(생존 가능 기간)가 남아 있습니다."),
+                ("Our Customer Acquisition Cost (CAC) is dropping significantly.", "저희의 고객 획득 비용(CAC)이 눈에 띄게 떨어지고 있습니다."),
+                ("We project to hit break-even by Q4 of next year.", "내년 4분기에는 손익분기점(Break-even)에 도달할 것으로 예상합니다."),
+            ]},
+        ],
+        "tip": '"Moat"(해자)는 성 주위를 파놓은 물길을 뜻하는데, 비즈니스에서는 워렌 버핏이 유행시킨 용어로 경쟁자가 감히 넘볼 수 없는 "독보적인 경쟁 우위"를 뜻합니다.\n투자 용어 필수 숙지: ARR(연간 반복 매출), YoY(전년 대비), Burn rate(월간 현금 소모량), Runway(남은 현금으로 회사가 버틸 수 있는 개월 수).',
+    },
+    {
+        "day": 54, "phase": 4,
+        "title_en": "Startup Pitching",
+        "title_kr": "스타트업 엘리베이터 피칭",
+        "desc": "30초 만에 상대방을 매료시키는 마법의 스피치",
+        "sections": [
+            {"title": "📌 초단기 엘리베이터 피치 (The 30-Second Hook)", "pairs": [
+                ("We help SaaS companies reduce churn using predictive AI.", "저희는 예측형 AI를 사용해 SaaS 기업들이 이탈률(Churn)을 줄이도록 돕습니다."),
+                ("Think of it as a smart, automated assistant for HR teams.", "이걸 인사(HR) 팀을 위한 스마트하고 자동화된 비서라고 생각해 보세요."),
+                ("We've already saved our pilot clients hundreds of manual hours.", "저희는 이미 파일럿 고객사들에게 수백 시간의 수작업 시간을 절약해 드렸습니다."),
+                ("We're growing at breakneck speed and looking for strategic partners.", "저희는 맹렬한 속도(Breakneck speed)로 성장 중이며 전략적 파트너를 찾고 있습니다."),
+            ]},
+            {"title": "📌 문제 제기와 해결책 (Pain & Solution)", "pairs": [
+                ("Let me paint a picture of the problem we're solving.", "저희가 풀고 있는 문제 상황을 한번 그려(상상해) 보여 드릴게요."),
+                ("The current industry process is painfully slow, manual, and error-prone.", "현재 업계의 프로세스는 고통스러울 정도로 느리고, 수동적이며, 오류가 잦습니다."),
+                ("Our plug-and-play solution automates this entire clunky workflow.", "저희의 플러그앤플레이(바로 꽂아 쓰는) 솔루션은 이 전체의 번거로운 워크플로우를 자동화합니다."),
+                ("Since implementation, we've reduced data processing time by 70%.", "도입 이후, 저희는 데이터 처리 시간을 70%나 단축했습니다."),
+            ]},
+            {"title": "📌 거대한 비전과 기회 (The Vision)", "pairs": [
+                ("Our ultimate vision is to become the go-to platform for cloud security.", "저희의 궁극적인 비전은 클라우드 보안을 위한 대표(Go-to) 플랫폼이 되는 것입니다."),
+                ("Believe it or not, we're just scratching the surface here.", "믿기 힘드시겠지만, 저희는 이제 겨우 빙산의 일각(표면)을 긁었을 뿐입니다."),
+                ("The market opportunity in front of us is absolutely massive.", "우리 앞에 놓인 시장 기회는 절대적으로 거대합니다."),
+                ("We're building something that will fundamentally change how developers code.", "저희는 개발자들이 코딩하는 방식을 근본적으로 바꿀 무언가를 만들고 있습니다."),
+            ]},
+            {"title": "📌 강렬한 클로징 (The Ask & Close)", "pairs": [
+                ("We'd absolutely love to have you on board for this journey.", "이 위대한 여정에 당신이 함께(승선)해주신다면 정말 좋겠습니다."),
+                ("I'm happy to dive deeper into the metrics if you have any questions.", "질문이 있으시다면 지표(Metrics)에 대해 훨씬 더 깊게 파고들 용의가 있습니다."),
+                ("Let's partner up and make this happen together.", "파트너를 맺고 이걸 함께 현실로 만들어 봅시다."),
+                ("Here's my card. I'd love to continue this conversation over coffee.", "제 명함입니다. 커피 한잔하면서 이 대화를 꼭 이어가고 싶습니다."),
+            ]},
+        ],
+        "tip": '"Scratching the surface"는 피부의 겉만 살짝 긁었다는 뜻으로 "이건 시작에 불과하다, 아직 보여줄 잠재력이 엄청나다"는 것을 어필하는 엄청난 관용어입니다.\n"Go-to"는 문제가 생겼을 때 가장 먼저 찾아가는 사람이나 장소를 뜻하며, "the go-to platform"은 그 업계의 대명사(예: 검색의 구글)가 되겠다는 강력한 포부입니다.',
+    },
+    {
+        "day": 55, "phase": 4,
+        "title_en": "Partnership & Collaboration Proposals",
+        "title_kr": "파트너십 & 협업 제안",
+        "desc": "타 기업과 윈윈하는 파트너십 구조 논의하기",
+        "sections": [
+            {"title": "📌 매력적인 파트너십 제안 (Synergy)", "pairs": [
+                ("I strongly believe there's a massive synergy between our two companies.", "저는 우리 두 회사 사이에 엄청난 시너지가 있다고 강하게 믿습니다."),
+                ("We think a strategic partnership would be mutually highly beneficial.", "전략적 파트너십이 상호 간에 매우 큰 이익이 될 것이라 생각합니다."),
+                ("We'd love to sit down and explore a potential collaboration with you.", "직접 앉아서 잠재적인 협업 가능성을 모색(탐구)해보고 싶습니다."),
+                ("Our technological strengths complement your market reach perfectly.", "저희의 기술적 강점이 귀사의 시장 장악력을 완벽하게 보완해 줍니다."),
+                ("Here's a glimpse of what we can bring to the table.", "저희가 이 협상 테이블에 가져올 수 있는(기여할 수 있는) 것들을 살짝 보여드릴게요."),
+            ]},
+            {"title": "📌 비즈니스 모델 및 협업 구조 논의", "pairs": [
+                ("How do you envision structuring this kind of partnership?", "이런 종류의 파트너십을 어떤 구조로 짤지 구상(Envision)해 보신 게 있나요?"),
+                ("We're very open to discussing a revenue-sharing model.", "저희는 수익 공유(Rev-share) 모델을 논의하는 것에 매우 열려 있습니다."),
+                ("Why don't we start small with a joint co-development project?", "합작 공동 개발 프로젝트로 작게 먼저 시작해 보는 건 어떨까요?"),
+                ("Who would be the primary point of contact (POC) on your side?", "귀사 측의 주요 연락 담당자(POC)는 누구로 지정하면 될까요?"),
+                ("Let's define clear roles, responsibilities, and KPIs from day one.", "첫날부터 명확한 역할, 책임, 그리고 KPI를 확실히 정의하고 갑시다."),
+            ]},
+            {"title": "📌 파트너십의 기대 효과 (Win-Win)", "pairs": [
+                ("Together, we can penetrate a much larger demographic.", "함께 힘을 합치면 훨씬 더 큰 고객층(인구통계)을 공략(침투)할 수 있습니다."),
+                ("This alliance will drastically accelerate our go-to-market strategy.", "이 동맹은 우리의 시장 진출(Go-to-market) 전략을 극적으로 가속화할 것입니다."),
+                ("It's a textbook win-win situation for both parties involved.", "이건 양측 모두에게 교과서적인 윈윈 상황입니다."),
+                ("I'm fully confident this collaboration will create tangible value.", "저는 이 협업이 가시적(만질 수 있는 실질적) 가치를 창출할 것이라고 100% 확신합니다."),
+            ]},
+        ],
+        "tip": '"Bring to the table"은 포커 게임 등에서 테이블에 판돈을 올린다는 데서 유래하여, "협상이나 파트너십에서 내가 제공/기여할 수 있는 이점이나 역량"을 뜻하는 고급 비즈니스 관용어입니다.\n"POC (Point of Contact)"는 타 회사와 협업할 때 우리 쪽 소통 창구를 담당하는 실무자를 부르는 공식 명칭입니다.',
+    },
+    {
+        "day": 56, "phase": 4,
+        "title_en": "Global Team Collaboration",
+        "title_kr": "글로벌 팀 협업 및 시차 극복",
+        "desc": "다국적 팀과 문화적 차이, 시차를 넘어 소통하기",
+        "sections": [
+            {"title": "📌 시차 확인 및 미팅 조율 (Time zones)", "pairs": [
+                ("Just to check, what time zone are you currently based in?", "확인차 묻는데, 현재 어느 시간대(Time zone)에 계신가요?"),
+                ("I'm based in KST (Korean Standard Time) — which is UTC+9.", "저는 한국 표준시(KST)에 있어요 — UTC+9 시간대입니다."),
+                ("What time works best for you? My schedule is pretty flexible.", "언제가 가장 편하신가요? 제 일정은 꽤 유동적(Flexible)입니다."),
+                ("Let's find a sweet spot that works for both our time zones.", "우리 양쪽 시간대 모두에게 딱 좋은 시간(Sweet spot)을 찾아봅시다."),
+                ("Don't worry, I don't mind staying up late for this sync.", "걱정 마세요, 이 회의를 위해 늦게까지 깨어 있는 건 괜찮습니다."),
+            ]},
+            {"title": "📌 비동기 소통의 마스터 (Asynchronous Communication)", "pairs": [
+                ("I'll leave a detailed Slack message so you can review it during your morning.", "아침에 확인하실 수 있도록 슬랙에 아주 상세한 메시지를 남겨둘게요."),
+                ("Absolutely no need to reply right away — just whenever you get a chance.", "절대 바로 답장하실 필요 없어요 — 그냥 나중에 시간 나실 때 해주세요."),
+                ("I recorded a quick 2-minute Loom video to explain the issue better.", "이슈를 더 잘 설명하려고 2분짜리 짧은 룸(Loom) 영상을 녹화했어요."),
+                ("I've thoroughly documented the entire process in our Confluence page.", "이 전체 프로세스를 컨플루언스 페이지에 아주 철저하게 문서화해 두었습니다."),
+            ]},
+            {"title": "📌 언어 및 문화적 장벽 극복 (Empathy)", "pairs": [
+                ("Thank you so much for accommodating the massive time difference.", "엄청난 시차를 기꺼이 배려(맞춰주심)해 주셔서 정말 감사합니다."),
+                ("I really appreciate your patience with my English.", "제 영어가 부족한데도 인내심을 갖고 들어주셔서 진심으로 감사합니다."),
+                ("Could you please rephrase that? I want to make 100% sure I understand.", "그걸 다른 말로 다시 설명해주실 수 있나요? 제가 100% 이해했는지 확실히 하고 싶어서요."),
+                ("Just to make sure we're completely on the same page here...", "우리가 여기서 완전히 같은 생각(이해)을 하고 있는지 확인하고 넘어가자면..."),
+                ("Cultural differences aside, I think our technical visions are perfectly aligned.", "문화적 차이는 제쳐두더라도, 우리의 기술적 비전은 완벽하게 일치하는 것 같네요."),
+            ]},
+        ],
+        "tip": '글로벌 리모트 팀에서는 상대방이 자고 있을 때 깨우지 않도록 "비동기(Asynchronous, async) 커뮤니케이션"이 핵심 매너입니다.\n"No need to reply right away"는 퇴근한 외국 동료에게 슬랙을 남길 때 반드시 뒤에 붙여줘야 하는 젠틀한 배려의 문장입니다.\n"Sweet spot"은 야구 방망이에서 공이 맞으면 가장 잘 날아가는 지점에서 유래하여, "가장 최적의 타이밍이나 상태"를 뜻합니다.',
+    },
+]
+
+if __name__ == "__main__":
+    output_dir = os.path.dirname(os.path.abspath(__file__))
+    print("Phase 4: 비즈니스 커뮤니케이션 (Day 43-56) - 대폭 확장판 생성 중...")
+    write_days(DAYS, output_dir)
+    print("Done!")

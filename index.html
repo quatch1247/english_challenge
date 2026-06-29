@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>100일 영어 회화 챌린지 - 목차</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@400;500;600;700&display=swap');
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Inter', 'Noto Sans KR', sans-serif;
+            background: #f5f6fa; color: #1a1a2e;
+            padding: 2rem 1rem; max-width: 900px; margin: 0 auto;
+            line-height: 1.6;
+        }
+        .hero {
+            background: linear-gradient(135deg, #4361ee 0%, #3a0ca3 50%, #f72585 100%);
+            color: #fff; padding: 3rem 2.5rem; border-radius: 16px;
+            margin-bottom: 2rem; text-align: center;
+            position: relative; overflow: hidden;
+        }
+        .hero::before {
+            content: ''; position: absolute; top: -50%; right: -30%;
+            width: 400px; height: 400px;
+            background: rgba(255,255,255,0.05); border-radius: 50%;
+        }
+        .hero h1 { font-size: 2.2rem; font-weight: 800; margin-bottom: 0.5rem; }
+        .hero p { font-size: 1.05rem; opacity: 0.9; }
+        .hero .stats {
+            display: flex; justify-content: center; gap: 2rem; margin-top: 1.5rem;
+        }
+        .hero .stat {
+            background: rgba(255,255,255,0.15); padding: 0.8rem 1.5rem;
+            border-radius: 12px; backdrop-filter: blur(4px);
+        }
+        .hero .stat-num { font-size: 1.5rem; font-weight: 800; }
+        .hero .stat-label { font-size: 0.75rem; opacity: 0.8; text-transform: uppercase; letter-spacing: 1px; }
+        table { width: 100%; border-collapse: collapse; background: #fff;
+            border-radius: 14px; overflow: hidden; box-shadow: 0 2px 16px rgba(0,0,0,0.06); }
+        .phase-row td {
+            background: linear-gradient(90deg, #4361ee, #3a0ca3);
+            color: #fff; font-weight: 700; font-size: 0.9rem;
+            padding: 0.8rem 1.2rem; letter-spacing: 0.5px;
+        }
+        tr:not(.phase-row) td {
+            padding: 0.6rem 1.2rem; border-bottom: 1px solid #f0f1f5;
+        }
+        tr:not(.phase-row):hover td { background: #f8f9ff; }
+        .day-col { width: 90px; font-weight: 700; font-size: 0.85rem; color: #4361ee; }
+        .title-col { font-weight: 500; }
+        .kr-col { color: #5a6178; font-size: 0.9rem; }
+        a { color: inherit; text-decoration: none; }
+        a:hover { color: #4361ee; }
+        .footer { text-align: center; margin-top: 2rem; font-size: 0.8rem; color: #999; }
+        @media print {
+            body { padding: 0; background: #fff; }
+            .hero { background: none !important; color: #000; border: 2px solid #000; }
+            .hero::before { display: none; }
+            .stat { background: #eee !important; color: #000; }
+            table { box-shadow: none; }
+            .phase-row td { background: #ddd !important; color: #000; }
+            tr:not(.phase-row):hover td { background: none; }
+        }
+        @media (max-width: 600px) {
+            .hero .stats { flex-direction: column; gap: 0.5rem; }
+            .kr-col { display: none; }
+        }
+    </style>
+</head>
+<body>
+    <div class="hero">
+        <h1>🚀 100일 영어 회화 챌린지</h1>
+        <p>교과서 영어가 아닌, 원어민이 실제로 쓰는 표현만 모았습니다</p>
+        <div class="stats">
+            <div class="stat"><div class="stat-num">100</div><div class="stat-label">Days</div></div>
+            <div class="stat"><div class="stat-num">7</div><div class="stat-label">Phases</div></div>
+            <div class="stat"><div class="stat-num">1,500+</div><div class="stat-label">Expressions</div></div>
+        </div>
+    </div>
+    <table>
+
+            <tr class="phase-row">
+                <td colspan="3">Phase 1: 기초 일상 회화 (Day 1~14)</td>
+            </tr>
+            <tr>
+                <td class="day-col"><a href="day_001.html">Day 001</a></td>
+                <td class="title-col"><a href="day_001.html">Basic Greetings & First Impressions</a></td>
+                <td class="kr-col">기본 인사 & 첫인상</td>
+            </tr>
+            <tr>
+                <td class="day-col"><a href="day_002.html">Day 002</a></td>
+                <td class="title-col"><a href="day_002.html">Self-Introduction That Actually Works</a></td>
+                <td class="kr-col">진짜 자기소개</td>
+            </tr>
+            <tr>
+                <td class="day-col"><a href="day_003.html">Day 003</a></td>
+                <td class="title-col"><a href="day_003.html">Small Talk (Weather, Commute, Daily Life)</a></td>
+                <td class="kr-col">스몰토크 (날씨, 출퇴근, 일상)</td>
+            </tr>
+            <tr>
+                <td class="day-col"><a href="day_004.html">Day 004</a></td>
+                <td class="title-col"><a href="day_004.html">Saying Thank You & You're Welcome</a></td>
+                <td class="kr-col">감사와 대답</td>
+            </tr>
+            <tr>
+                <td class="day-col"><a href="day_005.html">Day 005</a></td>
+                <td class="title-col"><a href="day_005.html">Apologies & Forgiveness</a></td>
+                <td class="kr-col">사과와 용서</td>
+            </tr>
+            <tr>
+                <td class="day-col"><a href="day_006.html">Day 006</a></td>
+                <td class="title-col"><a href="day_006.html">Agreeing & Disagreeing Gracefully</a></td>
+                <td class="kr-col">우아하게 동의하고 반대하기</td>
+            </tr>
+            <tr>
+                <td class="day-col"><a href="day_007.html">Day 007</a></td>
+                <td class="title-col"><a href="day_007.html">Asking for Help & Favors</a></td>
+                <td class="kr-col">도움과 부탁 요청하기</td>
+            </tr>
+            <tr>
+                <td class="day-col"><a href="day_008.html">Day 008</a></td>
+                <td class="title-col"><a href="day_008.html">Offering Help & Suggestions</a></td>
+                <td class="kr-col">도움과 제안 건네기</td>
+            </tr>
+            <tr>
+                <td class="day-col"><a href="day_009.html">Day 009</a></td>
+                <td class="title-col"><a href="day_009.html">Expressing Feelings (Stress, Happiness, Burnout)</a></td>
+                <td class="kr-col">감정 표현하기 (스트레스, 번아웃, 기쁨)</td>
+            </tr>
+            <tr>
+                <td class="day-col"><a href="day_010.html">Day 010</a></td>
+                <td class="title-col"><a href="day_010.html">Telecommuting & Remote Work Phrases</a></td>
+                <td class="kr-col">재택근무 & 리모트 워크 표현</td>
+            </tr>
+            <tr>
+                <td class="day-col"><a href="day_011.html">Day 011</a></td>
+                <td class="title-col"><a href="day_011.html">Making Plans & Setting Appointments</a></td>
+                <td class="kr-col">약속 잡기 & 일정 조율</td>
+            </tr>
+            <tr>
+                <td class="day-col"><a href="day_012.html">Day 012</a></td>
+                <td class="title-col"><a href="day_012.html">Food, Dining & Ordering</a></td>
+                <td class="kr-col">식사, 레스토랑 & 음식 주문</td>
+            </tr>
+            <tr>
+                <td class="day-col"><a href="day_013.html">Day 013</a></td>
+                <td class="title-col"><a href="day_013.html">Handling Mistakes & Correcting Others</a></td>
+                <td class="kr-col">실수 처리 & 정중하게 바로잡기</td>
+            </tr>
+            <tr>
+                <td class="day-col"><a href="day_014.html">Day 014</a></td>
+                <td class="title-col"><a href="day_014.html">Giving & Receiving Feedback</a></td>
+                <td class="kr-col">피드백 주고받기</td>
+            </tr>
+            <tr class="phase-row">
+                <td colspan="3">Phase 2: 직장 기본 회화 (Day 15~28)</td>
+            </tr>
+            <tr>
+                <td class="day-col"><a href="day_015.html">Day 015</a></td>
+                <td class="title-col"><a href="day_015.html">Starting a Meeting</a></td>
+                <td class="kr-col">회의 시작하기</td>
+            </tr>
+            <tr>
+                <td class="day-col"><a href="day_016.html">Day 016</a></td>
+                <td class="title-col"><a href="day_016.html">Sharing Updates & Progress</a></td>
+                <td class="kr-col">진행 상황 공유하기</td>
+            </tr>
+            <tr>
+                <td class="day-col"><a href="day_017.html">Day 017</a></td>
+                <td class="title-col"><a href="day_017.html">Asking for Clarification</a></td>
+                <td class="kr-col">명확히 질문하기 (재확인)</td>
+            </tr>
+            <tr>
+                <td class="day-col"><a href="day_018.html">Day 018</a></td>
+                <td class="title-col"><a href="day_018.html">Presenting Ideas & Opinions</a></td>
+                <td class="kr-col">의견과 아이디어 제시하기</td>
+            </tr>
+            <tr>
+                <td class="day-col"><a href="day_019.html">Day 019</a></td>
+                <td class="title-col"><a href="day_019.html">Writing Professional Emails</a></td>
+                <td class="kr-col">프로페셔널 이메일 작성</td>
+            </tr>
+            <tr>
+                <td class="day-col"><a href="day_020.html">Day 020</a></td>
+                <td class="title-col"><a href="day_020.html">Handling Interruptions</a></td>
+                <td class="kr-col">대화 끊고 끼어들기</td>
+            </tr>
+            <tr>
+                <td class="day-col"><a href="day_021.html">Day 021</a></td>
+                <td class="title-col"><a href="day_021.html">Delegating & Giving Instructions</a></td>
+                <td class="kr-col">업무 지시 및 위임하기</td>
+            </tr>
+            <tr>
+                <td class="day-col"><a href="day_022.html">Day 022</a></td>
+                <td class="title-col"><a href="day_022.html">Reporting to Managers</a></td>
+                <td class="kr-col">상사/매니저에게 보고하기</td>
+            </tr>
+            <tr>
+                <td class="day-col"><a href="day_023.html">Day 023</a></td>
+                <td class="title-col"><a href="day_023.html">Managing Deadlines & Priorities</a></td>
+                <td class="kr-col">마감일과 우선순위 관리</td>
+            </tr>
+            <tr>
+                <td class="day-col"><a href="day_024.html">Day 024</a></td>
+                <td class="title-col"><a href="day_024.html">Brainstorming & Pitching</a></td>
+                <td class="kr-col">브레인스토밍 & 아이디어 피칭</td>
+            </tr>
+            <tr>
+                <td class="day-col"><a href="day_025.html">Day 025</a></td>
+                <td class="title-col"><a href="day_025.html">Handling Compliments & Achievements</a></td>
+                <td class="kr-col">칭찬과 성과 처리하기</td>
+            </tr>
+            <tr>
+                <td class="day-col"><a href="day_026.html">Day 026</a></td>
+                <td class="title-col"><a href="day_026.html">Concluding a Meeting & Follow-ups</a></td>
+                <td class="kr-col">회의 마무리 및 후속 조치</td>
+            </tr>
+            <tr>
+                <td class="day-col"><a href="day_027.html">Day 027</a></td>
+                <td class="title-col"><a href="day_027.html">Small Talk with Global Coworkers</a></td>
+                <td class="kr-col">글로벌 동료와의 캐주얼 네트워킹</td>
+            </tr>
+            <tr>
+                <td class="day-col"><a href="day_028.html">Day 028</a></td>
+                <td class="title-col"><a href="day_028.html">Surviving the Office: Idioms & Slang</a></td>
+                <td class="kr-col">오피스 생존 필수 관용어</td>
+            </tr>
+            <tr class="phase-row">
+                <td colspan="3">Phase 3: 개발자 & 테크 회화 (Day 29~42)</td>
+            </tr>
+            <tr>
+                <td class="day-col"><a href="day_029.html">Day 029</a></td>
+                <td class="title-col"><a href="day_029.html">Daily Standup Meetings</a></td>
+                <td class="kr-col">데일리 스탠드업</td>
+            </tr>
+            <tr>
+                <td class="day-col"><a href="day_030.html">Day 030</a></td>
+                <td class="title-col"><a href="day_030.html">Code Reviews & PR Discussions</a></td>
+                <td class="kr-col">코드 리뷰 & PR 논의</td>
+            </tr>
+            <tr>
+                <td class="day-col"><a href="day_031.html">Day 031</a></td>
+                <td class="title-col"><a href="day_031.html">Bug Reports & Debugging</a></td>
+                <td class="kr-col">버그 리포트 & 디버깅</td>
+            </tr>
+            <tr>
+                <td class="day-col"><a href="day_032.html">Day 032</a></td>
+                <td class="title-col"><a href="day_032.html">Tech Stack & Architecture Discussions</a></td>
+                <td class="kr-col">기술 스택 & 아키텍처 논의</td>
+            </tr>
+            <tr>
+                <td class="day-col"><a href="day_033.html">Day 033</a></td>
+                <td class="title-col"><a href="day_033.html">API Design & Integration</a></td>
+                <td class="kr-col">API 설계 & 연동</td>
+            </tr>
+            <tr>
+                <td class="day-col"><a href="day_034.html">Day 034</a></td>
+                <td class="title-col"><a href="day_034.html">Deployment & Release</a></td>
+                <td class="kr-col">배포 & 릴리즈</td>
+            </tr>
+            <tr>
+                <td class="day-col"><a href="day_035.html">Day 035</a></td>
+                <td class="title-col"><a href="day_035.html">Incident Response & On-Call</a></td>
+                <td class="kr-col">장애 대응 & 온콜</td>
+            </tr>
+            <tr>
+                <td class="day-col"><a href="day_036.html">Day 036</a></td>
+                <td class="title-col"><a href="day_036.html">Sprint Planning & Retrospectives</a></td>
+                <td class="kr-col">스프린트 계획 & 애자일 회고</td>
+            </tr>
+            <tr>
+                <td class="day-col"><a href="day_037.html">Day 037</a></td>
+                <td class="title-col"><a href="day_037.html">Explaining Pull Requests & Code Changes</a></td>
+                <td class="kr-col">PR 설명 & 코드 변경점 브리핑</td>
+            </tr>
+            <tr>
+                <td class="day-col"><a href="day_038.html">Day 038</a></td>
+                <td class="title-col"><a href="day_038.html">Pair Programming & Collaboration</a></td>
+                <td class="kr-col">페어 프로그래밍 & 협업</td>
+            </tr>
+            <tr>
+                <td class="day-col"><a href="day_039.html">Day 039</a></td>
+                <td class="title-col"><a href="day_039.html">Tech Interviews — Both Sides</a></td>
+                <td class="kr-col">기술 면접 (면접관 & 지원자)</td>
+            </tr>
+            <tr>
+                <td class="day-col"><a href="day_040.html">Day 040</a></td>
+                <td class="title-col"><a href="day_040.html">Explaining System Architecture</a></td>
+                <td class="kr-col">시스템 아키텍처 설명</td>
+            </tr>
+            <tr>
+                <td class="day-col"><a href="day_041.html">Day 041</a></td>
+                <td class="title-col"><a href="day_041.html">AI & Machine Learning Conversations</a></td>
+                <td class="kr-col">AI & 머신러닝 실무 대화</td>
+            </tr>
+            <tr>
+                <td class="day-col"><a href="day_042.html">Day 042</a></td>
+                <td class="title-col"><a href="day_042.html">Database & Data Discussions</a></td>
+                <td class="kr-col">데이터베이스 & 쿼리 성능 논의</td>
+            </tr>
+            <tr class="phase-row">
+                <td colspan="3">Phase 4: 비즈니스 커뮤니케이션 (Day 43~56)</td>
+            </tr>
+            <tr>
+                <td class="day-col"><a href="day_043.html">Day 043</a></td>
+                <td class="title-col"><a href="day_043.html">First Meeting with Clients</a></td>
+                <td class="kr-col">거래처 첫 미팅</td>
+            </tr>
+            <tr>
+                <td class="day-col"><a href="day_044.html">Day 044</a></td>
+                <td class="title-col"><a href="day_044.html">Product & Service Introduction</a></td>
+                <td class="kr-col">제품/서비스 소개 및 데모</td>
+            </tr>
+            <tr>
+                <td class="day-col"><a href="day_045.html">Day 045</a></td>
+                <td class="title-col"><a href="day_045.html">Negotiation & Pricing</a></td>
+                <td class="kr-col">협상 & 가격 논의</td>
+            </tr>
+            <tr>
+                <td class="day-col"><a href="day_046.html">Day 046</a></td>
+                <td class="title-col"><a href="day_046.html">Writing & Presenting Proposals</a></td>
+                <td class="kr-col">제안서 작성 & 발표</td>
+            </tr>
+            <tr>
+                <td class="day-col"><a href="day_047.html">Day 047</a></td>
+                <td class="title-col"><a href="day_047.html">Contract & Legal Discussions</a></td>
+                <td class="kr-col">계약 & 법적 조건 논의</td>
+            </tr>
+            <tr>
+                <td class="day-col"><a href="day_048.html">Day 048</a></td>
+                <td class="title-col"><a href="day_048.html">Conferences & Networking Events</a></td>
+                <td class="kr-col">컨퍼런스 & 글로벌 네트워킹</td>
+            </tr>
+            <tr>
+                <td class="day-col"><a href="day_049.html">Day 049</a></td>
+                <td class="title-col"><a href="day_049.html">Giving Presentations</a></td>
+                <td class="kr-col">프레젠테이션 (발표) 하기</td>
+            </tr>
+            <tr>
+                <td class="day-col"><a href="day_050.html">Day 050</a></td>
+                <td class="title-col"><a href="day_050.html">Video Call Etiquette & Phrases</a></td>
+                <td class="kr-col">화상회의 에티켓 & 필수 표현</td>
+            </tr>
+            <tr>
+                <td class="day-col"><a href="day_051.html">Day 051</a></td>
+                <td class="title-col"><a href="day_051.html">Handling Complaints & Difficult Situations</a></td>
+                <td class="kr-col">클레임 & 어려운 상황 대처</td>
+            </tr>
+            <tr>
+                <td class="day-col"><a href="day_052.html">Day 052</a></td>
+                <td class="title-col"><a href="day_052.html">Follow-up & Relationship Management</a></td>
+                <td class="kr-col">팔로업 & 비즈니스 관계 관리</td>
+            </tr>
+            <tr>
+                <td class="day-col"><a href="day_053.html">Day 053</a></td>
+                <td class="title-col"><a href="day_053.html">Investor Meetings & Fundraising</a></td>
+                <td class="kr-col">투자자 미팅 & 펀드레이징</td>
+            </tr>
+            <tr>
+                <td class="day-col"><a href="day_054.html">Day 054</a></td>
+                <td class="title-col"><a href="day_054.html">Startup Pitching</a></td>
+                <td class="kr-col">스타트업 엘리베이터 피칭</td>
+            </tr>
+            <tr>
+                <td class="day-col"><a href="day_055.html">Day 055</a></td>
+                <td class="title-col"><a href="day_055.html">Partnership & Collaboration Proposals</a></td>
+                <td class="kr-col">파트너십 & 협업 제안</td>
+            </tr>
+            <tr>
+                <td class="day-col"><a href="day_056.html">Day 056</a></td>
+                <td class="title-col"><a href="day_056.html">Global Team Collaboration</a></td>
+                <td class="kr-col">글로벌 팀 협업 및 시차 극복</td>
+            </tr>
+            <tr class="phase-row">
+                <td colspan="3">Phase 5: 소셜 & 관계 구축 (Day 57~70)</td>
+            </tr>
+            <tr>
+                <td class="day-col"><a href="day_057.html">Day 057</a></td>
+                <td class="title-col"><a href="day_057.html">Getting to Know Coworkers</a></td>
+                <td class="kr-col">동료와 친해지기</td>
+            </tr>
+            <tr>
+                <td class="day-col"><a href="day_058.html">Day 058</a></td>
+                <td class="title-col"><a href="day_058.html">Inviting & Accepting</a></td>
+                <td class="kr-col">초대하기 & 수락/거절하기</td>
+            </tr>
+            <tr>
+                <td class="day-col"><a href="day_059.html">Day 059</a></td>
+                <td class="title-col"><a href="day_059.html">Dating & Romantic Interest</a></td>
+                <td class="kr-col">데이트 & 관심 표현 (이성)</td>
+            </tr>
+            <tr>
+                <td class="day-col"><a href="day_060.html">Day 060</a></td>
+                <td class="title-col"><a href="day_060.html">Family & Close Friends</a></td>
+                <td class="kr-col">가족 & 찐친과의 대화</td>
+            </tr>
+            <tr>
+                <td class="day-col"><a href="day_061.html">Day 061</a></td>
+                <td class="title-col"><a href="day_061.html">Giving Compliments</a></td>
+                <td class="kr-col">기분 좋게 칭찬하기</td>
+            </tr>
+            <tr>
+                <td class="day-col"><a href="day_062.html">Day 062</a></td>
+                <td class="title-col"><a href="day_062.html">Expressing Sympathy & Condolences</a></td>
+                <td class="kr-col">위로와 조의 표하기</td>
+            </tr>
+            <tr>
+                <td class="day-col"><a href="day_063.html">Day 063</a></td>
+                <td class="title-col"><a href="day_063.html">Resolving Conflicts & Arguments</a></td>
+                <td class="kr-col">갈등 해결 & 말다툼 풀기</td>
+            </tr>
+            <tr>
+                <td class="day-col"><a href="day_064.html">Day 064</a></td>
+                <td class="title-col"><a href="day_064.html">Asking for Advice & Giving Advice</a></td>
+                <td class="kr-col">조언 구하기 & 조언해주기</td>
+            </tr>
+            <tr>
+                <td class="day-col"><a href="day_065.html">Day 065</a></td>
+                <td class="title-col"><a href="day_065.html">Encouragement & Cheering Up</a></td>
+                <td class="kr-col">격려와 응원</td>
+            </tr>
+            <tr>
+                <td class="day-col"><a href="day_066.html">Day 066</a></td>
+                <td class="title-col"><a href="day_066.html">Apologies that Rebuild Trust</a></td>
+                <td class="kr-col">신뢰를 회복하는 깊은 사과</td>
+            </tr>
+            <tr>
+                <td class="day-col"><a href="day_067.html">Day 067</a></td>
+                <td class="title-col"><a href="day_067.html">Gossiping & Venting</a></td>
+                <td class="kr-col">가벼운 뒷담화 & 하소연</td>
+            </tr>
+            <tr>
+                <td class="day-col"><a href="day_068.html">Day 068</a></td>
+                <td class="title-col"><a href="day_068.html">Saying Goodbye & Farewell</a></td>
+                <td class="kr-col">퇴사자 및 친구와의 작별 인사</td>
+            </tr>
+            <tr>
+                <td class="day-col"><a href="day_069.html">Day 069</a></td>
+                <td class="title-col"><a href="day_069.html">Talking About Future & Dreams</a></td>
+                <td class="kr-col">미래 계획과 꿈 나누기</td>
+            </tr>
+            <tr>
+                <td class="day-col"><a href="day_070.html">Day 070</a></td>
+                <td class="title-col"><a href="day_070.html">Sharing Success & Milestones</a></td>
+                <td class="kr-col">성공 축하 & 인생의 마일스톤</td>
+            </tr>
+            <tr class="phase-row">
+                <td colspan="3">Phase 6: 관용어 & 고급 표현 (Day 71~84)</td>
+            </tr>
+            <tr>
+                <td class="day-col"><a href="day_071.html">Day 071</a></td>
+                <td class="title-col"><a href="day_071.html">Idioms for Starting & Initiating</a></td>
+                <td class="kr-col">시작과 착수 관련 관용어</td>
+            </tr>
+            <tr>
+                <td class="day-col"><a href="day_072.html">Day 072</a></td>
+                <td class="title-col"><a href="day_072.html">Idioms for Agreement & Alignment</a></td>
+                <td class="kr-col">동의와 조율 관련 관용어</td>
+            </tr>
+            <tr>
+                <td class="day-col"><a href="day_073.html">Day 073</a></td>
+                <td class="title-col"><a href="day_073.html">Idioms for Honesty & Directness</a></td>
+                <td class="kr-col">솔직함과 직설 관련 관용어</td>
+            </tr>
+            <tr>
+                <td class="day-col"><a href="day_074.html">Day 074</a></td>
+                <td class="title-col"><a href="day_074.html">Idioms for Working Hard & Overworking</a></td>
+                <td class="kr-col">야근과 고강도 노동 관련 관용어</td>
+            </tr>
+            <tr>
+                <td class="day-col"><a href="day_075.html">Day 075</a></td>
+                <td class="title-col"><a href="day_075.html">Idioms for Confusion & Cluelessness</a></td>
+                <td class="kr-col">혼란과 무지 관련 관용어</td>
+            </tr>
+            <tr>
+                <td class="day-col"><a href="day_076.html">Day 076</a></td>
+                <td class="title-col"><a href="day_076.html">Idioms for Risk & Caution</a></td>
+                <td class="kr-col">리스크와 경고 관련 관용어</td>
+            </tr>
+            <tr>
+                <td class="day-col"><a href="day_077.html">Day 077</a></td>
+                <td class="title-col"><a href="day_077.html">Idioms for Success & Victory</a></td>
+                <td class="kr-col">대성공과 승리 관련 관용어</td>
+            </tr>
+            <tr>
+                <td class="day-col"><a href="day_078.html">Day 078</a></td>
+                <td class="title-col"><a href="day_078.html">Idioms for Failure & Surrender</a></td>
+                <td class="kr-col">실패와 포기 관련 관용어</td>
+            </tr>
+            <tr>
+                <td class="day-col"><a href="day_079.html">Day 079</a></td>
+                <td class="title-col"><a href="day_079.html">Money & Cost Idioms</a></td>
+                <td class="kr-col">돈과 비용 관련 관용어</td>
+            </tr>
+            <tr>
+                <td class="day-col"><a href="day_080.html">Day 080</a></td>
+                <td class="title-col"><a href="day_080.html">Describing People & Personalities</a></td>
+                <td class="kr-col">사람 & 성격 묘사 관용어</td>
+            </tr>
+            <tr>
+                <td class="day-col"><a href="day_081.html">Day 081</a></td>
+                <td class="title-col"><a href="day_081.html">Time & Urgency Idioms</a></td>
+                <td class="kr-col">시간과 긴급함 관련 관용어</td>
+            </tr>
+            <tr>
+                <td class="day-col"><a href="day_082.html">Day 082</a></td>
+                <td class="title-col"><a href="day_082.html">Idioms for Focus & Distraction</a></td>
+                <td class="kr-col">집중과 산만함 관련 관용어</td>
+            </tr>
+            <tr>
+                <td class="day-col"><a href="day_083.html">Day 083</a></td>
+                <td class="title-col"><a href="day_083.html">Idioms for Rules & Control</a></td>
+                <td class="kr-col">규칙과 통제 관련 관용어</td>
+            </tr>
+            <tr>
+                <td class="day-col"><a href="day_084.html">Day 084</a></td>
+                <td class="title-col"><a href="day_084.html">Idioms for Secrets & Revelations</a></td>
+                <td class="kr-col">비밀과 폭로 관련 관용어</td>
+            </tr>
+            <tr class="phase-row">
+                <td colspan="3">Phase 7: 실전 시나리오 & 마스터리 (Day 85~100)</td>
+            </tr>
+            <tr>
+                <td class="day-col"><a href="day_085.html">Day 085</a></td>
+                <td class="title-col"><a href="day_085.html">Salary Negotiation</a></td>
+                <td class="kr-col">연봉 협상</td>
+            </tr>
+            <tr>
+                <td class="day-col"><a href="day_086.html">Day 086</a></td>
+                <td class="title-col"><a href="day_086.html">Quitting & Resigning</a></td>
+                <td class="kr-col">퇴사 & 사직 의사 밝히기</td>
+            </tr>
+            <tr>
+                <td class="day-col"><a href="day_087.html">Day 087</a></td>
+                <td class="title-col"><a href="day_087.html">Handling Cultural Differences</a></td>
+                <td class="kr-col">문화적 차이 다루기</td>
+            </tr>
+            <tr>
+                <td class="day-col"><a href="day_088.html">Day 088</a></td>
+                <td class="title-col"><a href="day_088.html">Giving a Project Post-mortem</a></td>
+                <td class="kr-col">프로젝트 사후 분석 (포스트모템)</td>
+            </tr>
+            <tr>
+                <td class="day-col"><a href="day_089.html">Day 089</a></td>
+                <td class="title-col"><a href="day_089.html">Defending Your Design (Code/System)</a></td>
+                <td class="kr-col">내 설계 및 구조 방어하기</td>
+            </tr>
+            <tr>
+                <td class="day-col"><a href="day_090.html">Day 090</a></td>
+                <td class="title-col"><a href="day_090.html">Pitching to Y Combinator / Accelerators</a></td>
+                <td class="kr-col">글로벌 엑셀러레이터 피칭</td>
+            </tr>
+            <tr>
+                <td class="day-col"><a href="day_091.html">Day 091</a></td>
+                <td class="title-col"><a href="day_091.html">Emergency Crisis Management</a></td>
+                <td class="kr-col">위기 관리 및 대외 소통</td>
+            </tr>
+            <tr>
+                <td class="day-col"><a href="day_092.html">Day 092</a></td>
+                <td class="title-col"><a href="day_092.html">Mentoring & Coaching Juniors</a></td>
+                <td class="kr-col">주니어 멘토링 & 코칭</td>
+            </tr>
+            <tr>
+                <td class="day-col"><a href="day_093.html">Day 093</a></td>
+                <td class="title-col"><a href="day_093.html">Pitching a New Feature Internally</a></td>
+                <td class="kr-col">사내 아이디어 제안 피칭</td>
+            </tr>
+            <tr>
+                <td class="day-col"><a href="day_094.html">Day 094</a></td>
+                <td class="title-col"><a href="day_094.html">Working with Cross-Functional Teams</a></td>
+                <td class="kr-col">타 부서와의 협업 (Cross-functional)</td>
+            </tr>
+            <tr>
+                <td class="day-col"><a href="day_095.html">Day 095</a></td>
+                <td class="title-col"><a href="day_095.html">Performance Review</a></td>
+                <td class="kr-col">인사 평가 (퍼포먼스 리뷰)</td>
+            </tr>
+            <tr>
+                <td class="day-col"><a href="day_096.html">Day 096</a></td>
+                <td class="title-col"><a href="day_096.html">Dealing with Imposter Syndrome</a></td>
+                <td class="kr-col">가면 증후군 극복 및 감정 공유</td>
+            </tr>
+            <tr>
+                <td class="day-col"><a href="day_097.html">Day 097</a></td>
+                <td class="title-col"><a href="day_097.html">Hosting a Podcast or Webinar</a></td>
+                <td class="kr-col">팟캐스트 및 웨비나 진행</td>
+            </tr>
+            <tr>
+                <td class="day-col"><a href="day_098.html">Day 098</a></td>
+                <td class="title-col"><a href="day_098.html">Discussing the Future of Tech</a></td>
+                <td class="kr-col">테크의 미래 비전 토론</td>
+            </tr>
+            <tr>
+                <td class="day-col"><a href="day_099.html">Day 099</a></td>
+                <td class="title-col"><a href="day_099.html">Saying No Like a Pro</a></td>
+                <td class="kr-col">프로처럼 우아하게 거절하기</td>
+            </tr>
+            <tr>
+                <td class="day-col"><a href="day_100.html">Day 100</a></td>
+                <td class="title-col"><a href="day_100.html">Reflecting on the 100-Day Journey</a></td>
+                <td class="kr-col">100일 챌린지 완주와 회고</td>
+            </tr>
+    </table>
+    <div class="footer">100일 영어 회화 챌린지 · 화이팅! 💪</div>
+</body>
+</html>

@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Day 005: Apologies & Forgiveness | 100일 영어 챌린지</title>
+    <style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@400;500;600;700&display=swap');
+
+:root {
+    --primary: #4361ee;
+    --primary-dark: #3a0ca3;
+    --primary-light: #e8edff;
+    --accent: #f72585;
+    --bg: #f5f6fa;
+    --card-bg: #ffffff;
+    --text: #1a1a2e;
+    --text-secondary: #5a6178;
+    --border: #e4e7f1;
+    --shadow: 0 2px 12px rgba(67, 97, 238, 0.08);
+    --shadow-hover: 0 4px 20px rgba(67, 97, 238, 0.15);
+    --radius: 14px;
+    --tip-bg: #fffbeb;
+    --tip-border: #f59e0b;
+    --tip-text: #92400e;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Inter', 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    padding: 2rem 1rem;
+    max-width: 780px;
+    margin: 0 auto;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* Header */
+.header {
+    background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+    color: #fff;
+    padding: 2.5rem 2rem;
+    border-radius: var(--radius);
+    margin-bottom: 2rem;
+    position: relative;
+    overflow: hidden;
+}
+
+.header::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -20%;
+    width: 300px;
+    height: 300px;
+    background: rgba(255,255,255,0.06);
+    border-radius: 50%;
+}
+
+.header::after {
+    content: '';
+    position: absolute;
+    bottom: -30%;
+    left: -10%;
+    width: 200px;
+    height: 200px;
+    background: rgba(255,255,255,0.04);
+    border-radius: 50%;
+}
+
+.phase-badge {
+    display: inline-block;
+    background: rgba(255,255,255,0.18);
+    color: #fff;
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 0.3rem 0.8rem;
+    border-radius: 20px;
+    letter-spacing: 0.5px;
+    margin-bottom: 0.75rem;
+    backdrop-filter: blur(4px);
+}
+
+.day-number {
+    font-size: 0.85rem;
+    font-weight: 500;
+    opacity: 0.85;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    margin-bottom: 0.3rem;
+}
+
+.title {
+    font-size: 1.75rem;
+    font-weight: 800;
+    margin-bottom: 0.4rem;
+    line-height: 1.3;
+}
+
+.subtitle {
+    font-size: 1rem;
+    opacity: 0.88;
+    font-weight: 400;
+}
+
+/* Progress bar */
+.progress-container {
+    background: var(--card-bg);
+    border-radius: var(--radius);
+    padding: 1rem 1.5rem;
+    margin-bottom: 2rem;
+    box-shadow: var(--shadow);
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.progress-label {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+    white-space: nowrap;
+}
+
+.progress-bar {
+    flex: 1;
+    height: 8px;
+    background: var(--border);
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--primary), var(--accent));
+    border-radius: 4px;
+    transition: width 0.5s ease;
+}
+
+.progress-text {
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--primary);
+    white-space: nowrap;
+}
+
+/* Sections */
+.section {
+    margin-bottom: 2rem;
+}
+
+.section-title {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--primary-dark);
+    padding: 0.6rem 0;
+    margin-bottom: 0.8rem;
+    border-bottom: 2px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+/* Expression Pairs */
+.pair {
+    background: var(--card-bg);
+    border-radius: 12px;
+    padding: 1rem 1.25rem;
+    margin-bottom: 0.6rem;
+    box-shadow: var(--shadow);
+    border-left: 4px solid var(--primary);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.pair:hover {
+    transform: translateX(4px);
+    box-shadow: var(--shadow-hover);
+}
+
+.pair .en {
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 0.2rem;
+    line-height: 1.5;
+}
+
+.pair .kr {
+    font-size: 0.92rem;
+    font-weight: 400;
+    color: var(--text-secondary);
+    line-height: 1.5;
+}
+
+/* Tip */
+.tip {
+    background: var(--tip-bg);
+    border-radius: var(--radius);
+    padding: 1.5rem;
+    border-left: 4px solid var(--tip-border);
+    margin-top: 2rem;
+}
+
+.tip-header {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--tip-text);
+    margin-bottom: 0.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+.tip-content {
+    font-size: 0.9rem;
+    color: var(--tip-text);
+    line-height: 1.8;
+}
+
+/* Navigation */
+.nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 2.5rem;
+    padding-top: 1.5rem;
+    border-top: 2px solid var(--border);
+    gap: 1rem;
+}
+
+.nav a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    color: var(--primary);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.9rem;
+    padding: 0.6rem 1.2rem;
+    border-radius: 10px;
+    background: var(--primary-light);
+    transition: all 0.2s ease;
+}
+
+.nav a:hover {
+    background: var(--primary);
+    color: #fff;
+}
+
+.nav-center a {
+    background: none;
+    color: var(--text-secondary);
+    font-weight: 500;
+}
+
+.nav-center a:hover {
+    background: var(--border);
+    color: var(--text);
+}
+
+.nav-placeholder {
+    width: 140px;
+}
+
+/* Footer */
+.footer {
+    text-align: center;
+    margin-top: 2rem;
+    padding: 1rem;
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+}
+
+/* ===== PRINT STYLES ===== */
+@media print {
+    body {
+        padding: 0;
+        background: #fff;
+        font-size: 11pt;
+        max-width: 100%;
+        color: #000;
+    }
+
+    .header {
+        background: none !important;
+        color: #000;
+        border: 2px solid #333;
+        padding: 1rem 1.5rem;
+        border-radius: 0;
+        page-break-after: avoid;
+    }
+
+    .header::before, .header::after {
+        display: none;
+    }
+
+    .phase-badge {
+        background: #eee;
+        color: #333;
+    }
+
+    .day-number {
+        color: #555;
+    }
+
+    .title {
+        font-size: 1.4rem;
+        color: #000;
+    }
+
+    .subtitle {
+        color: #444;
+    }
+
+    .progress-container {
+        display: none;
+    }
+
+    .section-title {
+        color: #000;
+        font-size: 1.1rem;
+        border-bottom-color: #999;
+    }
+
+    .pair {
+        box-shadow: none;
+        border: 1px solid #ddd;
+        border-left: 3px solid #333;
+        border-radius: 0;
+        padding: 0.5rem 0.8rem;
+        margin-bottom: 0.4rem;
+        page-break-inside: avoid;
+    }
+
+    .pair:hover {
+        transform: none;
+    }
+
+    .pair .en {
+        font-size: 10.5pt;
+        color: #000;
+    }
+
+    .pair .kr {
+        font-size: 9.5pt;
+        color: #444;
+    }
+
+    .tip {
+        border: 1px solid #ccc;
+        border-left: 3px solid #f59e0b;
+        border-radius: 0;
+        page-break-inside: avoid;
+    }
+
+    .nav, .footer {
+        display: none;
+    }
+
+    a {
+        color: #000 !important;
+        text-decoration: none !important;
+    }
+}
+
+@media print and (max-width: 210mm) {
+    .pair {
+        padding: 0.4rem 0.6rem;
+    }
+}
+</style>
+</head>
+<body>
+    <div class="header">
+        <div class="phase-badge">Phase 1 · 기초 일상 회화</div>
+        <div class="day-number">Day 005 / 100</div>
+        <div class="title">Apologies & Forgiveness</div>
+        <div class="subtitle">🎯 사과와 용서 — I'm sorry 외에 구체적으로 사과하고 받아주기</div>
+    </div>
+
+    <div class="progress-container">
+        <span class="progress-label">진행률</span>
+        <div class="progress-bar"><div class="progress-fill" style="width: 5%"></div></div>
+        <span class="progress-text">5/100</span>
+    </div>
+
+
+        <div class="section">
+            <div class="section-title">📌 직장에서의 사과 (Professional)</div>
+            <div class="pair"><div class="en">I apologize for the confusion.</div><div class="kr">혼선을 드려 사과드립니다.</div></div>
+            <div class="pair"><div class="en">Sorry for the delay in getting back to you.</div><div class="kr">답장이 늦어져서 죄송합니다.</div></div>
+            <div class="pair"><div class="en">That was an oversight on my part.</div><div class="kr">그건 제 불찰(간과한 부분)이었습니다.</div></div>
+            <div class="pair"><div class="en">I take full responsibility for this mistake.</div><div class="kr">이 실수에 대해 전적으로 제가 책임지겠습니다.</div></div>
+            <div class="pair"><div class="en">Please accept my sincere apologies.</div><div class="kr">진심 어린 사과를 받아주십시오.</div></div>
+            <div class="pair"><div class="en">I'll make sure this doesn't happen again.</div><div class="kr">다시는 이런 일이 발생하지 않도록 주의하겠습니다.</div></div>
+
+        </div>
+
+        <div class="section">
+            <div class="section-title">📌 친구/연인/가족에게 사과 (Casual & Emotional)</div>
+            <div class="pair"><div class="en">My bad. I totally forgot.</div><div class="kr">내 실수야. 완전 깜빡했어.</div></div>
+            <div class="pair"><div class="en">I'm so sorry, I didn't mean to hurt your feelings.</div><div class="kr">정말 미안해, 네 기분을 상하게 할 의도는 아니었어.</div></div>
+            <div class="pair"><div class="en">I shouldn't have said that. I was out of line.</div><div class="kr">그 말은 하지 말았어야 했어. 내가 선을 넘었어.</div></div>
+            <div class="pair"><div class="en">I messed up. Can you forgive me?</div><div class="kr">내가 망쳤어(잘못했어). 용서해 줄래?</div></div>
+            <div class="pair"><div class="en">I promise I'll make it up to you.</div><div class="kr">내가 꼭 보답(만회)할게 약속해.</div></div>
+            <div class="pair"><div class="en">Sorry I've been so distant lately.</div><div class="kr">요즘 너무 소홀/무심해서 미안해.</div></div>
+
+        </div>
+
+        <div class="section">
+            <div class="section-title">📌 사과 받아주기 (Forgiveness)</div>
+            <div class="pair"><div class="en">Don't worry about it. It happens.</div><div class="kr">걱정하지 마. 그럴 수 있지 (일어날 수 있는 일이야).</div></div>
+            <div class="pair"><div class="en">No worries at all.</div><div class="kr">전혀 걱정 안 해도 돼 (괜찮아).</div></div>
+            <div class="pair"><div class="en">It's no big deal.</div><div class="kr">별일 아니야 / 큰일 아니야.</div></div>
+            <div class="pair"><div class="en">Water under the bridge.</div><div class="kr">이미 다 지난 일인걸 (과거의 일이야).</div></div>
+            <div class="pair"><div class="en">Apology accepted. Let's move on.</div><div class="kr">사과 받아들일게. 이제 잊고 넘어가자.</div></div>
+            <div class="pair"><div class="en">We're good. Don't stress over it.</div><div class="kr">우리 사이 괜찮아. 너무 스트레스 받지 마.</div></div>
+
+        </div>
+
+        <div class="section">
+            <div class="section-title">📌 오해 풀기</div>
+            <div class="pair"><div class="en">I think we got our wires crossed.</div><div class="kr">우리 서로 오해가 좀 있었던 것 같아.</div></div>
+            <div class="pair"><div class="en">Let me clarify what I meant.</div><div class="kr">제가 의도한 바를 명확히 설명할게요.</div></div>
+            <div class="pair"><div class="en">I think there's been a slight misunderstanding.</div><div class="kr">약간의 오해가 있었던 것 같습니다.</div></div>
+
+        </div>
+
+
+        <div class="tip">
+            <div class="tip-header">💡 오늘의 TIP</div>
+            <div class="tip-content">"My bad"는 "내 잘못이야/실수야"라는 캐주얼한 표현으로 친구 사이나 편한 동료 사이에서 가벼운 실수에 씁니다.<br>"I'll make it up to you"는 밥을 사거나 다른 도움으로 실수를 만회하겠다는 매우 원어민스러운 표현입니다.</div>
+        </div>
+
+
+    <div class="nav">
+        <a href="day_004.html">← Day 4</a>
+        <span class="nav-center"><a href="index.html">📋 목차</a></span>
+        <a href="day_006.html">Day 6 →</a>
+    </div>
+
+    <div class="footer">100일 영어 회화 챌린지 · Day 5</div>
+</body>
+</html>

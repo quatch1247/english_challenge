@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Day 060: Family & Close Friends | 100일 영어 챌린지</title>
+    <style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@400;500;600;700&display=swap');
+
+:root {
+    --primary: #4361ee;
+    --primary-dark: #3a0ca3;
+    --primary-light: #e8edff;
+    --accent: #f72585;
+    --bg: #f5f6fa;
+    --card-bg: #ffffff;
+    --text: #1a1a2e;
+    --text-secondary: #5a6178;
+    --border: #e4e7f1;
+    --shadow: 0 2px 12px rgba(67, 97, 238, 0.08);
+    --shadow-hover: 0 4px 20px rgba(67, 97, 238, 0.15);
+    --radius: 14px;
+    --tip-bg: #fffbeb;
+    --tip-border: #f59e0b;
+    --tip-text: #92400e;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Inter', 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    padding: 2rem 1rem;
+    max-width: 780px;
+    margin: 0 auto;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* Header */
+.header {
+    background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+    color: #fff;
+    padding: 2.5rem 2rem;
+    border-radius: var(--radius);
+    margin-bottom: 2rem;
+    position: relative;
+    overflow: hidden;
+}
+
+.header::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -20%;
+    width: 300px;
+    height: 300px;
+    background: rgba(255,255,255,0.06);
+    border-radius: 50%;
+}
+
+.header::after {
+    content: '';
+    position: absolute;
+    bottom: -30%;
+    left: -10%;
+    width: 200px;
+    height: 200px;
+    background: rgba(255,255,255,0.04);
+    border-radius: 50%;
+}
+
+.phase-badge {
+    display: inline-block;
+    background: rgba(255,255,255,0.18);
+    color: #fff;
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 0.3rem 0.8rem;
+    border-radius: 20px;
+    letter-spacing: 0.5px;
+    margin-bottom: 0.75rem;
+    backdrop-filter: blur(4px);
+}
+
+.day-number {
+    font-size: 0.85rem;
+    font-weight: 500;
+    opacity: 0.85;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    margin-bottom: 0.3rem;
+}
+
+.title {
+    font-size: 1.75rem;
+    font-weight: 800;
+    margin-bottom: 0.4rem;
+    line-height: 1.3;
+}
+
+.subtitle {
+    font-size: 1rem;
+    opacity: 0.88;
+    font-weight: 400;
+}
+
+/* Progress bar */
+.progress-container {
+    background: var(--card-bg);
+    border-radius: var(--radius);
+    padding: 1rem 1.5rem;
+    margin-bottom: 2rem;
+    box-shadow: var(--shadow);
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.progress-label {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+    white-space: nowrap;
+}
+
+.progress-bar {
+    flex: 1;
+    height: 8px;
+    background: var(--border);
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--primary), var(--accent));
+    border-radius: 4px;
+    transition: width 0.5s ease;
+}
+
+.progress-text {
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--primary);
+    white-space: nowrap;
+}
+
+/* Sections */
+.section {
+    margin-bottom: 2rem;
+}
+
+.section-title {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--primary-dark);
+    padding: 0.6rem 0;
+    margin-bottom: 0.8rem;
+    border-bottom: 2px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+/* Expression Pairs */
+.pair {
+    background: var(--card-bg);
+    border-radius: 12px;
+    padding: 1rem 1.25rem;
+    margin-bottom: 0.6rem;
+    box-shadow: var(--shadow);
+    border-left: 4px solid var(--primary);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.pair:hover {
+    transform: translateX(4px);
+    box-shadow: var(--shadow-hover);
+}
+
+.pair .en {
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 0.2rem;
+    line-height: 1.5;
+}
+
+.pair .kr {
+    font-size: 0.92rem;
+    font-weight: 400;
+    color: var(--text-secondary);
+    line-height: 1.5;
+}
+
+/* Tip */
+.tip {
+    background: var(--tip-bg);
+    border-radius: var(--radius);
+    padding: 1.5rem;
+    border-left: 4px solid var(--tip-border);
+    margin-top: 2rem;
+}
+
+.tip-header {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--tip-text);
+    margin-bottom: 0.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+.tip-content {
+    font-size: 0.9rem;
+    color: var(--tip-text);
+    line-height: 1.8;
+}
+
+/* Navigation */
+.nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 2.5rem;
+    padding-top: 1.5rem;
+    border-top: 2px solid var(--border);
+    gap: 1rem;
+}
+
+.nav a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    color: var(--primary);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.9rem;
+    padding: 0.6rem 1.2rem;
+    border-radius: 10px;
+    background: var(--primary-light);
+    transition: all 0.2s ease;
+}
+
+.nav a:hover {
+    background: var(--primary);
+    color: #fff;
+}
+
+.nav-center a {
+    background: none;
+    color: var(--text-secondary);
+    font-weight: 500;
+}
+
+.nav-center a:hover {
+    background: var(--border);
+    color: var(--text);
+}
+
+.nav-placeholder {
+    width: 140px;
+}
+
+/* Footer */
+.footer {
+    text-align: center;
+    margin-top: 2rem;
+    padding: 1rem;
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+}
+
+/* ===== PRINT STYLES ===== */
+@media print {
+    body {
+        padding: 0;
+        background: #fff;
+        font-size: 11pt;
+        max-width: 100%;
+        color: #000;
+    }
+
+    .header {
+        background: none !important;
+        color: #000;
+        border: 2px solid #333;
+        padding: 1rem 1.5rem;
+        border-radius: 0;
+        page-break-after: avoid;
+    }
+
+    .header::before, .header::after {
+        display: none;
+    }
+
+    .phase-badge {
+        background: #eee;
+        color: #333;
+    }
+
+    .day-number {
+        color: #555;
+    }
+
+    .title {
+        font-size: 1.4rem;
+        color: #000;
+    }
+
+    .subtitle {
+        color: #444;
+    }
+
+    .progress-container {
+        display: none;
+    }
+
+    .section-title {
+        color: #000;
+        font-size: 1.1rem;
+        border-bottom-color: #999;
+    }
+
+    .pair {
+        box-shadow: none;
+        border: 1px solid #ddd;
+        border-left: 3px solid #333;
+        border-radius: 0;
+        padding: 0.5rem 0.8rem;
+        margin-bottom: 0.4rem;
+        page-break-inside: avoid;
+    }
+
+    .pair:hover {
+        transform: none;
+    }
+
+    .pair .en {
+        font-size: 10.5pt;
+        color: #000;
+    }
+
+    .pair .kr {
+        font-size: 9.5pt;
+        color: #444;
+    }
+
+    .tip {
+        border: 1px solid #ccc;
+        border-left: 3px solid #f59e0b;
+        border-radius: 0;
+        page-break-inside: avoid;
+    }
+
+    .nav, .footer {
+        display: none;
+    }
+
+    a {
+        color: #000 !important;
+        text-decoration: none !important;
+    }
+}
+
+@media print and (max-width: 210mm) {
+    .pair {
+        padding: 0.4rem 0.6rem;
+    }
+}
+</style>
+</head>
+<body>
+    <div class="header">
+        <div class="phase-badge">Phase 5 · 소셜 & 관계 구축</div>
+        <div class="day-number">Day 060 / 100</div>
+        <div class="title">Family & Close Friends</div>
+        <div class="subtitle">🎯 가족 & 찐친과의 대화 — 가장 편안하고 다정한, 혹은 짓궂은 표현들</div>
+    </div>
+
+    <div class="progress-container">
+        <span class="progress-label">진행률</span>
+        <div class="progress-bar"><div class="progress-fill" style="width: 60%"></div></div>
+        <span class="progress-text">60/100</span>
+    </div>
+
+
+        <div class="section">
+            <div class="section-title">📌 가족 간의 따뜻한 대화</div>
+            <div class="pair"><div class="en">Did you sleep well? You look tired.</div><div class="kr">잘 잤어? 좀 피곤해 보이네.</div></div>
+            <div class="pair"><div class="en">Make sure you eat properly, don't skip meals.</div><div class="kr">밥 잘 챙겨 먹어, 거르지 말고.</div></div>
+            <div class="pair"><div class="en">Call me when you get home so I know you're safe.</div><div class="kr">집에 도착하면 안심하게 전화해 줘.</div></div>
+            <div class="pair"><div class="en">I'm always here for you, no matter what.</div><div class="kr">무슨 일이 있어도 난 항상 네 편이야(여기 있을게).</div></div>
+            <div class="pair"><div class="en">I'm so proud of you, you have no idea.</div><div class="kr">내가 너를 얼마나 자랑스러워하는지 넌 모를 거야.</div></div>
+
+        </div>
+
+        <div class="section">
+            <div class="section-title">📌 찐친과의 짓궂은 농담 (Banter)</div>
+            <div class="pair"><div class="en">You idiot, what were you thinking?</div><div class="kr">이 바보야, 대체 무슨 생각이었어? (장난)</div></div>
+            <div class="pair"><div class="en">Shut up, you're full of it.</div><div class="kr">시끄러워, 허풍 떨지 마 (뻥치시네).</div></div>
+            <div class="pair"><div class="en">Are you out of your mind?</div><div class="kr">너 정신 나갔냐? (제정신이야?)</div></div>
+            <div class="pair"><div class="en">I can't believe I'm friends with you.</div><div class="kr">너랑 친구라는 게 안 믿긴다 (절레절레).</div></div>
+            <div class="pair"><div class="en">You look like a mess. Rough night?</div><div class="kr">너 꼴이 완전 엉망이네. 어제 빡세게 놀았냐?</div></div>
+
+        </div>
+
+        <div class="section">
+            <div class="section-title">📌 고민 상담 & 위로 (Deep Talk)</div>
+            <div class="pair"><div class="en">You know you can tell me anything, right?</div><div class="kr">나한테는 다 말해도 되는 거 알지?</div></div>
+            <div class="pair"><div class="en">I just needed someone to vent to.</div><div class="kr">그냥 속마음을 털어놓을(하소연할) 사람이 필요했어.</div></div>
+            <div class="pair"><div class="en">I'm so stressed out, I feel like I'm losing my mind.</div><div class="kr">스트레스 받아서 미쳐버릴 것 같아.</div></div>
+            <div class="pair"><div class="en">Whatever happens, I've got your back.</div><div class="kr">무슨 일이 일어나든 내가 네 뒤를 지켜줄게(네 편이야).</div></div>
+            <div class="pair"><div class="en">Just cry it out. It'll make you feel better.</div><div class="kr">그냥 시원하게 울어버려. 그럼 기분이 나아질 거야.</div></div>
+
+        </div>
+
+        <div class="section">
+            <div class="section-title">📌 싸움 후 화해</div>
+            <div class="pair"><div class="en">I'm sorry I snapped at you earlier.</div><div class="kr">아까 너한테 짜증 내서(톡 쏴서) 미안해.</div></div>
+            <div class="pair"><div class="en">Let's just hug it out and forget about it.</div><div class="kr">우리 그냥 포옹으로 풀고(Hug it out) 다 잊어버리자.</div></div>
+
+        </div>
+
+
+        <div class="tip">
+            <div class="tip-header">💡 오늘의 TIP</div>
+            <div class="tip-content">"Vent"는 환풍구로 공기를 빼낸다는 뜻으로, 친구에게 답답한 마음이나 분노를 "하소연하며 스트레스를 풀다"라는 의미로 아주 자주 쓰이는 동사입니다.<br>"I've got your back" (내가 네 뒤에 있어/널 지지해)는 가족이나 찐친 사이에서 신뢰를 표현하는 최고의 한 마디입니다.</div>
+        </div>
+
+
+    <div class="nav">
+        <a href="day_059.html">← Day 59</a>
+        <span class="nav-center"><a href="index.html">📋 목차</a></span>
+        <a href="day_061.html">Day 61 →</a>
+    </div>
+
+    <div class="footer">100일 영어 회화 챌린지 · Day 60</div>
+</body>
+</html>

@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Day 004: Saying Thank You & You're Welcome | 100일 영어 챌린지</title>
+    <style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@400;500;600;700&display=swap');
+
+:root {
+    --primary: #4361ee;
+    --primary-dark: #3a0ca3;
+    --primary-light: #e8edff;
+    --accent: #f72585;
+    --bg: #f5f6fa;
+    --card-bg: #ffffff;
+    --text: #1a1a2e;
+    --text-secondary: #5a6178;
+    --border: #e4e7f1;
+    --shadow: 0 2px 12px rgba(67, 97, 238, 0.08);
+    --shadow-hover: 0 4px 20px rgba(67, 97, 238, 0.15);
+    --radius: 14px;
+    --tip-bg: #fffbeb;
+    --tip-border: #f59e0b;
+    --tip-text: #92400e;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Inter', 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    padding: 2rem 1rem;
+    max-width: 780px;
+    margin: 0 auto;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* Header */
+.header {
+    background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+    color: #fff;
+    padding: 2.5rem 2rem;
+    border-radius: var(--radius);
+    margin-bottom: 2rem;
+    position: relative;
+    overflow: hidden;
+}
+
+.header::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -20%;
+    width: 300px;
+    height: 300px;
+    background: rgba(255,255,255,0.06);
+    border-radius: 50%;
+}
+
+.header::after {
+    content: '';
+    position: absolute;
+    bottom: -30%;
+    left: -10%;
+    width: 200px;
+    height: 200px;
+    background: rgba(255,255,255,0.04);
+    border-radius: 50%;
+}
+
+.phase-badge {
+    display: inline-block;
+    background: rgba(255,255,255,0.18);
+    color: #fff;
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 0.3rem 0.8rem;
+    border-radius: 20px;
+    letter-spacing: 0.5px;
+    margin-bottom: 0.75rem;
+    backdrop-filter: blur(4px);
+}
+
+.day-number {
+    font-size: 0.85rem;
+    font-weight: 500;
+    opacity: 0.85;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    margin-bottom: 0.3rem;
+}
+
+.title {
+    font-size: 1.75rem;
+    font-weight: 800;
+    margin-bottom: 0.4rem;
+    line-height: 1.3;
+}
+
+.subtitle {
+    font-size: 1rem;
+    opacity: 0.88;
+    font-weight: 400;
+}
+
+/* Progress bar */
+.progress-container {
+    background: var(--card-bg);
+    border-radius: var(--radius);
+    padding: 1rem 1.5rem;
+    margin-bottom: 2rem;
+    box-shadow: var(--shadow);
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.progress-label {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+    white-space: nowrap;
+}
+
+.progress-bar {
+    flex: 1;
+    height: 8px;
+    background: var(--border);
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--primary), var(--accent));
+    border-radius: 4px;
+    transition: width 0.5s ease;
+}
+
+.progress-text {
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--primary);
+    white-space: nowrap;
+}
+
+/* Sections */
+.section {
+    margin-bottom: 2rem;
+}
+
+.section-title {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--primary-dark);
+    padding: 0.6rem 0;
+    margin-bottom: 0.8rem;
+    border-bottom: 2px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+/* Expression Pairs */
+.pair {
+    background: var(--card-bg);
+    border-radius: 12px;
+    padding: 1rem 1.25rem;
+    margin-bottom: 0.6rem;
+    box-shadow: var(--shadow);
+    border-left: 4px solid var(--primary);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.pair:hover {
+    transform: translateX(4px);
+    box-shadow: var(--shadow-hover);
+}
+
+.pair .en {
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 0.2rem;
+    line-height: 1.5;
+}
+
+.pair .kr {
+    font-size: 0.92rem;
+    font-weight: 400;
+    color: var(--text-secondary);
+    line-height: 1.5;
+}
+
+/* Tip */
+.tip {
+    background: var(--tip-bg);
+    border-radius: var(--radius);
+    padding: 1.5rem;
+    border-left: 4px solid var(--tip-border);
+    margin-top: 2rem;
+}
+
+.tip-header {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--tip-text);
+    margin-bottom: 0.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+.tip-content {
+    font-size: 0.9rem;
+    color: var(--tip-text);
+    line-height: 1.8;
+}
+
+/* Navigation */
+.nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 2.5rem;
+    padding-top: 1.5rem;
+    border-top: 2px solid var(--border);
+    gap: 1rem;
+}
+
+.nav a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    color: var(--primary);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.9rem;
+    padding: 0.6rem 1.2rem;
+    border-radius: 10px;
+    background: var(--primary-light);
+    transition: all 0.2s ease;
+}
+
+.nav a:hover {
+    background: var(--primary);
+    color: #fff;
+}
+
+.nav-center a {
+    background: none;
+    color: var(--text-secondary);
+    font-weight: 500;
+}
+
+.nav-center a:hover {
+    background: var(--border);
+    color: var(--text);
+}
+
+.nav-placeholder {
+    width: 140px;
+}
+
+/* Footer */
+.footer {
+    text-align: center;
+    margin-top: 2rem;
+    padding: 1rem;
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+}
+
+/* ===== PRINT STYLES ===== */
+@media print {
+    body {
+        padding: 0;
+        background: #fff;
+        font-size: 11pt;
+        max-width: 100%;
+        color: #000;
+    }
+
+    .header {
+        background: none !important;
+        color: #000;
+        border: 2px solid #333;
+        padding: 1rem 1.5rem;
+        border-radius: 0;
+        page-break-after: avoid;
+    }
+
+    .header::before, .header::after {
+        display: none;
+    }
+
+    .phase-badge {
+        background: #eee;
+        color: #333;
+    }
+
+    .day-number {
+        color: #555;
+    }
+
+    .title {
+        font-size: 1.4rem;
+        color: #000;
+    }
+
+    .subtitle {
+        color: #444;
+    }
+
+    .progress-container {
+        display: none;
+    }
+
+    .section-title {
+        color: #000;
+        font-size: 1.1rem;
+        border-bottom-color: #999;
+    }
+
+    .pair {
+        box-shadow: none;
+        border: 1px solid #ddd;
+        border-left: 3px solid #333;
+        border-radius: 0;
+        padding: 0.5rem 0.8rem;
+        margin-bottom: 0.4rem;
+        page-break-inside: avoid;
+    }
+
+    .pair:hover {
+        transform: none;
+    }
+
+    .pair .en {
+        font-size: 10.5pt;
+        color: #000;
+    }
+
+    .pair .kr {
+        font-size: 9.5pt;
+        color: #444;
+    }
+
+    .tip {
+        border: 1px solid #ccc;
+        border-left: 3px solid #f59e0b;
+        border-radius: 0;
+        page-break-inside: avoid;
+    }
+
+    .nav, .footer {
+        display: none;
+    }
+
+    a {
+        color: #000 !important;
+        text-decoration: none !important;
+    }
+}
+
+@media print and (max-width: 210mm) {
+    .pair {
+        padding: 0.4rem 0.6rem;
+    }
+}
+</style>
+</head>
+<body>
+    <div class="header">
+        <div class="phase-badge">Phase 1 · 기초 일상 회화</div>
+        <div class="day-number">Day 004 / 100</div>
+        <div class="title">Saying Thank You & You're Welcome</div>
+        <div class="subtitle">🎯 감사와 대답 — Thank you를 넘어서는 다양한 감사 표현</div>
+    </div>
+
+    <div class="progress-container">
+        <span class="progress-label">진행률</span>
+        <div class="progress-bar"><div class="progress-fill" style="width: 4%"></div></div>
+        <span class="progress-text">4/100</span>
+    </div>
+
+
+        <div class="section">
+            <div class="section-title">📌 직장/동료에게 (Formal & Grateful)</div>
+            <div class="pair"><div class="en">I really appreciate your help on this project.</div><div class="kr">이 프로젝트 도와주셔서 정말 감사합니다.</div></div>
+            <div class="pair"><div class="en">Thanks for stepping in at the last minute.</div><div class="kr">막판에 도와주셔서(개입해주셔서) 감사합니다.</div></div>
+            <div class="pair"><div class="en">I couldn't have done it without you.</div><div class="kr">당신 없이는 해내지 못했을 거예요.</div></div>
+            <div class="pair"><div class="en">Thank you for your prompt response.</div><div class="kr">빠른 회신 감사합니다. (이메일 단골 표현)</div></div>
+            <div class="pair"><div class="en">I'm so grateful for your guidance and mentorship.</div><div class="kr">지도와 멘토링에 깊이 감사드립니다.</div></div>
+            <div class="pair"><div class="en">Thanks for pointing that out. I missed it.</div><div class="kr">지적해주셔서 감사합니다. 제가 놓쳤네요.</div></div>
+
+        </div>
+
+        <div class="section">
+            <div class="section-title">📌 친구/가족에게 (Casual & Warm)</div>
+            <div class="pair"><div class="en">Thanks a million!</div><div class="kr">정말 너무 고마워!</div></div>
+            <div class="pair"><div class="en">You're a lifesaver, seriously.</div><div class="kr">진짜 넌 내 은인이야 (구세주야).</div></div>
+            <div class="pair"><div class="en">I owe you one.</div><div class="kr">내 신세 졌다 (다음에 갚을게).</div></div>
+            <div class="pair"><div class="en">That's so sweet of you. Thanks!</div><div class="kr">너무 다정하네. 고마워!</div></div>
+            <div class="pair"><div class="en">You didn't have to do that, but thank you.</div><div class="kr">이러지 않아도 되는데, 그래도 고마워.</div></div>
+            <div class="pair"><div class="en">Thanks for always having my back.</div><div class="kr">항상 내 편이 되어줘서 고마워.</div></div>
+
+        </div>
+
+        <div class="section">
+            <div class="section-title">📌 'You're Welcome'을 대체하는 세련된 대답</div>
+            <div class="pair"><div class="en">No problem at all.</div><div class="kr">전혀 문제없어요 (별말씀을요).</div></div>
+            <div class="pair"><div class="en">Anytime!</div><div class="kr">언제든 부탁해/도와줄게!</div></div>
+            <div class="pair"><div class="en">Don't mention it.</div><div class="kr">그런 말씀 마세요 (당연한 일인걸요).</div></div>
+            <div class="pair"><div class="en">It was my pleasure. / My pleasure.</div><div class="kr">제가 오히려 기뻤는걸요.</div></div>
+            <div class="pair"><div class="en">I'm just glad I could help.</div><div class="kr">도움이 될 수 있어서 저도 기뻐요.</div></div>
+            <div class="pair"><div class="en">Sure thing!</div><div class="kr">물론이지! (미국에서 아주 자주 씀)</div></div>
+
+        </div>
+
+        <div class="section">
+            <div class="section-title">📌 작은 친절에 대한 반응</div>
+            <div class="pair"><div class="en">Cheers, mate!</div><div class="kr">고마워 친구! (영국, 호주, 싱가포르 등에서 자주 쓰임)</div></div>
+            <div class="pair"><div class="en">Thanks for the heads-up.</div><div class="kr">미리 알려줘서 고마워.</div></div>
+            <div class="pair"><div class="en">Appreciate it.</div><div class="kr">감사합니다. (Thank you보다 약간 더 캐주얼하고 쿨한 느낌)</div></div>
+
+        </div>
+
+
+        <div class="tip">
+            <div class="tip-header">💡 오늘의 TIP</div>
+            <div class="tip-content">"You're welcome"은 생각보다 조금 딱딱하게 들릴 수 있습니다. 직장에서는 "My pleasure", 친구에게는 "Anytime", "No problem", "Sure thing"을 훨씬 더 자주 사용합니다.<br>"I owe you one"은 다음에 꼭 보답하겠다는 의미를 담은 아주 자연스러운 표현입니다.</div>
+        </div>
+
+
+    <div class="nav">
+        <a href="day_003.html">← Day 3</a>
+        <span class="nav-center"><a href="index.html">📋 목차</a></span>
+        <a href="day_005.html">Day 5 →</a>
+    </div>
+
+    <div class="footer">100일 영어 회화 챌린지 · Day 4</div>
+</body>
+</html>

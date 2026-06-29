@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Day 002: Self-Introduction That Actually Works | 100일 영어 챌린지</title>
+    <style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@400;500;600;700&display=swap');
+
+:root {
+    --primary: #4361ee;
+    --primary-dark: #3a0ca3;
+    --primary-light: #e8edff;
+    --accent: #f72585;
+    --bg: #f5f6fa;
+    --card-bg: #ffffff;
+    --text: #1a1a2e;
+    --text-secondary: #5a6178;
+    --border: #e4e7f1;
+    --shadow: 0 2px 12px rgba(67, 97, 238, 0.08);
+    --shadow-hover: 0 4px 20px rgba(67, 97, 238, 0.15);
+    --radius: 14px;
+    --tip-bg: #fffbeb;
+    --tip-border: #f59e0b;
+    --tip-text: #92400e;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Inter', 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    padding: 2rem 1rem;
+    max-width: 780px;
+    margin: 0 auto;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* Header */
+.header {
+    background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+    color: #fff;
+    padding: 2.5rem 2rem;
+    border-radius: var(--radius);
+    margin-bottom: 2rem;
+    position: relative;
+    overflow: hidden;
+}
+
+.header::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -20%;
+    width: 300px;
+    height: 300px;
+    background: rgba(255,255,255,0.06);
+    border-radius: 50%;
+}
+
+.header::after {
+    content: '';
+    position: absolute;
+    bottom: -30%;
+    left: -10%;
+    width: 200px;
+    height: 200px;
+    background: rgba(255,255,255,0.04);
+    border-radius: 50%;
+}
+
+.phase-badge {
+    display: inline-block;
+    background: rgba(255,255,255,0.18);
+    color: #fff;
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 0.3rem 0.8rem;
+    border-radius: 20px;
+    letter-spacing: 0.5px;
+    margin-bottom: 0.75rem;
+    backdrop-filter: blur(4px);
+}
+
+.day-number {
+    font-size: 0.85rem;
+    font-weight: 500;
+    opacity: 0.85;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    margin-bottom: 0.3rem;
+}
+
+.title {
+    font-size: 1.75rem;
+    font-weight: 800;
+    margin-bottom: 0.4rem;
+    line-height: 1.3;
+}
+
+.subtitle {
+    font-size: 1rem;
+    opacity: 0.88;
+    font-weight: 400;
+}
+
+/* Progress bar */
+.progress-container {
+    background: var(--card-bg);
+    border-radius: var(--radius);
+    padding: 1rem 1.5rem;
+    margin-bottom: 2rem;
+    box-shadow: var(--shadow);
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.progress-label {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+    white-space: nowrap;
+}
+
+.progress-bar {
+    flex: 1;
+    height: 8px;
+    background: var(--border);
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--primary), var(--accent));
+    border-radius: 4px;
+    transition: width 0.5s ease;
+}
+
+.progress-text {
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--primary);
+    white-space: nowrap;
+}
+
+/* Sections */
+.section {
+    margin-bottom: 2rem;
+}
+
+.section-title {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--primary-dark);
+    padding: 0.6rem 0;
+    margin-bottom: 0.8rem;
+    border-bottom: 2px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+/* Expression Pairs */
+.pair {
+    background: var(--card-bg);
+    border-radius: 12px;
+    padding: 1rem 1.25rem;
+    margin-bottom: 0.6rem;
+    box-shadow: var(--shadow);
+    border-left: 4px solid var(--primary);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.pair:hover {
+    transform: translateX(4px);
+    box-shadow: var(--shadow-hover);
+}
+
+.pair .en {
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 0.2rem;
+    line-height: 1.5;
+}
+
+.pair .kr {
+    font-size: 0.92rem;
+    font-weight: 400;
+    color: var(--text-secondary);
+    line-height: 1.5;
+}
+
+/* Tip */
+.tip {
+    background: var(--tip-bg);
+    border-radius: var(--radius);
+    padding: 1.5rem;
+    border-left: 4px solid var(--tip-border);
+    margin-top: 2rem;
+}
+
+.tip-header {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--tip-text);
+    margin-bottom: 0.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+.tip-content {
+    font-size: 0.9rem;
+    color: var(--tip-text);
+    line-height: 1.8;
+}
+
+/* Navigation */
+.nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 2.5rem;
+    padding-top: 1.5rem;
+    border-top: 2px solid var(--border);
+    gap: 1rem;
+}
+
+.nav a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    color: var(--primary);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.9rem;
+    padding: 0.6rem 1.2rem;
+    border-radius: 10px;
+    background: var(--primary-light);
+    transition: all 0.2s ease;
+}
+
+.nav a:hover {
+    background: var(--primary);
+    color: #fff;
+}
+
+.nav-center a {
+    background: none;
+    color: var(--text-secondary);
+    font-weight: 500;
+}
+
+.nav-center a:hover {
+    background: var(--border);
+    color: var(--text);
+}
+
+.nav-placeholder {
+    width: 140px;
+}
+
+/* Footer */
+.footer {
+    text-align: center;
+    margin-top: 2rem;
+    padding: 1rem;
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+}
+
+/* ===== PRINT STYLES ===== */
+@media print {
+    body {
+        padding: 0;
+        background: #fff;
+        font-size: 11pt;
+        max-width: 100%;
+        color: #000;
+    }
+
+    .header {
+        background: none !important;
+        color: #000;
+        border: 2px solid #333;
+        padding: 1rem 1.5rem;
+        border-radius: 0;
+        page-break-after: avoid;
+    }
+
+    .header::before, .header::after {
+        display: none;
+    }
+
+    .phase-badge {
+        background: #eee;
+        color: #333;
+    }
+
+    .day-number {
+        color: #555;
+    }
+
+    .title {
+        font-size: 1.4rem;
+        color: #000;
+    }
+
+    .subtitle {
+        color: #444;
+    }
+
+    .progress-container {
+        display: none;
+    }
+
+    .section-title {
+        color: #000;
+        font-size: 1.1rem;
+        border-bottom-color: #999;
+    }
+
+    .pair {
+        box-shadow: none;
+        border: 1px solid #ddd;
+        border-left: 3px solid #333;
+        border-radius: 0;
+        padding: 0.5rem 0.8rem;
+        margin-bottom: 0.4rem;
+        page-break-inside: avoid;
+    }
+
+    .pair:hover {
+        transform: none;
+    }
+
+    .pair .en {
+        font-size: 10.5pt;
+        color: #000;
+    }
+
+    .pair .kr {
+        font-size: 9.5pt;
+        color: #444;
+    }
+
+    .tip {
+        border: 1px solid #ccc;
+        border-left: 3px solid #f59e0b;
+        border-radius: 0;
+        page-break-inside: avoid;
+    }
+
+    .nav, .footer {
+        display: none;
+    }
+
+    a {
+        color: #000 !important;
+        text-decoration: none !important;
+    }
+}
+
+@media print and (max-width: 210mm) {
+    .pair {
+        padding: 0.4rem 0.6rem;
+    }
+}
+</style>
+</head>
+<body>
+    <div class="header">
+        <div class="phase-badge">Phase 1 · 기초 일상 회화</div>
+        <div class="day-number">Day 002 / 100</div>
+        <div class="title">Self-Introduction That Actually Works</div>
+        <div class="subtitle">🎯 진짜 자기소개 — 교과서식 말고, 원어민이 실제로 자기소개하는 방식</div>
+    </div>
+
+    <div class="progress-container">
+        <span class="progress-label">진행률</span>
+        <div class="progress-bar"><div class="progress-fill" style="width: 2%"></div></div>
+        <span class="progress-text">2/100</span>
+    </div>
+
+
+        <div class="section">
+            <div class="section-title">📌 이름 & 소속 (비즈니스/글로벌)</div>
+            <div class="pair"><div class="en">Hi, I'm Gun. I'm a backend developer here.</div><div class="kr">안녕하세요, 저는 건입니다. 여기서 백엔드 개발자로 일하고 있어요.</div></div>
+            <div class="pair"><div class="en">I work in the engineering team, focusing on AI services.</div><div class="kr">저는 엔지니어링 팀에서 AI 서비스에 집중하고 있습니다.</div></div>
+            <div class="pair"><div class="en">I've been with the company for about a year.</div><div class="kr">이 회사에 다닌 지 한 1년 정도 됐어요.</div></div>
+            <div class="pair"><div class="en">I recently joined the startup scene.</div><div class="kr">최근에 스타트업 업계에 합류했어요.</div></div>
+            <div class="pair"><div class="en">I'm based in Seoul, South Korea.</div><div class="kr">저는 한국 서울에 베이스를 두고(살고) 있습니다.</div></div>
+            <div class="pair"><div class="en">I report directly to the CTO.</div><div class="kr">저는 CTO님께 직접 보고합니다(직속입니다).</div></div>
+
+        </div>
+
+        <div class="section">
+            <div class="section-title">📌 업무 및 역할 설명</div>
+            <div class="pair"><div class="en">I mainly work with Python and cloud infrastructure.</div><div class="kr">주로 파이썬과 클라우드 인프라를 다룹니다.</div></div>
+            <div class="pair"><div class="en">My day-to-day involves building scalable APIs.</div><div class="kr">제 일상 업무는 확장 가능한 API를 만드는 것입니다.</div></div>
+            <div class="pair"><div class="en">I'm in charge of the database migration project.</div><div class="kr">저는 데이터베이스 마이그레이션 프로젝트를 담당하고 있어요.</div></div>
+            <div class="pair"><div class="en">Basically, I make sure the server doesn't crash.</div><div class="kr">기본적으로, 서버가 다운되지 않게 하는 역할을 하죠. (농담조)</div></div>
+            <div class="pair"><div class="en">I collaborate a lot with the frontend and product teams.</div><div class="kr">프론트엔드 및 프로덕트 팀과 협업을 많이 합니다.</div></div>
+
+        </div>
+
+        <div class="section">
+            <div class="section-title">📌 캐주얼한 자기소개 (친구/소셜)</div>
+            <div class="pair"><div class="en">I'm a 98-liner, born and raised in Gunpo.</div><div class="kr">저는 98년생이고, 군포에서 나고 자랐어요.</div></div>
+            <div class="pair"><div class="en">I've lived in Korea my whole life.</div><div class="kr">평생 한국에서 살았어요.</div></div>
+            <div class="pair"><div class="en">I'm a huge tech nerd, to be honest.</div><div class="kr">솔직히 말하면 저 완전 테크 너드(기술 오타쿠)예요.</div></div>
+            <div class="pair"><div class="en">When I'm not coding, I'm usually gaming or reading.</div><div class="kr">코딩 안 할 때는 주로 게임을 하거나 책을 읽어요.</div></div>
+            <div class="pair"><div class="en">I'm trying to improve my English these days.</div><div class="kr">요즘 영어 실력을 늘리려고 노력 중이에요.</div></div>
+            <div class="pair"><div class="en">My English isn't perfect, but I'm getting there.</div><div class="kr">제 영어가 완벽하진 않지만, 점점 나아지고 있어요.</div></div>
+
+        </div>
+
+        <div class="section">
+            <div class="section-title">📌 대화 상대 알아가기</div>
+            <div class="pair"><div class="en">How about you? What do you do?</div><div class="kr">당신은요? 무슨 일 하세요?</div></div>
+            <div class="pair"><div class="en">How long have you been in this industry?</div><div class="kr">이 업계에서 일하신 지 얼마나 되셨어요?</div></div>
+            <div class="pair"><div class="en">Did you grow up around here?</div><div class="kr">이 근처에서 자라셨어요?</div></div>
+            <div class="pair"><div class="en">What brought you to this company?</div><div class="kr">어떻게 이 회사에 오게 되셨어요?</div></div>
+            <div class="pair"><div class="en">That sounds really interesting. Tell me more.</div><div class="kr">그거 정말 흥미롭네요. 더 말씀해주세요.</div></div>
+
+        </div>
+
+
+        <div class="tip">
+            <div class="tip-header">💡 오늘의 TIP</div>
+            <div class="tip-content">직업을 말할 때 "My job is a developer"는 아주 어색합니다. "I am a developer" 또는 "I work as a developer"라고 하세요.<br>"I'm based in~"은 "나는 ~에 산다/거주한다"를 뜻하는 아주 세련된 글로벌 비즈니스 표현입니다.</div>
+        </div>
+
+
+    <div class="nav">
+        <a href="day_001.html">← Day 1</a>
+        <span class="nav-center"><a href="index.html">📋 목차</a></span>
+        <a href="day_003.html">Day 3 →</a>
+    </div>
+
+    <div class="footer">100일 영어 회화 챌린지 · Day 2</div>
+</body>
+</html>

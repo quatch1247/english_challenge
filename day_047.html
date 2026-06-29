@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Day 047: Contract & Legal Discussions | 100일 영어 챌린지</title>
+    <style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@400;500;600;700&display=swap');
+
+:root {
+    --primary: #4361ee;
+    --primary-dark: #3a0ca3;
+    --primary-light: #e8edff;
+    --accent: #f72585;
+    --bg: #f5f6fa;
+    --card-bg: #ffffff;
+    --text: #1a1a2e;
+    --text-secondary: #5a6178;
+    --border: #e4e7f1;
+    --shadow: 0 2px 12px rgba(67, 97, 238, 0.08);
+    --shadow-hover: 0 4px 20px rgba(67, 97, 238, 0.15);
+    --radius: 14px;
+    --tip-bg: #fffbeb;
+    --tip-border: #f59e0b;
+    --tip-text: #92400e;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Inter', 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    padding: 2rem 1rem;
+    max-width: 780px;
+    margin: 0 auto;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* Header */
+.header {
+    background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+    color: #fff;
+    padding: 2.5rem 2rem;
+    border-radius: var(--radius);
+    margin-bottom: 2rem;
+    position: relative;
+    overflow: hidden;
+}
+
+.header::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -20%;
+    width: 300px;
+    height: 300px;
+    background: rgba(255,255,255,0.06);
+    border-radius: 50%;
+}
+
+.header::after {
+    content: '';
+    position: absolute;
+    bottom: -30%;
+    left: -10%;
+    width: 200px;
+    height: 200px;
+    background: rgba(255,255,255,0.04);
+    border-radius: 50%;
+}
+
+.phase-badge {
+    display: inline-block;
+    background: rgba(255,255,255,0.18);
+    color: #fff;
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 0.3rem 0.8rem;
+    border-radius: 20px;
+    letter-spacing: 0.5px;
+    margin-bottom: 0.75rem;
+    backdrop-filter: blur(4px);
+}
+
+.day-number {
+    font-size: 0.85rem;
+    font-weight: 500;
+    opacity: 0.85;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    margin-bottom: 0.3rem;
+}
+
+.title {
+    font-size: 1.75rem;
+    font-weight: 800;
+    margin-bottom: 0.4rem;
+    line-height: 1.3;
+}
+
+.subtitle {
+    font-size: 1rem;
+    opacity: 0.88;
+    font-weight: 400;
+}
+
+/* Progress bar */
+.progress-container {
+    background: var(--card-bg);
+    border-radius: var(--radius);
+    padding: 1rem 1.5rem;
+    margin-bottom: 2rem;
+    box-shadow: var(--shadow);
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.progress-label {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+    white-space: nowrap;
+}
+
+.progress-bar {
+    flex: 1;
+    height: 8px;
+    background: var(--border);
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--primary), var(--accent));
+    border-radius: 4px;
+    transition: width 0.5s ease;
+}
+
+.progress-text {
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--primary);
+    white-space: nowrap;
+}
+
+/* Sections */
+.section {
+    margin-bottom: 2rem;
+}
+
+.section-title {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--primary-dark);
+    padding: 0.6rem 0;
+    margin-bottom: 0.8rem;
+    border-bottom: 2px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+/* Expression Pairs */
+.pair {
+    background: var(--card-bg);
+    border-radius: 12px;
+    padding: 1rem 1.25rem;
+    margin-bottom: 0.6rem;
+    box-shadow: var(--shadow);
+    border-left: 4px solid var(--primary);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.pair:hover {
+    transform: translateX(4px);
+    box-shadow: var(--shadow-hover);
+}
+
+.pair .en {
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 0.2rem;
+    line-height: 1.5;
+}
+
+.pair .kr {
+    font-size: 0.92rem;
+    font-weight: 400;
+    color: var(--text-secondary);
+    line-height: 1.5;
+}
+
+/* Tip */
+.tip {
+    background: var(--tip-bg);
+    border-radius: var(--radius);
+    padding: 1.5rem;
+    border-left: 4px solid var(--tip-border);
+    margin-top: 2rem;
+}
+
+.tip-header {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--tip-text);
+    margin-bottom: 0.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+.tip-content {
+    font-size: 0.9rem;
+    color: var(--tip-text);
+    line-height: 1.8;
+}
+
+/* Navigation */
+.nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 2.5rem;
+    padding-top: 1.5rem;
+    border-top: 2px solid var(--border);
+    gap: 1rem;
+}
+
+.nav a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    color: var(--primary);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.9rem;
+    padding: 0.6rem 1.2rem;
+    border-radius: 10px;
+    background: var(--primary-light);
+    transition: all 0.2s ease;
+}
+
+.nav a:hover {
+    background: var(--primary);
+    color: #fff;
+}
+
+.nav-center a {
+    background: none;
+    color: var(--text-secondary);
+    font-weight: 500;
+}
+
+.nav-center a:hover {
+    background: var(--border);
+    color: var(--text);
+}
+
+.nav-placeholder {
+    width: 140px;
+}
+
+/* Footer */
+.footer {
+    text-align: center;
+    margin-top: 2rem;
+    padding: 1rem;
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+}
+
+/* ===== PRINT STYLES ===== */
+@media print {
+    body {
+        padding: 0;
+        background: #fff;
+        font-size: 11pt;
+        max-width: 100%;
+        color: #000;
+    }
+
+    .header {
+        background: none !important;
+        color: #000;
+        border: 2px solid #333;
+        padding: 1rem 1.5rem;
+        border-radius: 0;
+        page-break-after: avoid;
+    }
+
+    .header::before, .header::after {
+        display: none;
+    }
+
+    .phase-badge {
+        background: #eee;
+        color: #333;
+    }
+
+    .day-number {
+        color: #555;
+    }
+
+    .title {
+        font-size: 1.4rem;
+        color: #000;
+    }
+
+    .subtitle {
+        color: #444;
+    }
+
+    .progress-container {
+        display: none;
+    }
+
+    .section-title {
+        color: #000;
+        font-size: 1.1rem;
+        border-bottom-color: #999;
+    }
+
+    .pair {
+        box-shadow: none;
+        border: 1px solid #ddd;
+        border-left: 3px solid #333;
+        border-radius: 0;
+        padding: 0.5rem 0.8rem;
+        margin-bottom: 0.4rem;
+        page-break-inside: avoid;
+    }
+
+    .pair:hover {
+        transform: none;
+    }
+
+    .pair .en {
+        font-size: 10.5pt;
+        color: #000;
+    }
+
+    .pair .kr {
+        font-size: 9.5pt;
+        color: #444;
+    }
+
+    .tip {
+        border: 1px solid #ccc;
+        border-left: 3px solid #f59e0b;
+        border-radius: 0;
+        page-break-inside: avoid;
+    }
+
+    .nav, .footer {
+        display: none;
+    }
+
+    a {
+        color: #000 !important;
+        text-decoration: none !important;
+    }
+}
+
+@media print and (max-width: 210mm) {
+    .pair {
+        padding: 0.4rem 0.6rem;
+    }
+}
+</style>
+</head>
+<body>
+    <div class="header">
+        <div class="phase-badge">Phase 4 · 비즈니스 커뮤니케이션</div>
+        <div class="day-number">Day 047 / 100</div>
+        <div class="title">Contract & Legal Discussions</div>
+        <div class="subtitle">🎯 계약 & 법적 조건 논의 — 계약서 조항을 꼼꼼하게 검토하고 수정 요구하기</div>
+    </div>
+
+    <div class="progress-container">
+        <span class="progress-label">진행률</span>
+        <div class="progress-bar"><div class="progress-fill" style="width: 47%"></div></div>
+        <span class="progress-text">47/100</span>
+    </div>
+
+
+        <div class="section">
+            <div class="section-title">📌 계약서 검토 및 법무팀 연계</div>
+            <div class="pair"><div class="en">Thanks for sending the draft. Let me review the terms and conditions.</div><div class="kr">초안 보내주셔서 감사합니다. 이용 약관(T&C)을 검토해 보겠습니다.</div></div>
+            <div class="pair"><div class="en">I'd like to pass this over to our legal team to take a closer look.</div><div class="kr">저희 법무팀에 넘겨서 좀 더 자세히 검토해보도록 하고 싶습니다.</div></div>
+            <div class="pair"><div class="en">Are there any specific hidden clauses we should be aware of?</div><div class="kr">저희가 특별히 인지해야 할 숨겨진 조항(Clause)이 있나요?</div></div>
+            <div class="pair"><div class="en">Could you clarify the early termination clause on page 3?</div><div class="kr">3페이지에 있는 조기 해지 조항을 좀 명확히 설명해 주시겠어요?</div></div>
+
+        </div>
+
+        <div class="section">
+            <div class="section-title">📌 조건 수정(Amendment) 및 이의 제기</div>
+            <div class="pair"><div class="en">We'd like to request a few minor amendments to the draft.</div><div class="kr">초안에 대해 몇 가지 사소한 수정(Amendment)을 요청하고 싶습니다.</div></div>
+            <div class="pair"><div class="en">Can we negotiate this particular liability clause? It's too risky for us.</div><div class="kr">이 특정 책임(배상) 조항을 협상할 수 있을까요? 저희에겐 리스크가 너무 큽니다.</div></div>
+            <div class="pair"><div class="en">We are not comfortable agreeing to the non-compete clause as written.</div><div class="kr">현재 작성된 형태의 경업금지 조항에 동의하는 것은 다소 불편합니다.</div></div>
+            <div class="pair"><div class="en">We'd strongly prefer a shorter lock-in commitment period.</div><div class="kr">저희는 락인(의무 유지) 기간이 더 짧은 것을 강력히 선호합니다.</div></div>
+            <div class="pair"><div class="en">Before we proceed, we need to sign a mutual NDA (Non-Disclosure Agreement).</div><div class="kr">진행하기 전에, 상호 비밀유지계약(NDA)에 서명해야 합니다.</div></div>
+
+        </div>
+
+        <div class="section">
+            <div class="section-title">📌 계약 범위(Scope)와 책임(SLA)</div>
+            <div class="pair"><div class="en">Just to be clear, does server maintenance fall under the scope of work?</div><div class="kr">명확히 하자면, 서버 유지보수도 작업 범위(SOW)에 포함되나요?</div></div>
+            <div class="pair"><div class="en">I'm afraid that feature request is outside the scope of the current contract.</div><div class="kr">유감스럽지만 그 기능 요청은 현재 계약 범위를 벗어납니다.</div></div>
+            <div class="pair"><div class="en">We need to strictly define the SLA (Service Level Agreement) for downtime.</div><div class="kr">다운타임에 대한 SLA(서비스 수준 계약)를 엄격하게 정의해야 합니다.</div></div>
+            <div class="pair"><div class="en">Is there a financial penalty for late delivery of milestones?</div><div class="kr">마일스톤 납기 지연에 대한 금전적 페널티 조항이 있습니까?</div></div>
+
+        </div>
+
+        <div class="section">
+            <div class="section-title">📌 서명 및 킥오프 준비</div>
+            <div class="pair"><div class="en">Everything looks in order. Let's move forward and get it signed.</div><div class="kr">모든 게 제대로 된 것 같네요. 진행해서 서명합시다.</div></div>
+            <div class="pair"><div class="en">I'll execute the contract through DocuSign and send it back by Friday.</div><div class="kr">DocuSign을 통해 계약을 체결(Execute)하고 금요일까지 회신하겠습니다.</div></div>
+            <div class="pair"><div class="en">Awesome! Let's get the kickoff meeting scheduled for next week.</div><div class="kr">멋집니다! 다음 주에 킥오프 미팅 일정을 잡읍시다.</div></div>
+
+        </div>
+
+
+        <div class="tip">
+            <div class="tip-header">💡 오늘의 TIP</div>
+            <div class="tip-content">비즈니스에서 "NDA" (Non-Disclosure Agreement, 비밀유지계약), "SLA" (Service Level Agreement, 서비스 수준 보장 계약), "SOW" (Scope of Work, 작업 범위)는 숨 쉬듯 나오는 3대 약어입니다.<br>계약서에 서명하여 효력을 발생시킬 때 sign 외에도 "Execute the contract"라는 격식 있는 표현을 많이 사용합니다.</div>
+        </div>
+
+
+    <div class="nav">
+        <a href="day_046.html">← Day 46</a>
+        <span class="nav-center"><a href="index.html">📋 목차</a></span>
+        <a href="day_048.html">Day 48 →</a>
+    </div>
+
+    <div class="footer">100일 영어 회화 챌린지 · Day 47</div>
+</body>
+</html>

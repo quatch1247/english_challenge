@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Day 012: Food, Dining & Ordering | 100일 영어 챌린지</title>
+    <style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@400;500;600;700&display=swap');
+
+:root {
+    --primary: #4361ee;
+    --primary-dark: #3a0ca3;
+    --primary-light: #e8edff;
+    --accent: #f72585;
+    --bg: #f5f6fa;
+    --card-bg: #ffffff;
+    --text: #1a1a2e;
+    --text-secondary: #5a6178;
+    --border: #e4e7f1;
+    --shadow: 0 2px 12px rgba(67, 97, 238, 0.08);
+    --shadow-hover: 0 4px 20px rgba(67, 97, 238, 0.15);
+    --radius: 14px;
+    --tip-bg: #fffbeb;
+    --tip-border: #f59e0b;
+    --tip-text: #92400e;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Inter', 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    padding: 2rem 1rem;
+    max-width: 780px;
+    margin: 0 auto;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* Header */
+.header {
+    background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+    color: #fff;
+    padding: 2.5rem 2rem;
+    border-radius: var(--radius);
+    margin-bottom: 2rem;
+    position: relative;
+    overflow: hidden;
+}
+
+.header::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -20%;
+    width: 300px;
+    height: 300px;
+    background: rgba(255,255,255,0.06);
+    border-radius: 50%;
+}
+
+.header::after {
+    content: '';
+    position: absolute;
+    bottom: -30%;
+    left: -10%;
+    width: 200px;
+    height: 200px;
+    background: rgba(255,255,255,0.04);
+    border-radius: 50%;
+}
+
+.phase-badge {
+    display: inline-block;
+    background: rgba(255,255,255,0.18);
+    color: #fff;
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 0.3rem 0.8rem;
+    border-radius: 20px;
+    letter-spacing: 0.5px;
+    margin-bottom: 0.75rem;
+    backdrop-filter: blur(4px);
+}
+
+.day-number {
+    font-size: 0.85rem;
+    font-weight: 500;
+    opacity: 0.85;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    margin-bottom: 0.3rem;
+}
+
+.title {
+    font-size: 1.75rem;
+    font-weight: 800;
+    margin-bottom: 0.4rem;
+    line-height: 1.3;
+}
+
+.subtitle {
+    font-size: 1rem;
+    opacity: 0.88;
+    font-weight: 400;
+}
+
+/* Progress bar */
+.progress-container {
+    background: var(--card-bg);
+    border-radius: var(--radius);
+    padding: 1rem 1.5rem;
+    margin-bottom: 2rem;
+    box-shadow: var(--shadow);
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.progress-label {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+    white-space: nowrap;
+}
+
+.progress-bar {
+    flex: 1;
+    height: 8px;
+    background: var(--border);
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--primary), var(--accent));
+    border-radius: 4px;
+    transition: width 0.5s ease;
+}
+
+.progress-text {
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--primary);
+    white-space: nowrap;
+}
+
+/* Sections */
+.section {
+    margin-bottom: 2rem;
+}
+
+.section-title {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--primary-dark);
+    padding: 0.6rem 0;
+    margin-bottom: 0.8rem;
+    border-bottom: 2px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+/* Expression Pairs */
+.pair {
+    background: var(--card-bg);
+    border-radius: 12px;
+    padding: 1rem 1.25rem;
+    margin-bottom: 0.6rem;
+    box-shadow: var(--shadow);
+    border-left: 4px solid var(--primary);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.pair:hover {
+    transform: translateX(4px);
+    box-shadow: var(--shadow-hover);
+}
+
+.pair .en {
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 0.2rem;
+    line-height: 1.5;
+}
+
+.pair .kr {
+    font-size: 0.92rem;
+    font-weight: 400;
+    color: var(--text-secondary);
+    line-height: 1.5;
+}
+
+/* Tip */
+.tip {
+    background: var(--tip-bg);
+    border-radius: var(--radius);
+    padding: 1.5rem;
+    border-left: 4px solid var(--tip-border);
+    margin-top: 2rem;
+}
+
+.tip-header {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--tip-text);
+    margin-bottom: 0.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+.tip-content {
+    font-size: 0.9rem;
+    color: var(--tip-text);
+    line-height: 1.8;
+}
+
+/* Navigation */
+.nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 2.5rem;
+    padding-top: 1.5rem;
+    border-top: 2px solid var(--border);
+    gap: 1rem;
+}
+
+.nav a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    color: var(--primary);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.9rem;
+    padding: 0.6rem 1.2rem;
+    border-radius: 10px;
+    background: var(--primary-light);
+    transition: all 0.2s ease;
+}
+
+.nav a:hover {
+    background: var(--primary);
+    color: #fff;
+}
+
+.nav-center a {
+    background: none;
+    color: var(--text-secondary);
+    font-weight: 500;
+}
+
+.nav-center a:hover {
+    background: var(--border);
+    color: var(--text);
+}
+
+.nav-placeholder {
+    width: 140px;
+}
+
+/* Footer */
+.footer {
+    text-align: center;
+    margin-top: 2rem;
+    padding: 1rem;
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+}
+
+/* ===== PRINT STYLES ===== */
+@media print {
+    body {
+        padding: 0;
+        background: #fff;
+        font-size: 11pt;
+        max-width: 100%;
+        color: #000;
+    }
+
+    .header {
+        background: none !important;
+        color: #000;
+        border: 2px solid #333;
+        padding: 1rem 1.5rem;
+        border-radius: 0;
+        page-break-after: avoid;
+    }
+
+    .header::before, .header::after {
+        display: none;
+    }
+
+    .phase-badge {
+        background: #eee;
+        color: #333;
+    }
+
+    .day-number {
+        color: #555;
+    }
+
+    .title {
+        font-size: 1.4rem;
+        color: #000;
+    }
+
+    .subtitle {
+        color: #444;
+    }
+
+    .progress-container {
+        display: none;
+    }
+
+    .section-title {
+        color: #000;
+        font-size: 1.1rem;
+        border-bottom-color: #999;
+    }
+
+    .pair {
+        box-shadow: none;
+        border: 1px solid #ddd;
+        border-left: 3px solid #333;
+        border-radius: 0;
+        padding: 0.5rem 0.8rem;
+        margin-bottom: 0.4rem;
+        page-break-inside: avoid;
+    }
+
+    .pair:hover {
+        transform: none;
+    }
+
+    .pair .en {
+        font-size: 10.5pt;
+        color: #000;
+    }
+
+    .pair .kr {
+        font-size: 9.5pt;
+        color: #444;
+    }
+
+    .tip {
+        border: 1px solid #ccc;
+        border-left: 3px solid #f59e0b;
+        border-radius: 0;
+        page-break-inside: avoid;
+    }
+
+    .nav, .footer {
+        display: none;
+    }
+
+    a {
+        color: #000 !important;
+        text-decoration: none !important;
+    }
+}
+
+@media print and (max-width: 210mm) {
+    .pair {
+        padding: 0.4rem 0.6rem;
+    }
+}
+</style>
+</head>
+<body>
+    <div class="header">
+        <div class="phase-badge">Phase 1 · 기초 일상 회화</div>
+        <div class="day-number">Day 012 / 100</div>
+        <div class="title">Food, Dining & Ordering</div>
+        <div class="subtitle">🎯 식사, 레스토랑 & 음식 주문 — 점심 메뉴 고르기부터 해외 레스토랑 주문까지</div>
+    </div>
+
+    <div class="progress-container">
+        <span class="progress-label">진행률</span>
+        <div class="progress-bar"><div class="progress-fill" style="width: 12%"></div></div>
+        <span class="progress-text">12/100</span>
+    </div>
+
+
+        <div class="section">
+            <div class="section-title">📌 식사 제안 및 메뉴 고르기</div>
+            <div class="pair"><div class="en">What are you craving today?</div><div class="kr">오늘 뭐 땡기는 거 있어?</div></div>
+            <div class="pair"><div class="en">I could really go for some sushi.</div><div class="kr">스시 진짜 먹고 싶다.</div></div>
+            <div class="pair"><div class="en">I'm down for whatever.</div><div class="kr">난 아무거나 다 좋아 (뭐든 콜).</div></div>
+            <div class="pair"><div class="en">Do you know any good places around here?</div><div class="kr">이 근처에 맛있는 데 알아?</div></div>
+            <div class="pair"><div class="en">I'm not very hungry, maybe just a salad.</div><div class="kr">나 별로 안 배고파, 샐러드면 될 듯.</div></div>
+            <div class="pair"><div class="en">Are you allergic to anything?</div><div class="kr">알레르기 있는 음식 있어?</div></div>
+
+        </div>
+
+        <div class="section">
+            <div class="section-title">📌 레스토랑에서 (주문 및 서비스)</div>
+            <div class="pair"><div class="en">Table for two, please.</div><div class="kr">2명 자리 부탁합니다.</div></div>
+            <div class="pair"><div class="en">Could we get a couple of minutes to look over the menu?</div><div class="kr">메뉴 좀 보게 2분만 주시겠어요?</div></div>
+            <div class="pair"><div class="en">I'll have the steak, medium rare, please.</div><div class="kr">스테이크 미디엄 레어로 할게요.</div></div>
+            <div class="pair"><div class="en">Can I get the dressing on the side?</div><div class="kr">드레싱은 따로 주실 수 있나요?</div></div>
+            <div class="pair"><div class="en">Could we get some more water, please?</div><div class="kr">물 좀 더 주시겠어요?</div></div>
+            <div class="pair"><div class="en">Is this dish very spicy?</div><div class="kr">이 음식 많이 매운가요?</div></div>
+
+        </div>
+
+        <div class="section">
+            <div class="section-title">📌 식사 중 대화</div>
+            <div class="pair"><div class="en">How's your food?</div><div class="kr">음식 어때?</div></div>
+            <div class="pair"><div class="en">This is absolutely delicious.</div><div class="kr">이거 진짜 완전 맛있어.</div></div>
+            <div class="pair"><div class="en">It's a bit too salty for my taste.</div><div class="kr">내 입맛에는 약간 너무 짠데.</div></div>
+            <div class="pair"><div class="en">Want to try a bite of mine?</div><div class="kr">내 것 한 입 먹어볼래?</div></div>
+            <div class="pair"><div class="en">I am so stuffed. I can't eat another bite.</div><div class="kr">나 진짜 배 터지겠어. 한 입도 더 못 먹어.</div></div>
+
+        </div>
+
+        <div class="section">
+            <div class="section-title">📌 계산 및 더치페이</div>
+            <div class="pair"><div class="en">Could we get the check (bill), please?</div><div class="kr">계산서 좀 주시겠어요?</div></div>
+            <div class="pair"><div class="en">Can we split the bill?</div><div class="kr">계산 나눠서 할 수 있을까요?</div></div>
+            <div class="pair"><div class="en">Let's just split it evenly.</div><div class="kr">그냥 똑같이(N빵으로) 나누자.</div></div>
+            <div class="pair"><div class="en">It's my treat today. Put your wallet away.</div><div class="kr">오늘은 내가 쏠게. 지갑 넣어둬.</div></div>
+            <div class="pair"><div class="en">Keep the change.</div><div class="kr">잔돈은 가지세요 (팁으로).</div></div>
+
+        </div>
+
+
+        <div class="tip">
+            <div class="tip-header">💡 오늘의 TIP</div>
+            <div class="tip-content">"I could go for ~"는 "~가 먹고 싶다/땡긴다"는 뜻으로 want보다 훨씬 자연스럽고 원어민스러운 표현입니다.<br>식당에서 종업원을 부를 때 "Hey!"나 "Excuse me!"를 너무 크게 외치는 것보다 눈을 마주치고 살짝 손을 드는 것이 서구권 매너입니다.</div>
+        </div>
+
+
+    <div class="nav">
+        <a href="day_011.html">← Day 11</a>
+        <span class="nav-center"><a href="index.html">📋 목차</a></span>
+        <a href="day_013.html">Day 13 →</a>
+    </div>
+
+    <div class="footer">100일 영어 회화 챌린지 · Day 12</div>
+</body>
+</html>

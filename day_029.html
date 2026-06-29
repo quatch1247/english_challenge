@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Day 029: Daily Standup Meetings | 100일 영어 챌린지</title>
+    <style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@400;500;600;700&display=swap');
+
+:root {
+    --primary: #4361ee;
+    --primary-dark: #3a0ca3;
+    --primary-light: #e8edff;
+    --accent: #f72585;
+    --bg: #f5f6fa;
+    --card-bg: #ffffff;
+    --text: #1a1a2e;
+    --text-secondary: #5a6178;
+    --border: #e4e7f1;
+    --shadow: 0 2px 12px rgba(67, 97, 238, 0.08);
+    --shadow-hover: 0 4px 20px rgba(67, 97, 238, 0.15);
+    --radius: 14px;
+    --tip-bg: #fffbeb;
+    --tip-border: #f59e0b;
+    --tip-text: #92400e;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Inter', 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    padding: 2rem 1rem;
+    max-width: 780px;
+    margin: 0 auto;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* Header */
+.header {
+    background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+    color: #fff;
+    padding: 2.5rem 2rem;
+    border-radius: var(--radius);
+    margin-bottom: 2rem;
+    position: relative;
+    overflow: hidden;
+}
+
+.header::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -20%;
+    width: 300px;
+    height: 300px;
+    background: rgba(255,255,255,0.06);
+    border-radius: 50%;
+}
+
+.header::after {
+    content: '';
+    position: absolute;
+    bottom: -30%;
+    left: -10%;
+    width: 200px;
+    height: 200px;
+    background: rgba(255,255,255,0.04);
+    border-radius: 50%;
+}
+
+.phase-badge {
+    display: inline-block;
+    background: rgba(255,255,255,0.18);
+    color: #fff;
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 0.3rem 0.8rem;
+    border-radius: 20px;
+    letter-spacing: 0.5px;
+    margin-bottom: 0.75rem;
+    backdrop-filter: blur(4px);
+}
+
+.day-number {
+    font-size: 0.85rem;
+    font-weight: 500;
+    opacity: 0.85;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    margin-bottom: 0.3rem;
+}
+
+.title {
+    font-size: 1.75rem;
+    font-weight: 800;
+    margin-bottom: 0.4rem;
+    line-height: 1.3;
+}
+
+.subtitle {
+    font-size: 1rem;
+    opacity: 0.88;
+    font-weight: 400;
+}
+
+/* Progress bar */
+.progress-container {
+    background: var(--card-bg);
+    border-radius: var(--radius);
+    padding: 1rem 1.5rem;
+    margin-bottom: 2rem;
+    box-shadow: var(--shadow);
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.progress-label {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+    white-space: nowrap;
+}
+
+.progress-bar {
+    flex: 1;
+    height: 8px;
+    background: var(--border);
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--primary), var(--accent));
+    border-radius: 4px;
+    transition: width 0.5s ease;
+}
+
+.progress-text {
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--primary);
+    white-space: nowrap;
+}
+
+/* Sections */
+.section {
+    margin-bottom: 2rem;
+}
+
+.section-title {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--primary-dark);
+    padding: 0.6rem 0;
+    margin-bottom: 0.8rem;
+    border-bottom: 2px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+/* Expression Pairs */
+.pair {
+    background: var(--card-bg);
+    border-radius: 12px;
+    padding: 1rem 1.25rem;
+    margin-bottom: 0.6rem;
+    box-shadow: var(--shadow);
+    border-left: 4px solid var(--primary);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.pair:hover {
+    transform: translateX(4px);
+    box-shadow: var(--shadow-hover);
+}
+
+.pair .en {
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 0.2rem;
+    line-height: 1.5;
+}
+
+.pair .kr {
+    font-size: 0.92rem;
+    font-weight: 400;
+    color: var(--text-secondary);
+    line-height: 1.5;
+}
+
+/* Tip */
+.tip {
+    background: var(--tip-bg);
+    border-radius: var(--radius);
+    padding: 1.5rem;
+    border-left: 4px solid var(--tip-border);
+    margin-top: 2rem;
+}
+
+.tip-header {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--tip-text);
+    margin-bottom: 0.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+.tip-content {
+    font-size: 0.9rem;
+    color: var(--tip-text);
+    line-height: 1.8;
+}
+
+/* Navigation */
+.nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 2.5rem;
+    padding-top: 1.5rem;
+    border-top: 2px solid var(--border);
+    gap: 1rem;
+}
+
+.nav a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    color: var(--primary);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.9rem;
+    padding: 0.6rem 1.2rem;
+    border-radius: 10px;
+    background: var(--primary-light);
+    transition: all 0.2s ease;
+}
+
+.nav a:hover {
+    background: var(--primary);
+    color: #fff;
+}
+
+.nav-center a {
+    background: none;
+    color: var(--text-secondary);
+    font-weight: 500;
+}
+
+.nav-center a:hover {
+    background: var(--border);
+    color: var(--text);
+}
+
+.nav-placeholder {
+    width: 140px;
+}
+
+/* Footer */
+.footer {
+    text-align: center;
+    margin-top: 2rem;
+    padding: 1rem;
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+}
+
+/* ===== PRINT STYLES ===== */
+@media print {
+    body {
+        padding: 0;
+        background: #fff;
+        font-size: 11pt;
+        max-width: 100%;
+        color: #000;
+    }
+
+    .header {
+        background: none !important;
+        color: #000;
+        border: 2px solid #333;
+        padding: 1rem 1.5rem;
+        border-radius: 0;
+        page-break-after: avoid;
+    }
+
+    .header::before, .header::after {
+        display: none;
+    }
+
+    .phase-badge {
+        background: #eee;
+        color: #333;
+    }
+
+    .day-number {
+        color: #555;
+    }
+
+    .title {
+        font-size: 1.4rem;
+        color: #000;
+    }
+
+    .subtitle {
+        color: #444;
+    }
+
+    .progress-container {
+        display: none;
+    }
+
+    .section-title {
+        color: #000;
+        font-size: 1.1rem;
+        border-bottom-color: #999;
+    }
+
+    .pair {
+        box-shadow: none;
+        border: 1px solid #ddd;
+        border-left: 3px solid #333;
+        border-radius: 0;
+        padding: 0.5rem 0.8rem;
+        margin-bottom: 0.4rem;
+        page-break-inside: avoid;
+    }
+
+    .pair:hover {
+        transform: none;
+    }
+
+    .pair .en {
+        font-size: 10.5pt;
+        color: #000;
+    }
+
+    .pair .kr {
+        font-size: 9.5pt;
+        color: #444;
+    }
+
+    .tip {
+        border: 1px solid #ccc;
+        border-left: 3px solid #f59e0b;
+        border-radius: 0;
+        page-break-inside: avoid;
+    }
+
+    .nav, .footer {
+        display: none;
+    }
+
+    a {
+        color: #000 !important;
+        text-decoration: none !important;
+    }
+}
+
+@media print and (max-width: 210mm) {
+    .pair {
+        padding: 0.4rem 0.6rem;
+    }
+}
+</style>
+</head>
+<body>
+    <div class="header">
+        <div class="phase-badge">Phase 3 · 개발자 & 테크 회화</div>
+        <div class="day-number">Day 029 / 100</div>
+        <div class="title">Daily Standup Meetings</div>
+        <div class="subtitle">🎯 데일리 스탠드업 — 스탠드업에서 짧고 명확하게 보고하기 (글로벌 표준)</div>
+    </div>
+
+    <div class="progress-container">
+        <span class="progress-label">진행률</span>
+        <div class="progress-bar"><div class="progress-fill" style="width: 29%"></div></div>
+        <span class="progress-text">29/100</span>
+    </div>
+
+
+        <div class="section">
+            <div class="section-title">📌 어제 한 일 (Yesterday)</div>
+            <div class="pair"><div class="en">Yesterday I worked on the API integration.</div><div class="kr">어제 API 연동 작업을 했어요.</div></div>
+            <div class="pair"><div class="en">I spent most of the day debugging the authentication issue.</div><div class="kr">인증 문제 디버깅하는 데 하루 대부분을 썼어요.</div></div>
+            <div class="pair"><div class="en">I pair-programmed with Sarah on the migration.</div><div class="kr">마이그레이션 관련해서 사라와 페어 프로그래밍했어요.</div></div>
+            <div class="pair"><div class="en">I finally wrapped up the database schema changes.</div><div class="kr">마침내 데이터베이스 스키마 변경을 마무리했어요.</div></div>
+            <div class="pair"><div class="en">I was mostly reviewing PRs yesterday.</div><div class="kr">어제는 주로 PR 리뷰를 했어요.</div></div>
+
+        </div>
+
+        <div class="section">
+            <div class="section-title">📌 오늘 할 일 (Today)</div>
+            <div class="pair"><div class="en">Today I'll be working on...</div><div class="kr">오늘은 ...을 작업할 예정이에요.</div></div>
+            <div class="pair"><div class="en">I'm going to focus on writing unit tests for the payment module.</div><div class="kr">결제 모듈 유닛 테스트 작성에 집중할 거예요.</div></div>
+            <div class="pair"><div class="en">I plan to deploy the hotfix to staging.</div><div class="kr">스테이징 환경에 핫픽스를 배포할 계획이에요.</div></div>
+            <div class="pair"><div class="en">I'll continue where I left off yesterday.</div><div class="kr">어제 하던 것을 이어서 할 예정이에요.</div></div>
+            <div class="pair"><div class="en">I have a few meetings today, so my coding time will be limited.</div><div class="kr">오늘 미팅이 몇 개 있어서 코딩할 시간이 제한적일 것 같아요.</div></div>
+
+        </div>
+
+        <div class="section">
+            <div class="section-title">📌 블로커 & 도움 필요 (Blockers)</div>
+            <div class="pair"><div class="en">I'm blocked on the API — waiting for credentials.</div><div class="kr">API가 막혀 있어요 — 인증 정보를 기다리고 있어요.</div></div>
+            <div class="pair"><div class="en">No blockers on my end.</div><div class="kr">제 쪽에는 블로커 없습니다 (원활합니다).</div></div>
+            <div class="pair"><div class="en">I could use a second pair of eyes on this bug.</div><div class="kr">이 버그에 대해 다른 사람의 시각(도움)이 좀 필요해요.</div></div>
+            <div class="pair"><div class="en">I need access to the production logs. Can someone grant me permissions?</div><div class="kr">운영 로그 접근 권한이 필요해요. 누가 권한 좀 주실 수 있나요?</div></div>
+            <div class="pair"><div class="en">I might need to sync with the frontend team later.</div><div class="kr">나중에 프론트엔드 팀과 싱크(회의)를 맞춰야 할 수도 있어요.</div></div>
+
+        </div>
+
+        <div class="section">
+            <div class="section-title">📌 스탠드업 진행 및 기타</div>
+            <div class="pair"><div class="en">Who wants to go next?</div><div class="kr">다음 누구 할래요?</div></div>
+            <div class="pair"><div class="en">I'll pass the baton to John.</div><div class="kr">존에게 바통을 넘길게요.</div></div>
+            <div class="pair"><div class="en">That's it for me.</div><div class="kr">저는 여기까지(이상)입니다.</div></div>
+            <div class="pair"><div class="en">Let's take this offline after the standup.</div><div class="kr">이 건은 스탠드업 끝나고 따로 얘기하시죠.</div></div>
+
+        </div>
+
+
+        <div class="tip">
+            <div class="tip-header">💡 오늘의 TIP</div>
+            <div class="tip-content">스탠드업의 3원칙: 어제 한 일, 오늘 할 일, 블로커. 길게 말하지 않고 각 항목 1-2문장이면 충분합니다.<br>"No blockers on my end"는 매일 쓰는 마법의 문장입니다. 도움을 요청할 땐 "I could use a second pair of eyes"라는 멋진 표현을 써보세요.</div>
+        </div>
+
+
+    <div class="nav">
+        <a href="day_028.html">← Day 28</a>
+        <span class="nav-center"><a href="index.html">📋 목차</a></span>
+        <a href="day_030.html">Day 30 →</a>
+    </div>
+
+    <div class="footer">100일 영어 회화 챌린지 · Day 29</div>
+</body>
+</html>

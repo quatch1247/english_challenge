@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Day 063: Resolving Conflicts & Arguments | 100일 영어 챌린지</title>
+    <style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@400;500;600;700&display=swap');
+
+:root {
+    --primary: #4361ee;
+    --primary-dark: #3a0ca3;
+    --primary-light: #e8edff;
+    --accent: #f72585;
+    --bg: #f5f6fa;
+    --card-bg: #ffffff;
+    --text: #1a1a2e;
+    --text-secondary: #5a6178;
+    --border: #e4e7f1;
+    --shadow: 0 2px 12px rgba(67, 97, 238, 0.08);
+    --shadow-hover: 0 4px 20px rgba(67, 97, 238, 0.15);
+    --radius: 14px;
+    --tip-bg: #fffbeb;
+    --tip-border: #f59e0b;
+    --tip-text: #92400e;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Inter', 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    padding: 2rem 1rem;
+    max-width: 780px;
+    margin: 0 auto;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* Header */
+.header {
+    background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+    color: #fff;
+    padding: 2.5rem 2rem;
+    border-radius: var(--radius);
+    margin-bottom: 2rem;
+    position: relative;
+    overflow: hidden;
+}
+
+.header::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -20%;
+    width: 300px;
+    height: 300px;
+    background: rgba(255,255,255,0.06);
+    border-radius: 50%;
+}
+
+.header::after {
+    content: '';
+    position: absolute;
+    bottom: -30%;
+    left: -10%;
+    width: 200px;
+    height: 200px;
+    background: rgba(255,255,255,0.04);
+    border-radius: 50%;
+}
+
+.phase-badge {
+    display: inline-block;
+    background: rgba(255,255,255,0.18);
+    color: #fff;
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 0.3rem 0.8rem;
+    border-radius: 20px;
+    letter-spacing: 0.5px;
+    margin-bottom: 0.75rem;
+    backdrop-filter: blur(4px);
+}
+
+.day-number {
+    font-size: 0.85rem;
+    font-weight: 500;
+    opacity: 0.85;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    margin-bottom: 0.3rem;
+}
+
+.title {
+    font-size: 1.75rem;
+    font-weight: 800;
+    margin-bottom: 0.4rem;
+    line-height: 1.3;
+}
+
+.subtitle {
+    font-size: 1rem;
+    opacity: 0.88;
+    font-weight: 400;
+}
+
+/* Progress bar */
+.progress-container {
+    background: var(--card-bg);
+    border-radius: var(--radius);
+    padding: 1rem 1.5rem;
+    margin-bottom: 2rem;
+    box-shadow: var(--shadow);
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.progress-label {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+    white-space: nowrap;
+}
+
+.progress-bar {
+    flex: 1;
+    height: 8px;
+    background: var(--border);
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--primary), var(--accent));
+    border-radius: 4px;
+    transition: width 0.5s ease;
+}
+
+.progress-text {
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--primary);
+    white-space: nowrap;
+}
+
+/* Sections */
+.section {
+    margin-bottom: 2rem;
+}
+
+.section-title {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--primary-dark);
+    padding: 0.6rem 0;
+    margin-bottom: 0.8rem;
+    border-bottom: 2px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+/* Expression Pairs */
+.pair {
+    background: var(--card-bg);
+    border-radius: 12px;
+    padding: 1rem 1.25rem;
+    margin-bottom: 0.6rem;
+    box-shadow: var(--shadow);
+    border-left: 4px solid var(--primary);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.pair:hover {
+    transform: translateX(4px);
+    box-shadow: var(--shadow-hover);
+}
+
+.pair .en {
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 0.2rem;
+    line-height: 1.5;
+}
+
+.pair .kr {
+    font-size: 0.92rem;
+    font-weight: 400;
+    color: var(--text-secondary);
+    line-height: 1.5;
+}
+
+/* Tip */
+.tip {
+    background: var(--tip-bg);
+    border-radius: var(--radius);
+    padding: 1.5rem;
+    border-left: 4px solid var(--tip-border);
+    margin-top: 2rem;
+}
+
+.tip-header {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--tip-text);
+    margin-bottom: 0.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+.tip-content {
+    font-size: 0.9rem;
+    color: var(--tip-text);
+    line-height: 1.8;
+}
+
+/* Navigation */
+.nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 2.5rem;
+    padding-top: 1.5rem;
+    border-top: 2px solid var(--border);
+    gap: 1rem;
+}
+
+.nav a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    color: var(--primary);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.9rem;
+    padding: 0.6rem 1.2rem;
+    border-radius: 10px;
+    background: var(--primary-light);
+    transition: all 0.2s ease;
+}
+
+.nav a:hover {
+    background: var(--primary);
+    color: #fff;
+}
+
+.nav-center a {
+    background: none;
+    color: var(--text-secondary);
+    font-weight: 500;
+}
+
+.nav-center a:hover {
+    background: var(--border);
+    color: var(--text);
+}
+
+.nav-placeholder {
+    width: 140px;
+}
+
+/* Footer */
+.footer {
+    text-align: center;
+    margin-top: 2rem;
+    padding: 1rem;
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+}
+
+/* ===== PRINT STYLES ===== */
+@media print {
+    body {
+        padding: 0;
+        background: #fff;
+        font-size: 11pt;
+        max-width: 100%;
+        color: #000;
+    }
+
+    .header {
+        background: none !important;
+        color: #000;
+        border: 2px solid #333;
+        padding: 1rem 1.5rem;
+        border-radius: 0;
+        page-break-after: avoid;
+    }
+
+    .header::before, .header::after {
+        display: none;
+    }
+
+    .phase-badge {
+        background: #eee;
+        color: #333;
+    }
+
+    .day-number {
+        color: #555;
+    }
+
+    .title {
+        font-size: 1.4rem;
+        color: #000;
+    }
+
+    .subtitle {
+        color: #444;
+    }
+
+    .progress-container {
+        display: none;
+    }
+
+    .section-title {
+        color: #000;
+        font-size: 1.1rem;
+        border-bottom-color: #999;
+    }
+
+    .pair {
+        box-shadow: none;
+        border: 1px solid #ddd;
+        border-left: 3px solid #333;
+        border-radius: 0;
+        padding: 0.5rem 0.8rem;
+        margin-bottom: 0.4rem;
+        page-break-inside: avoid;
+    }
+
+    .pair:hover {
+        transform: none;
+    }
+
+    .pair .en {
+        font-size: 10.5pt;
+        color: #000;
+    }
+
+    .pair .kr {
+        font-size: 9.5pt;
+        color: #444;
+    }
+
+    .tip {
+        border: 1px solid #ccc;
+        border-left: 3px solid #f59e0b;
+        border-radius: 0;
+        page-break-inside: avoid;
+    }
+
+    .nav, .footer {
+        display: none;
+    }
+
+    a {
+        color: #000 !important;
+        text-decoration: none !important;
+    }
+}
+
+@media print and (max-width: 210mm) {
+    .pair {
+        padding: 0.4rem 0.6rem;
+    }
+}
+</style>
+</head>
+<body>
+    <div class="header">
+        <div class="phase-badge">Phase 5 · 소셜 & 관계 구축</div>
+        <div class="day-number">Day 063 / 100</div>
+        <div class="title">Resolving Conflicts & Arguments</div>
+        <div class="subtitle">🎯 갈등 해결 & 말다툼 풀기 — 오해를 풀고 건강하게 관계를 회복하는 대화법</div>
+    </div>
+
+    <div class="progress-container">
+        <span class="progress-label">진행률</span>
+        <div class="progress-bar"><div class="progress-fill" style="width: 63%"></div></div>
+        <span class="progress-text">63/100</span>
+    </div>
+
+
+        <div class="section">
+            <div class="section-title">📌 차분하게 불만 표현하기 (I-statements)</div>
+            <div class="pair"><div class="en">I feel a bit left out when you make decisions without me.</div><div class="kr">나 없이 결정을 내릴 때 난 약간 소외감을 느껴.</div></div>
+            <div class="pair"><div class="en">It frustrates me when my messages are ignored.</div><div class="kr">내 메시지가 무시당할 때 난 좌절감(화)을 느껴.</div></div>
+            <div class="pair"><div class="en">I don't appreciate being spoken to in that tone.</div><div class="kr">그런 어조로 내게 말하는 건 불쾌해(달갑지 않아).</div></div>
+            <div class="pair"><div class="en">Can we talk about what happened earlier?</div><div class="kr">아까 있었던 일에 대해 대화 좀 할 수 있을까?</div></div>
+            <div class="pair"><div class="en">I want to clear the air between us.</div><div class="kr">우리 사이의 불편한 분위기(어색함)를 좀 풀고 싶어.</div></div>
+
+        </div>
+
+        <div class="section">
+            <div class="section-title">📌 오해 풀고 상황 쿨다운시키기</div>
+            <div class="pair"><div class="en">Let's take a step back and calm down first.</div><div class="kr">일단 한 발 물러서서 먼저 진정 좀 하자.</div></div>
+            <div class="pair"><div class="en">I think we are blowing this out of proportion.</div><div class="kr">우리 지금 이 문제를 원래보다 너무 부풀려서 과장하고 있는 것 같아.</div></div>
+            <div class="pair"><div class="en">Please try to see this from my perspective.</div><div class="kr">제발 내 관점(입장)에서도 이것 좀 봐줄래?</div></div>
+            <div class="pair"><div class="en">I didn't mean it that way. You're twisting my words.</div><div class="kr">그런 의도가 아니었어. 네가 내 말을 곡해하고(비틀고) 있잖아.</div></div>
+            <div class="pair"><div class="en">Let's not point fingers. Let's fix the problem.</div><div class="kr">서로 손가락질(비난)하지 말고, 문제를 고치는 데 집중하자.</div></div>
+
+        </div>
+
+        <div class="section">
+            <div class="section-title">📌 사과와 관계 회복</div>
+            <div class="pair"><div class="en">You're right. I overreacted, and I'm sorry.</div><div class="kr">네 말이 맞아. 내가 과잉 반응했어, 미안해.</div></div>
+            <div class="pair"><div class="en">I was out of line. I shouldn't have said that.</div><div class="kr">내가 선을 넘었어. 그 말은 하지 말았어야 했어.</div></div>
+            <div class="pair"><div class="en">Can we just start over?</div><div class="kr">우리 그냥 다시 시작(리셋)할 수 있을까?</div></div>
+            <div class="pair"><div class="en">I value our friendship too much to fight over this.</div><div class="kr">이런 걸로 싸우기엔 우리 우정이 너무 소중해.</div></div>
+
+        </div>
+
+        <div class="section">
+            <div class="section-title">📌 평행선 달릴 때</div>
+            <div class="pair"><div class="en">Let's agree to disagree on this.</div><div class="kr">이 건은 서로 의견이 다르다는 걸 쿨하게 인정하고 넘어가자.</div></div>
+            <div class="pair"><div class="en">I need some space right now. We'll talk later.</div><div class="kr">나 지금 혼자만의 시간(공간)이 필요해. 나중에 얘기하자.</div></div>
+
+        </div>
+
+
+        <div class="tip">
+            <div class="tip-header">💡 오늘의 TIP</div>
+            <div class="tip-content">"Clear the air"는 갈등 후 탁해진 공기를 환기하듯, 어색하거나 앙금이 남은 감정을 털어내고 오해를 풀자고 할 때 쓰는 완벽한 관용어입니다.<br>"Blow things out of proportion"은 작은 문제를 눈덩이처럼 너무 크게 부풀려서 화를 낼 때 "오버하지 말라"는 의미로 씁니다.</div>
+        </div>
+
+
+    <div class="nav">
+        <a href="day_062.html">← Day 62</a>
+        <span class="nav-center"><a href="index.html">📋 목차</a></span>
+        <a href="day_064.html">Day 64 →</a>
+    </div>
+
+    <div class="footer">100일 영어 회화 챌린지 · Day 63</div>
+</body>
+</html>

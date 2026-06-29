@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Day 043: First Meeting with Clients | 100일 영어 챌린지</title>
+    <style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@400;500;600;700&display=swap');
+
+:root {
+    --primary: #4361ee;
+    --primary-dark: #3a0ca3;
+    --primary-light: #e8edff;
+    --accent: #f72585;
+    --bg: #f5f6fa;
+    --card-bg: #ffffff;
+    --text: #1a1a2e;
+    --text-secondary: #5a6178;
+    --border: #e4e7f1;
+    --shadow: 0 2px 12px rgba(67, 97, 238, 0.08);
+    --shadow-hover: 0 4px 20px rgba(67, 97, 238, 0.15);
+    --radius: 14px;
+    --tip-bg: #fffbeb;
+    --tip-border: #f59e0b;
+    --tip-text: #92400e;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Inter', 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    padding: 2rem 1rem;
+    max-width: 780px;
+    margin: 0 auto;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* Header */
+.header {
+    background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+    color: #fff;
+    padding: 2.5rem 2rem;
+    border-radius: var(--radius);
+    margin-bottom: 2rem;
+    position: relative;
+    overflow: hidden;
+}
+
+.header::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -20%;
+    width: 300px;
+    height: 300px;
+    background: rgba(255,255,255,0.06);
+    border-radius: 50%;
+}
+
+.header::after {
+    content: '';
+    position: absolute;
+    bottom: -30%;
+    left: -10%;
+    width: 200px;
+    height: 200px;
+    background: rgba(255,255,255,0.04);
+    border-radius: 50%;
+}
+
+.phase-badge {
+    display: inline-block;
+    background: rgba(255,255,255,0.18);
+    color: #fff;
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 0.3rem 0.8rem;
+    border-radius: 20px;
+    letter-spacing: 0.5px;
+    margin-bottom: 0.75rem;
+    backdrop-filter: blur(4px);
+}
+
+.day-number {
+    font-size: 0.85rem;
+    font-weight: 500;
+    opacity: 0.85;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    margin-bottom: 0.3rem;
+}
+
+.title {
+    font-size: 1.75rem;
+    font-weight: 800;
+    margin-bottom: 0.4rem;
+    line-height: 1.3;
+}
+
+.subtitle {
+    font-size: 1rem;
+    opacity: 0.88;
+    font-weight: 400;
+}
+
+/* Progress bar */
+.progress-container {
+    background: var(--card-bg);
+    border-radius: var(--radius);
+    padding: 1rem 1.5rem;
+    margin-bottom: 2rem;
+    box-shadow: var(--shadow);
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.progress-label {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+    white-space: nowrap;
+}
+
+.progress-bar {
+    flex: 1;
+    height: 8px;
+    background: var(--border);
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--primary), var(--accent));
+    border-radius: 4px;
+    transition: width 0.5s ease;
+}
+
+.progress-text {
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--primary);
+    white-space: nowrap;
+}
+
+/* Sections */
+.section {
+    margin-bottom: 2rem;
+}
+
+.section-title {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--primary-dark);
+    padding: 0.6rem 0;
+    margin-bottom: 0.8rem;
+    border-bottom: 2px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+/* Expression Pairs */
+.pair {
+    background: var(--card-bg);
+    border-radius: 12px;
+    padding: 1rem 1.25rem;
+    margin-bottom: 0.6rem;
+    box-shadow: var(--shadow);
+    border-left: 4px solid var(--primary);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.pair:hover {
+    transform: translateX(4px);
+    box-shadow: var(--shadow-hover);
+}
+
+.pair .en {
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 0.2rem;
+    line-height: 1.5;
+}
+
+.pair .kr {
+    font-size: 0.92rem;
+    font-weight: 400;
+    color: var(--text-secondary);
+    line-height: 1.5;
+}
+
+/* Tip */
+.tip {
+    background: var(--tip-bg);
+    border-radius: var(--radius);
+    padding: 1.5rem;
+    border-left: 4px solid var(--tip-border);
+    margin-top: 2rem;
+}
+
+.tip-header {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--tip-text);
+    margin-bottom: 0.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+.tip-content {
+    font-size: 0.9rem;
+    color: var(--tip-text);
+    line-height: 1.8;
+}
+
+/* Navigation */
+.nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 2.5rem;
+    padding-top: 1.5rem;
+    border-top: 2px solid var(--border);
+    gap: 1rem;
+}
+
+.nav a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    color: var(--primary);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.9rem;
+    padding: 0.6rem 1.2rem;
+    border-radius: 10px;
+    background: var(--primary-light);
+    transition: all 0.2s ease;
+}
+
+.nav a:hover {
+    background: var(--primary);
+    color: #fff;
+}
+
+.nav-center a {
+    background: none;
+    color: var(--text-secondary);
+    font-weight: 500;
+}
+
+.nav-center a:hover {
+    background: var(--border);
+    color: var(--text);
+}
+
+.nav-placeholder {
+    width: 140px;
+}
+
+/* Footer */
+.footer {
+    text-align: center;
+    margin-top: 2rem;
+    padding: 1rem;
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+}
+
+/* ===== PRINT STYLES ===== */
+@media print {
+    body {
+        padding: 0;
+        background: #fff;
+        font-size: 11pt;
+        max-width: 100%;
+        color: #000;
+    }
+
+    .header {
+        background: none !important;
+        color: #000;
+        border: 2px solid #333;
+        padding: 1rem 1.5rem;
+        border-radius: 0;
+        page-break-after: avoid;
+    }
+
+    .header::before, .header::after {
+        display: none;
+    }
+
+    .phase-badge {
+        background: #eee;
+        color: #333;
+    }
+
+    .day-number {
+        color: #555;
+    }
+
+    .title {
+        font-size: 1.4rem;
+        color: #000;
+    }
+
+    .subtitle {
+        color: #444;
+    }
+
+    .progress-container {
+        display: none;
+    }
+
+    .section-title {
+        color: #000;
+        font-size: 1.1rem;
+        border-bottom-color: #999;
+    }
+
+    .pair {
+        box-shadow: none;
+        border: 1px solid #ddd;
+        border-left: 3px solid #333;
+        border-radius: 0;
+        padding: 0.5rem 0.8rem;
+        margin-bottom: 0.4rem;
+        page-break-inside: avoid;
+    }
+
+    .pair:hover {
+        transform: none;
+    }
+
+    .pair .en {
+        font-size: 10.5pt;
+        color: #000;
+    }
+
+    .pair .kr {
+        font-size: 9.5pt;
+        color: #444;
+    }
+
+    .tip {
+        border: 1px solid #ccc;
+        border-left: 3px solid #f59e0b;
+        border-radius: 0;
+        page-break-inside: avoid;
+    }
+
+    .nav, .footer {
+        display: none;
+    }
+
+    a {
+        color: #000 !important;
+        text-decoration: none !important;
+    }
+}
+
+@media print and (max-width: 210mm) {
+    .pair {
+        padding: 0.4rem 0.6rem;
+    }
+}
+</style>
+</head>
+<body>
+    <div class="header">
+        <div class="phase-badge">Phase 4 · 비즈니스 커뮤니케이션</div>
+        <div class="day-number">Day 043 / 100</div>
+        <div class="title">First Meeting with Clients</div>
+        <div class="subtitle">🎯 거래처 첫 미팅 — 비즈니스 파트너와의 첫 만남에서 쓰는 세련된 표현</div>
+    </div>
+
+    <div class="progress-container">
+        <span class="progress-label">진행률</span>
+        <div class="progress-bar"><div class="progress-fill" style="width: 43%"></div></div>
+        <span class="progress-text">43/100</span>
+    </div>
+
+
+        <div class="section">
+            <div class="section-title">📌 첫인사 & 분위기 잡기 (Ice-breaking)</div>
+            <div class="pair"><div class="en">Thank you for taking the time to meet with us today.</div><div class="kr">오늘 저희와 만날 시간 내주셔서 감사합니다.</div></div>
+            <div class="pair"><div class="en">We've been really looking forward to this meeting.</div><div class="kr">이번 미팅을 정말 고대하고 있었습니다.</div></div>
+            <div class="pair"><div class="en">Did you have any trouble finding our office?</div><div class="kr">저희 사무실 찾으시는 데 어려움은 없으셨나요?</div></div>
+            <div class="pair"><div class="en">Can I get you anything to drink? Coffee, tea, or water?</div><div class="kr">마실 것 좀 내어드릴까요? 커피, 차, 물 중에요?</div></div>
+            <div class="pair"><div class="en">Please, have a seat. Make yourself comfortable.</div><div class="kr">자, 앉으시죠. 편하게 계세요.</div></div>
+            <div class="pair"><div class="en">How's business been for you lately?</div><div class="kr">요즘 사업(업무)은 좀 어떠신가요?</div></div>
+
+        </div>
+
+        <div class="section">
+            <div class="section-title">📌 회사 및 팀 간략 소개</div>
+            <div class="pair"><div class="en">Let me give you a quick high-level overview of our company.</div><div class="kr">저희 회사에 대해 간단히 큰 그림을 설명해 드릴게요.</div></div>
+            <div class="pair"><div class="en">We specialize in delivering AI-powered B2B solutions.</div><div class="kr">저희는 AI 기반 B2B 솔루션 제공을 전문으로 하고 있습니다.</div></div>
+            <div class="pair"><div class="en">We've been in this space for about three years.</div><div class="kr">이 분야(업계)에서 일한 지 약 3년 되었습니다.</div></div>
+            <div class="pair"><div class="en">Our portfolio includes several Fortune 500 enterprises.</div><div class="kr">저희 포트폴리오에는 포춘 500대 기업 몇 곳이 포함되어 있습니다.</div></div>
+            <div class="pair"><div class="en">What truly sets us apart from the competition is our customer success team.</div><div class="kr">경쟁사와 저희를 진짜 차별화하는 것은 저희의 고객 성공(CS) 팀입니다.</div></div>
+
+        </div>
+
+        <div class="section">
+            <div class="section-title">📌 상대방의 니즈(Pain points) 파악하기</div>
+            <div class="pair"><div class="en">What are your main pain points right now in terms of data processing?</div><div class="kr">데이터 처리 측면에서 현재 가장 큰 고충(Pain points)이 무엇인가요?</div></div>
+            <div class="pair"><div class="en">What exactly are you hoping to achieve with this partnership?</div><div class="kr">이 파트너십을 통해 정확히 어떤 결과를 달성하길 기대하시나요?</div></div>
+            <div class="pair"><div class="en">Could you walk me through what your current workflow looks like?</div><div class="kr">현재 귀사의 워크플로우가 어떻게 진행되는지 설명해주실 수 있나요?</div></div>
+            <div class="pair"><div class="en">Have you tried implementing any other software solutions?</div><div class="kr">다른 소프트웨어 솔루션을 도입해 보신 적이 있나요?</div></div>
+            <div class="pair"><div class="en">What's your ideal timeline for deploying a solution like this?</div><div class="kr">이런 솔루션을 배포하는 데 이상적으로 생각하는 타임라인이 어떻게 되시나요?</div></div>
+
+        </div>
+
+        <div class="section">
+            <div class="section-title">📌 미팅 긍정적으로 마무리하기</div>
+            <div class="pair"><div class="en">This was a highly productive meeting. Thank you for your insights.</div><div class="kr">매우 생산적인 미팅이었습니다. 좋은 인사이트 감사합니다.</div></div>
+            <div class="pair"><div class="en">I'll have my team send over a formal proposal by early next week.</div><div class="kr">저희 팀에서 다음 주 초까지 공식 제안서를 보내드리도록 하겠습니다.</div></div>
+            <div class="pair"><div class="en">Let's schedule a brief follow-up call to review the proposal.</div><div class="kr">제안서 검토를 위해 짧게 후속 통화를 잡읍시다.</div></div>
+            <div class="pair"><div class="en">It was an absolute pleasure meeting you.</div><div class="kr">만나 뵙게 되어 정말 큰 기쁨이었습니다.</div></div>
+
+        </div>
+
+
+        <div class="tip">
+            <div class="tip-header">💡 오늘의 TIP</div>
+            <div class="tip-content">비즈니스 첫 미팅에서는 내 자랑을 하기보다 80%를 듣고 질문하여 상대의 "Pain points(고충)"를 파악하는 것이 글로벌 세일즈의 정석입니다.<br>"What sets us apart"는 자사의 USP(Unique Selling Proposition, 독보적 강점)를 부드럽고 세련되게 어필하는 필수 패턴입니다.</div>
+        </div>
+
+
+    <div class="nav">
+        <a href="day_042.html">← Day 42</a>
+        <span class="nav-center"><a href="index.html">📋 목차</a></span>
+        <a href="day_044.html">Day 44 →</a>
+    </div>
+
+    <div class="footer">100일 영어 회화 챌린지 · Day 43</div>
+</body>
+</html>

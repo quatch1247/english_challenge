@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Day 022: Reporting to Managers | 100일 영어 챌린지</title>
+    <style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@400;500;600;700&display=swap');
+
+:root {
+    --primary: #4361ee;
+    --primary-dark: #3a0ca3;
+    --primary-light: #e8edff;
+    --accent: #f72585;
+    --bg: #f5f6fa;
+    --card-bg: #ffffff;
+    --text: #1a1a2e;
+    --text-secondary: #5a6178;
+    --border: #e4e7f1;
+    --shadow: 0 2px 12px rgba(67, 97, 238, 0.08);
+    --shadow-hover: 0 4px 20px rgba(67, 97, 238, 0.15);
+    --radius: 14px;
+    --tip-bg: #fffbeb;
+    --tip-border: #f59e0b;
+    --tip-text: #92400e;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Inter', 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    padding: 2rem 1rem;
+    max-width: 780px;
+    margin: 0 auto;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* Header */
+.header {
+    background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+    color: #fff;
+    padding: 2.5rem 2rem;
+    border-radius: var(--radius);
+    margin-bottom: 2rem;
+    position: relative;
+    overflow: hidden;
+}
+
+.header::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -20%;
+    width: 300px;
+    height: 300px;
+    background: rgba(255,255,255,0.06);
+    border-radius: 50%;
+}
+
+.header::after {
+    content: '';
+    position: absolute;
+    bottom: -30%;
+    left: -10%;
+    width: 200px;
+    height: 200px;
+    background: rgba(255,255,255,0.04);
+    border-radius: 50%;
+}
+
+.phase-badge {
+    display: inline-block;
+    background: rgba(255,255,255,0.18);
+    color: #fff;
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 0.3rem 0.8rem;
+    border-radius: 20px;
+    letter-spacing: 0.5px;
+    margin-bottom: 0.75rem;
+    backdrop-filter: blur(4px);
+}
+
+.day-number {
+    font-size: 0.85rem;
+    font-weight: 500;
+    opacity: 0.85;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    margin-bottom: 0.3rem;
+}
+
+.title {
+    font-size: 1.75rem;
+    font-weight: 800;
+    margin-bottom: 0.4rem;
+    line-height: 1.3;
+}
+
+.subtitle {
+    font-size: 1rem;
+    opacity: 0.88;
+    font-weight: 400;
+}
+
+/* Progress bar */
+.progress-container {
+    background: var(--card-bg);
+    border-radius: var(--radius);
+    padding: 1rem 1.5rem;
+    margin-bottom: 2rem;
+    box-shadow: var(--shadow);
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.progress-label {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+    white-space: nowrap;
+}
+
+.progress-bar {
+    flex: 1;
+    height: 8px;
+    background: var(--border);
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--primary), var(--accent));
+    border-radius: 4px;
+    transition: width 0.5s ease;
+}
+
+.progress-text {
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--primary);
+    white-space: nowrap;
+}
+
+/* Sections */
+.section {
+    margin-bottom: 2rem;
+}
+
+.section-title {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--primary-dark);
+    padding: 0.6rem 0;
+    margin-bottom: 0.8rem;
+    border-bottom: 2px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+/* Expression Pairs */
+.pair {
+    background: var(--card-bg);
+    border-radius: 12px;
+    padding: 1rem 1.25rem;
+    margin-bottom: 0.6rem;
+    box-shadow: var(--shadow);
+    border-left: 4px solid var(--primary);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.pair:hover {
+    transform: translateX(4px);
+    box-shadow: var(--shadow-hover);
+}
+
+.pair .en {
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 0.2rem;
+    line-height: 1.5;
+}
+
+.pair .kr {
+    font-size: 0.92rem;
+    font-weight: 400;
+    color: var(--text-secondary);
+    line-height: 1.5;
+}
+
+/* Tip */
+.tip {
+    background: var(--tip-bg);
+    border-radius: var(--radius);
+    padding: 1.5rem;
+    border-left: 4px solid var(--tip-border);
+    margin-top: 2rem;
+}
+
+.tip-header {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--tip-text);
+    margin-bottom: 0.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+.tip-content {
+    font-size: 0.9rem;
+    color: var(--tip-text);
+    line-height: 1.8;
+}
+
+/* Navigation */
+.nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 2.5rem;
+    padding-top: 1.5rem;
+    border-top: 2px solid var(--border);
+    gap: 1rem;
+}
+
+.nav a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    color: var(--primary);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.9rem;
+    padding: 0.6rem 1.2rem;
+    border-radius: 10px;
+    background: var(--primary-light);
+    transition: all 0.2s ease;
+}
+
+.nav a:hover {
+    background: var(--primary);
+    color: #fff;
+}
+
+.nav-center a {
+    background: none;
+    color: var(--text-secondary);
+    font-weight: 500;
+}
+
+.nav-center a:hover {
+    background: var(--border);
+    color: var(--text);
+}
+
+.nav-placeholder {
+    width: 140px;
+}
+
+/* Footer */
+.footer {
+    text-align: center;
+    margin-top: 2rem;
+    padding: 1rem;
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+}
+
+/* ===== PRINT STYLES ===== */
+@media print {
+    body {
+        padding: 0;
+        background: #fff;
+        font-size: 11pt;
+        max-width: 100%;
+        color: #000;
+    }
+
+    .header {
+        background: none !important;
+        color: #000;
+        border: 2px solid #333;
+        padding: 1rem 1.5rem;
+        border-radius: 0;
+        page-break-after: avoid;
+    }
+
+    .header::before, .header::after {
+        display: none;
+    }
+
+    .phase-badge {
+        background: #eee;
+        color: #333;
+    }
+
+    .day-number {
+        color: #555;
+    }
+
+    .title {
+        font-size: 1.4rem;
+        color: #000;
+    }
+
+    .subtitle {
+        color: #444;
+    }
+
+    .progress-container {
+        display: none;
+    }
+
+    .section-title {
+        color: #000;
+        font-size: 1.1rem;
+        border-bottom-color: #999;
+    }
+
+    .pair {
+        box-shadow: none;
+        border: 1px solid #ddd;
+        border-left: 3px solid #333;
+        border-radius: 0;
+        padding: 0.5rem 0.8rem;
+        margin-bottom: 0.4rem;
+        page-break-inside: avoid;
+    }
+
+    .pair:hover {
+        transform: none;
+    }
+
+    .pair .en {
+        font-size: 10.5pt;
+        color: #000;
+    }
+
+    .pair .kr {
+        font-size: 9.5pt;
+        color: #444;
+    }
+
+    .tip {
+        border: 1px solid #ccc;
+        border-left: 3px solid #f59e0b;
+        border-radius: 0;
+        page-break-inside: avoid;
+    }
+
+    .nav, .footer {
+        display: none;
+    }
+
+    a {
+        color: #000 !important;
+        text-decoration: none !important;
+    }
+}
+
+@media print and (max-width: 210mm) {
+    .pair {
+        padding: 0.4rem 0.6rem;
+    }
+}
+</style>
+</head>
+<body>
+    <div class="header">
+        <div class="phase-badge">Phase 2 · 직장 기본 회화</div>
+        <div class="day-number">Day 022 / 100</div>
+        <div class="title">Reporting to Managers</div>
+        <div class="subtitle">🎯 상사/매니저에게 보고하기 — 핵심만 명확하게 보고하고 허락 구하기</div>
+    </div>
+
+    <div class="progress-container">
+        <span class="progress-label">진행률</span>
+        <div class="progress-bar"><div class="progress-fill" style="width: 22%"></div></div>
+        <span class="progress-text">22/100</span>
+    </div>
+
+
+        <div class="section">
+            <div class="section-title">📌 간단한 현황 및 결과 보고</div>
+            <div class="pair"><div class="en">I just wanted to give you a quick heads-up.</div><div class="kr">미리 짧게 알려드릴(보고할) 게 있어서요.</div></div>
+            <div class="pair"><div class="en">The deployment was successful. No issues found.</div><div class="kr">배포는 성공적이었습니다. 발견된 문제 없습니다.</div></div>
+            <div class="pair"><div class="en">I've finished the tasks you assigned me.</div><div class="kr">할당해주신 업무들을 모두 끝냈습니다.</div></div>
+            <div class="pair"><div class="en">Here is the summary of the meeting with the client.</div><div class="kr">고객과의 미팅 요약본입니다.</div></div>
+            <div class="pair"><div class="en">We managed to resolve the server issue.</div><div class="kr">서버 문제를 어떻게든 해결했습니다.</div></div>
+
+        </div>
+
+        <div class="section">
+            <div class="section-title">📌 상사의 승인 및 검토 요청</div>
+            <div class="pair"><div class="en">Could you sign off on this document?</div><div class="kr">이 문서에 승인(서명)해 주시겠습니까?</div></div>
+            <div class="pair"><div class="en">I need your approval before I can proceed.</div><div class="kr">계속 진행하려면 매니저님의 승인이 필요합니다.</div></div>
+            <div class="pair"><div class="en">Please review the attached code and let me know your thoughts.</div><div class="kr">첨부된 코드를 리뷰해 주시고 의견 부탁드립니다.</div></div>
+            <div class="pair"><div class="en">Does this look okay to you?</div><div class="kr">이거 괜찮아 보이시나요?</div></div>
+            <div class="pair"><div class="en">Are we good to go live with this?</div><div class="kr">이거 이대로 라이브(출시)해도 될까요?</div></div>
+
+        </div>
+
+        <div class="section">
+            <div class="section-title">📌 문제 보고 및 대안 제시 (Solution-oriented)</div>
+            <div class="pair"><div class="en">We have a slight problem, but I have a proposed solution.</div><div class="kr">약간의 문제가 생겼지만, 제가 제안할 해결책이 있습니다.</div></div>
+            <div class="pair"><div class="en">I ran into an issue, and here are my two options.</div><div class="kr">문제에 부딪혔는데, 여기 두 가지 대안이 있습니다.</div></div>
+            <div class="pair"><div class="en">Which direction would you prefer we take?</div><div class="kr">우리가 어느 방향으로 가길 원하시나요?</div></div>
+            <div class="pair"><div class="en">I recommend we delay the release by one day.</div><div class="kr">출시를 하루 미루는 것을 권장합니다.</div></div>
+
+        </div>
+
+        <div class="section">
+            <div class="section-title">📌 반차/휴가 요청 및 스케줄 보고</div>
+            <div class="pair"><div class="en">I'd like to request some time off next week.</div><div class="kr">다음 주에 휴가를 좀 쓰고 싶습니다.</div></div>
+            <div class="pair"><div class="en">I'll be taking a half-day off this Friday afternoon.</div><div class="kr">이번 주 금요일 오후에 반차를 낼 예정입니다.</div></div>
+            <div class="pair"><div class="en">I need to leave early today for a medical appointment.</div><div class="kr">오늘 병원 예약이 있어서 일찍 퇴근해야 합니다.</div></div>
+            <div class="pair"><div class="en">I'll make up the hours later this week.</div><div class="kr">이번 주 후반에 부족한 업무 시간을 채우겠습니다.</div></div>
+
+        </div>
+
+
+        <div class="tip">
+            <div class="tip-header">💡 오늘의 TIP</div>
+            <div class="tip-content">매니저에게 문제(Problem)를 가져갈 때는 항상 대안(Solution/Options)도 함께 가져가는 것이 글로벌 프로페셔널의 기본 자세입니다.<br>"Heads-up"은 정식 보고 전에 "미리 귀띔해 주는 것"으로, 상사에게 놀라움을 주지 않기 위해 아주 자주 쓰는 단어입니다.</div>
+        </div>
+
+
+    <div class="nav">
+        <a href="day_021.html">← Day 21</a>
+        <span class="nav-center"><a href="index.html">📋 목차</a></span>
+        <a href="day_023.html">Day 23 →</a>
+    </div>
+
+    <div class="footer">100일 영어 회화 챌린지 · Day 22</div>
+</body>
+</html>

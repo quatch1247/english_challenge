@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Day 006: Agreeing & Disagreeing Gracefully | 100일 영어 챌린지</title>
+    <style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@400;500;600;700&display=swap');
+
+:root {
+    --primary: #4361ee;
+    --primary-dark: #3a0ca3;
+    --primary-light: #e8edff;
+    --accent: #f72585;
+    --bg: #f5f6fa;
+    --card-bg: #ffffff;
+    --text: #1a1a2e;
+    --text-secondary: #5a6178;
+    --border: #e4e7f1;
+    --shadow: 0 2px 12px rgba(67, 97, 238, 0.08);
+    --shadow-hover: 0 4px 20px rgba(67, 97, 238, 0.15);
+    --radius: 14px;
+    --tip-bg: #fffbeb;
+    --tip-border: #f59e0b;
+    --tip-text: #92400e;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Inter', 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    padding: 2rem 1rem;
+    max-width: 780px;
+    margin: 0 auto;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* Header */
+.header {
+    background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+    color: #fff;
+    padding: 2.5rem 2rem;
+    border-radius: var(--radius);
+    margin-bottom: 2rem;
+    position: relative;
+    overflow: hidden;
+}
+
+.header::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -20%;
+    width: 300px;
+    height: 300px;
+    background: rgba(255,255,255,0.06);
+    border-radius: 50%;
+}
+
+.header::after {
+    content: '';
+    position: absolute;
+    bottom: -30%;
+    left: -10%;
+    width: 200px;
+    height: 200px;
+    background: rgba(255,255,255,0.04);
+    border-radius: 50%;
+}
+
+.phase-badge {
+    display: inline-block;
+    background: rgba(255,255,255,0.18);
+    color: #fff;
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 0.3rem 0.8rem;
+    border-radius: 20px;
+    letter-spacing: 0.5px;
+    margin-bottom: 0.75rem;
+    backdrop-filter: blur(4px);
+}
+
+.day-number {
+    font-size: 0.85rem;
+    font-weight: 500;
+    opacity: 0.85;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    margin-bottom: 0.3rem;
+}
+
+.title {
+    font-size: 1.75rem;
+    font-weight: 800;
+    margin-bottom: 0.4rem;
+    line-height: 1.3;
+}
+
+.subtitle {
+    font-size: 1rem;
+    opacity: 0.88;
+    font-weight: 400;
+}
+
+/* Progress bar */
+.progress-container {
+    background: var(--card-bg);
+    border-radius: var(--radius);
+    padding: 1rem 1.5rem;
+    margin-bottom: 2rem;
+    box-shadow: var(--shadow);
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.progress-label {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+    white-space: nowrap;
+}
+
+.progress-bar {
+    flex: 1;
+    height: 8px;
+    background: var(--border);
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--primary), var(--accent));
+    border-radius: 4px;
+    transition: width 0.5s ease;
+}
+
+.progress-text {
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--primary);
+    white-space: nowrap;
+}
+
+/* Sections */
+.section {
+    margin-bottom: 2rem;
+}
+
+.section-title {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--primary-dark);
+    padding: 0.6rem 0;
+    margin-bottom: 0.8rem;
+    border-bottom: 2px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+/* Expression Pairs */
+.pair {
+    background: var(--card-bg);
+    border-radius: 12px;
+    padding: 1rem 1.25rem;
+    margin-bottom: 0.6rem;
+    box-shadow: var(--shadow);
+    border-left: 4px solid var(--primary);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.pair:hover {
+    transform: translateX(4px);
+    box-shadow: var(--shadow-hover);
+}
+
+.pair .en {
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 0.2rem;
+    line-height: 1.5;
+}
+
+.pair .kr {
+    font-size: 0.92rem;
+    font-weight: 400;
+    color: var(--text-secondary);
+    line-height: 1.5;
+}
+
+/* Tip */
+.tip {
+    background: var(--tip-bg);
+    border-radius: var(--radius);
+    padding: 1.5rem;
+    border-left: 4px solid var(--tip-border);
+    margin-top: 2rem;
+}
+
+.tip-header {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--tip-text);
+    margin-bottom: 0.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+.tip-content {
+    font-size: 0.9rem;
+    color: var(--tip-text);
+    line-height: 1.8;
+}
+
+/* Navigation */
+.nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 2.5rem;
+    padding-top: 1.5rem;
+    border-top: 2px solid var(--border);
+    gap: 1rem;
+}
+
+.nav a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    color: var(--primary);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.9rem;
+    padding: 0.6rem 1.2rem;
+    border-radius: 10px;
+    background: var(--primary-light);
+    transition: all 0.2s ease;
+}
+
+.nav a:hover {
+    background: var(--primary);
+    color: #fff;
+}
+
+.nav-center a {
+    background: none;
+    color: var(--text-secondary);
+    font-weight: 500;
+}
+
+.nav-center a:hover {
+    background: var(--border);
+    color: var(--text);
+}
+
+.nav-placeholder {
+    width: 140px;
+}
+
+/* Footer */
+.footer {
+    text-align: center;
+    margin-top: 2rem;
+    padding: 1rem;
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+}
+
+/* ===== PRINT STYLES ===== */
+@media print {
+    body {
+        padding: 0;
+        background: #fff;
+        font-size: 11pt;
+        max-width: 100%;
+        color: #000;
+    }
+
+    .header {
+        background: none !important;
+        color: #000;
+        border: 2px solid #333;
+        padding: 1rem 1.5rem;
+        border-radius: 0;
+        page-break-after: avoid;
+    }
+
+    .header::before, .header::after {
+        display: none;
+    }
+
+    .phase-badge {
+        background: #eee;
+        color: #333;
+    }
+
+    .day-number {
+        color: #555;
+    }
+
+    .title {
+        font-size: 1.4rem;
+        color: #000;
+    }
+
+    .subtitle {
+        color: #444;
+    }
+
+    .progress-container {
+        display: none;
+    }
+
+    .section-title {
+        color: #000;
+        font-size: 1.1rem;
+        border-bottom-color: #999;
+    }
+
+    .pair {
+        box-shadow: none;
+        border: 1px solid #ddd;
+        border-left: 3px solid #333;
+        border-radius: 0;
+        padding: 0.5rem 0.8rem;
+        margin-bottom: 0.4rem;
+        page-break-inside: avoid;
+    }
+
+    .pair:hover {
+        transform: none;
+    }
+
+    .pair .en {
+        font-size: 10.5pt;
+        color: #000;
+    }
+
+    .pair .kr {
+        font-size: 9.5pt;
+        color: #444;
+    }
+
+    .tip {
+        border: 1px solid #ccc;
+        border-left: 3px solid #f59e0b;
+        border-radius: 0;
+        page-break-inside: avoid;
+    }
+
+    .nav, .footer {
+        display: none;
+    }
+
+    a {
+        color: #000 !important;
+        text-decoration: none !important;
+    }
+}
+
+@media print and (max-width: 210mm) {
+    .pair {
+        padding: 0.4rem 0.6rem;
+    }
+}
+</style>
+</head>
+<body>
+    <div class="header">
+        <div class="phase-badge">Phase 1 · 기초 일상 회화</div>
+        <div class="day-number">Day 006 / 100</div>
+        <div class="title">Agreeing & Disagreeing Gracefully</div>
+        <div class="subtitle">🎯 우아하게 동의하고 반대하기 — 상대의 기분을 상하지 않게 내 의견 전달하기</div>
+    </div>
+
+    <div class="progress-container">
+        <span class="progress-label">진행률</span>
+        <div class="progress-bar"><div class="progress-fill" style="width: 6%"></div></div>
+        <span class="progress-text">6/100</span>
+    </div>
+
+
+        <div class="section">
+            <div class="section-title">📌 강한 동의 (Strong Agreement)</div>
+            <div class="pair"><div class="en">I completely agree with you on that.</div><div class="kr">그 점에 대해서는 전적으로 동의합니다.</div></div>
+            <div class="pair"><div class="en">You took the words right out of my mouth.</div><div class="kr">제가 딱 그 말 하려고 했어요! (내 입에서 그 말을 꺼내갔다)</div></div>
+            <div class="pair"><div class="en">That makes total sense.</div><div class="kr">완전 일리 있는 말이네요 / 백번 지당합니다.</div></div>
+            <div class="pair"><div class="en">I couldn't agree more.</div><div class="kr">이보다 더 동의할 순 없어요 (격하게 동의합니다).</div></div>
+            <div class="pair"><div class="en">Exactly! That's exactly what I was thinking.</div><div class="kr">맞아요! 제가 딱 생각하던 게 그거예요.</div></div>
+
+        </div>
+
+        <div class="section">
+            <div class="section-title">📌 가벼운 동의 및 맞장구</div>
+            <div class="pair"><div class="en">That's true.</div><div class="kr">그건 사실이네요 / 맞네요.</div></div>
+            <div class="pair"><div class="en">I suppose so.</div><div class="kr">그런 것 같네요 / 그러게요.</div></div>
+            <div class="pair"><div class="en">Fair enough.</div><div class="kr">일리 있네요 / 인정합니다. (상대방 의견에 수긍할 때)</div></div>
+            <div class="pair"><div class="en">Yeah, you have a point there.</div><div class="kr">네, 거기엔 일리가 있네요 (맞는 포인트네요).</div></div>
+            <div class="pair"><div class="en">No doubt about it.</div><div class="kr">의심할 여지가 없죠.</div></div>
+
+        </div>
+
+        <div class="section">
+            <div class="section-title">📌 부드러운 반대 (Polite Disagreement)</div>
+            <div class="pair"><div class="en">I see your point, but I have a slightly different view.</div><div class="kr">무슨 말씀이신지 알겠지만, 제 생각은 조금 다릅니다.</div></div>
+            <div class="pair"><div class="en">I respectfully disagree.</div><div class="kr">정중하게 반대 의견을 냅니다.</div></div>
+            <div class="pair"><div class="en">That's one way to look at it, however...</div><div class="kr">그렇게 볼 수도 있겠지만, 하지만...</div></div>
+            <div class="pair"><div class="en">I'm not so sure about that.</div><div class="kr">그 부분은 전 잘 모르겠네요 (확신이 안 서네요).</div></div>
+            <div class="pair"><div class="en">Actually, I was thinking something different.</div><div class="kr">사실 저는 조금 다르게 생각하고 있었어요.</div></div>
+            <div class="pair"><div class="en">To be honest, I think we should reconsider.</div><div class="kr">솔직히 말해, 우리가 재고해봐야 한다고 생각합니다.</div></div>
+
+        </div>
+
+        <div class="section">
+            <div class="section-title">📌 단호한 반대 (Direct, but professional)</div>
+            <div class="pair"><div class="en">I'm afraid I can't agree with that proposal.</div><div class="kr">유감스럽지만 그 제안에는 동의할 수 없습니다.</div></div>
+            <div class="pair"><div class="en">That doesn't align with our current strategy.</div><div class="kr">그것은 우리의 현재 전략과 맞지 않습니다.</div></div>
+            <div class="pair"><div class="en">I highly doubt that will work.</div><div class="kr">그게 효과가 있을지 몹시 의문입니다.</div></div>
+            <div class="pair"><div class="en">Let's agree to disagree on this one.</div><div class="kr">이 건에 대해서는 서로 의견이 다름을 인정하고 넘어갑시다.</div></div>
+
+        </div>
+
+
+        <div class="tip">
+            <div class="tip-header">💡 오늘의 TIP</div>
+            <div class="tip-content">외국인 동료들과 논쟁할 때 "You are wrong"이라고 직설적으로 말하는 것은 무례하게 들립니다.<br>"I see your point, but~" (일리 있지만~) 또는 "I'm not so sure about that" (전 잘 모르겠네요) 등으로 쿠션을 넣어 반대하는 것이 글로벌 매너입니다.</div>
+        </div>
+
+
+    <div class="nav">
+        <a href="day_005.html">← Day 5</a>
+        <span class="nav-center"><a href="index.html">📋 목차</a></span>
+        <a href="day_007.html">Day 7 →</a>
+    </div>
+
+    <div class="footer">100일 영어 회화 챌린지 · Day 6</div>
+</body>
+</html>

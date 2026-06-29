@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Day 058: Inviting & Accepting | 100일 영어 챌린지</title>
+    <style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@400;500;600;700&display=swap');
+
+:root {
+    --primary: #4361ee;
+    --primary-dark: #3a0ca3;
+    --primary-light: #e8edff;
+    --accent: #f72585;
+    --bg: #f5f6fa;
+    --card-bg: #ffffff;
+    --text: #1a1a2e;
+    --text-secondary: #5a6178;
+    --border: #e4e7f1;
+    --shadow: 0 2px 12px rgba(67, 97, 238, 0.08);
+    --shadow-hover: 0 4px 20px rgba(67, 97, 238, 0.15);
+    --radius: 14px;
+    --tip-bg: #fffbeb;
+    --tip-border: #f59e0b;
+    --tip-text: #92400e;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Inter', 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    padding: 2rem 1rem;
+    max-width: 780px;
+    margin: 0 auto;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* Header */
+.header {
+    background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+    color: #fff;
+    padding: 2.5rem 2rem;
+    border-radius: var(--radius);
+    margin-bottom: 2rem;
+    position: relative;
+    overflow: hidden;
+}
+
+.header::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -20%;
+    width: 300px;
+    height: 300px;
+    background: rgba(255,255,255,0.06);
+    border-radius: 50%;
+}
+
+.header::after {
+    content: '';
+    position: absolute;
+    bottom: -30%;
+    left: -10%;
+    width: 200px;
+    height: 200px;
+    background: rgba(255,255,255,0.04);
+    border-radius: 50%;
+}
+
+.phase-badge {
+    display: inline-block;
+    background: rgba(255,255,255,0.18);
+    color: #fff;
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 0.3rem 0.8rem;
+    border-radius: 20px;
+    letter-spacing: 0.5px;
+    margin-bottom: 0.75rem;
+    backdrop-filter: blur(4px);
+}
+
+.day-number {
+    font-size: 0.85rem;
+    font-weight: 500;
+    opacity: 0.85;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    margin-bottom: 0.3rem;
+}
+
+.title {
+    font-size: 1.75rem;
+    font-weight: 800;
+    margin-bottom: 0.4rem;
+    line-height: 1.3;
+}
+
+.subtitle {
+    font-size: 1rem;
+    opacity: 0.88;
+    font-weight: 400;
+}
+
+/* Progress bar */
+.progress-container {
+    background: var(--card-bg);
+    border-radius: var(--radius);
+    padding: 1rem 1.5rem;
+    margin-bottom: 2rem;
+    box-shadow: var(--shadow);
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.progress-label {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+    white-space: nowrap;
+}
+
+.progress-bar {
+    flex: 1;
+    height: 8px;
+    background: var(--border);
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--primary), var(--accent));
+    border-radius: 4px;
+    transition: width 0.5s ease;
+}
+
+.progress-text {
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--primary);
+    white-space: nowrap;
+}
+
+/* Sections */
+.section {
+    margin-bottom: 2rem;
+}
+
+.section-title {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--primary-dark);
+    padding: 0.6rem 0;
+    margin-bottom: 0.8rem;
+    border-bottom: 2px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+/* Expression Pairs */
+.pair {
+    background: var(--card-bg);
+    border-radius: 12px;
+    padding: 1rem 1.25rem;
+    margin-bottom: 0.6rem;
+    box-shadow: var(--shadow);
+    border-left: 4px solid var(--primary);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.pair:hover {
+    transform: translateX(4px);
+    box-shadow: var(--shadow-hover);
+}
+
+.pair .en {
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 0.2rem;
+    line-height: 1.5;
+}
+
+.pair .kr {
+    font-size: 0.92rem;
+    font-weight: 400;
+    color: var(--text-secondary);
+    line-height: 1.5;
+}
+
+/* Tip */
+.tip {
+    background: var(--tip-bg);
+    border-radius: var(--radius);
+    padding: 1.5rem;
+    border-left: 4px solid var(--tip-border);
+    margin-top: 2rem;
+}
+
+.tip-header {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--tip-text);
+    margin-bottom: 0.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+.tip-content {
+    font-size: 0.9rem;
+    color: var(--tip-text);
+    line-height: 1.8;
+}
+
+/* Navigation */
+.nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 2.5rem;
+    padding-top: 1.5rem;
+    border-top: 2px solid var(--border);
+    gap: 1rem;
+}
+
+.nav a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    color: var(--primary);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.9rem;
+    padding: 0.6rem 1.2rem;
+    border-radius: 10px;
+    background: var(--primary-light);
+    transition: all 0.2s ease;
+}
+
+.nav a:hover {
+    background: var(--primary);
+    color: #fff;
+}
+
+.nav-center a {
+    background: none;
+    color: var(--text-secondary);
+    font-weight: 500;
+}
+
+.nav-center a:hover {
+    background: var(--border);
+    color: var(--text);
+}
+
+.nav-placeholder {
+    width: 140px;
+}
+
+/* Footer */
+.footer {
+    text-align: center;
+    margin-top: 2rem;
+    padding: 1rem;
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+}
+
+/* ===== PRINT STYLES ===== */
+@media print {
+    body {
+        padding: 0;
+        background: #fff;
+        font-size: 11pt;
+        max-width: 100%;
+        color: #000;
+    }
+
+    .header {
+        background: none !important;
+        color: #000;
+        border: 2px solid #333;
+        padding: 1rem 1.5rem;
+        border-radius: 0;
+        page-break-after: avoid;
+    }
+
+    .header::before, .header::after {
+        display: none;
+    }
+
+    .phase-badge {
+        background: #eee;
+        color: #333;
+    }
+
+    .day-number {
+        color: #555;
+    }
+
+    .title {
+        font-size: 1.4rem;
+        color: #000;
+    }
+
+    .subtitle {
+        color: #444;
+    }
+
+    .progress-container {
+        display: none;
+    }
+
+    .section-title {
+        color: #000;
+        font-size: 1.1rem;
+        border-bottom-color: #999;
+    }
+
+    .pair {
+        box-shadow: none;
+        border: 1px solid #ddd;
+        border-left: 3px solid #333;
+        border-radius: 0;
+        padding: 0.5rem 0.8rem;
+        margin-bottom: 0.4rem;
+        page-break-inside: avoid;
+    }
+
+    .pair:hover {
+        transform: none;
+    }
+
+    .pair .en {
+        font-size: 10.5pt;
+        color: #000;
+    }
+
+    .pair .kr {
+        font-size: 9.5pt;
+        color: #444;
+    }
+
+    .tip {
+        border: 1px solid #ccc;
+        border-left: 3px solid #f59e0b;
+        border-radius: 0;
+        page-break-inside: avoid;
+    }
+
+    .nav, .footer {
+        display: none;
+    }
+
+    a {
+        color: #000 !important;
+        text-decoration: none !important;
+    }
+}
+
+@media print and (max-width: 210mm) {
+    .pair {
+        padding: 0.4rem 0.6rem;
+    }
+}
+</style>
+</head>
+<body>
+    <div class="header">
+        <div class="phase-badge">Phase 5 · 소셜 & 관계 구축</div>
+        <div class="day-number">Day 058 / 100</div>
+        <div class="title">Inviting & Accepting</div>
+        <div class="subtitle">🎯 초대하기 & 수락/거절하기 — 홈파티나 저녁 식사에 초대하고 부드럽게 대답하기</div>
+    </div>
+
+    <div class="progress-container">
+        <span class="progress-label">진행률</span>
+        <div class="progress-bar"><div class="progress-fill" style="width: 58%"></div></div>
+        <span class="progress-text">58/100</span>
+    </div>
+
+
+        <div class="section">
+            <div class="section-title">📌 식사 및 모임 초대 (Inviting)</div>
+            <div class="pair"><div class="en">I'm having some people over for a BBQ this Saturday.</div><div class="kr">이번 토요일에 사람들을 좀 불러서 바비큐 파티를 할 거예요.</div></div>
+            <div class="pair"><div class="en">We'd love to have you over for dinner sometime.</div><div class="kr">언제 한 번 저녁 식사에 당신을 초대하고 싶네요.</div></div>
+            <div class="pair"><div class="en">Are you free to swing by our housewarming party?</div><div class="kr">저희 집들이(Housewarming) 파티에 잠깐 들를(Swing by) 시간 되시나요?</div></div>
+            <div class="pair"><div class="en">It's going to be very casual, nothing fancy.</div><div class="kr">엄청 캐주얼할 거예요, 거창한 거 아니에요.</div></div>
+            <div class="pair"><div class="en">Feel free to bring a plus one if you want.</div><div class="kr">원하시면 동반인 1명(Plus one) 데려오셔도 편하게 오세요.</div></div>
+
+        </div>
+
+        <div class="section">
+            <div class="section-title">📌 기분 좋게 수락하기 (Accepting)</div>
+            <div class="pair"><div class="en">That sounds lovely! I'd love to come.</div><div class="kr">너무 좋네요! 기꺼이 갈게요.</div></div>
+            <div class="pair"><div class="en">Count me in!</div><div class="kr">저도 끼워주세요 (갈게요) !</div></div>
+            <div class="pair"><div class="en">Thanks for the invite. What should I bring?</div><div class="kr">초대해줘서 고마워요. 제가 뭐 좀 사 갈까요?</div></div>
+            <div class="pair"><div class="en">Should I bring some wine or dessert?</div><div class="kr">와인이나 디저트 좀 가져갈까요?</div></div>
+            <div class="pair"><div class="en">What time do you want me there?</div><div class="kr">몇 시까지 제가 가면 될까요?</div></div>
+
+        </div>
+
+        <div class="section">
+            <div class="section-title">📌 정중하게 거절하기 (Declining Gracefully)</div>
+            <div class="pair"><div class="en">I'd really love to, but I already have plans that day.</div><div class="kr">정말 가고 싶은데, 그날 이미 약속이 있어요.</div></div>
+            <div class="pair"><div class="en">I wish I could, but I'm completely booked this weekend.</div><div class="kr">정말 그러고 싶은데, 이번 주말은 일정이 꽉 찼네요.</div></div>
+            <div class="pair"><div class="en">Can I take a rain check? Maybe next time.</div><div class="kr">다음으로 미뤄도 될까요? 다음 기회에 꼭 할게요.</div></div>
+            <div class="pair"><div class="en">Have a great time! I'm bummed I'm going to miss it.</div><div class="kr">좋은 시간 보내세요! 저 못 가게 돼서 너무 아쉽네요(bummed).</div></div>
+
+        </div>
+
+        <div class="section">
+            <div class="section-title">📌 도착 직전 / 직후</div>
+            <div class="pair"><div class="en">I'm on my way. I should be there in 10 minutes.</div><div class="kr">가는 중이에요. 10분 안에 도착할 거예요.</div></div>
+            <div class="pair"><div class="en">Thanks again for having us.</div><div class="kr">초대해 주셔서 다시 한번 감사합니다.</div></div>
+            <div class="pair"><div class="en">Your place is absolutely gorgeous.</div><div class="kr">집이 정말 너무 아름답네요 (집들이 최고 칭찬).</div></div>
+
+        </div>
+
+
+        <div class="tip">
+            <div class="tip-header">💡 오늘의 TIP</div>
+            <div class="tip-content">"Swing by"는 지나가는 길에 잠깐 편하게 들르라는 느낌으로 파티 초대의 부담을 덜어주는 마법의 동사입니다.<br>미국 등에서는 파티에 갈 때 파트너나 친구를 데려가는 문화가 흔한데, 이때 데려가는 사람을 "Plus one"이라고 부릅니다.<br>"I'm bummed"는 "너무 아쉽다/우울하다"라는 캐주얼한 표현입니다.</div>
+        </div>
+
+
+    <div class="nav">
+        <a href="day_057.html">← Day 57</a>
+        <span class="nav-center"><a href="index.html">📋 목차</a></span>
+        <a href="day_059.html">Day 59 →</a>
+    </div>
+
+    <div class="footer">100일 영어 회화 챌린지 · Day 58</div>
+</body>
+</html>

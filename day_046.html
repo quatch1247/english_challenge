@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Day 046: Writing & Presenting Proposals | 100일 영어 챌린지</title>
+    <style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@400;500;600;700&display=swap');
+
+:root {
+    --primary: #4361ee;
+    --primary-dark: #3a0ca3;
+    --primary-light: #e8edff;
+    --accent: #f72585;
+    --bg: #f5f6fa;
+    --card-bg: #ffffff;
+    --text: #1a1a2e;
+    --text-secondary: #5a6178;
+    --border: #e4e7f1;
+    --shadow: 0 2px 12px rgba(67, 97, 238, 0.08);
+    --shadow-hover: 0 4px 20px rgba(67, 97, 238, 0.15);
+    --radius: 14px;
+    --tip-bg: #fffbeb;
+    --tip-border: #f59e0b;
+    --tip-text: #92400e;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Inter', 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    padding: 2rem 1rem;
+    max-width: 780px;
+    margin: 0 auto;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* Header */
+.header {
+    background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+    color: #fff;
+    padding: 2.5rem 2rem;
+    border-radius: var(--radius);
+    margin-bottom: 2rem;
+    position: relative;
+    overflow: hidden;
+}
+
+.header::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -20%;
+    width: 300px;
+    height: 300px;
+    background: rgba(255,255,255,0.06);
+    border-radius: 50%;
+}
+
+.header::after {
+    content: '';
+    position: absolute;
+    bottom: -30%;
+    left: -10%;
+    width: 200px;
+    height: 200px;
+    background: rgba(255,255,255,0.04);
+    border-radius: 50%;
+}
+
+.phase-badge {
+    display: inline-block;
+    background: rgba(255,255,255,0.18);
+    color: #fff;
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 0.3rem 0.8rem;
+    border-radius: 20px;
+    letter-spacing: 0.5px;
+    margin-bottom: 0.75rem;
+    backdrop-filter: blur(4px);
+}
+
+.day-number {
+    font-size: 0.85rem;
+    font-weight: 500;
+    opacity: 0.85;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    margin-bottom: 0.3rem;
+}
+
+.title {
+    font-size: 1.75rem;
+    font-weight: 800;
+    margin-bottom: 0.4rem;
+    line-height: 1.3;
+}
+
+.subtitle {
+    font-size: 1rem;
+    opacity: 0.88;
+    font-weight: 400;
+}
+
+/* Progress bar */
+.progress-container {
+    background: var(--card-bg);
+    border-radius: var(--radius);
+    padding: 1rem 1.5rem;
+    margin-bottom: 2rem;
+    box-shadow: var(--shadow);
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.progress-label {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+    white-space: nowrap;
+}
+
+.progress-bar {
+    flex: 1;
+    height: 8px;
+    background: var(--border);
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--primary), var(--accent));
+    border-radius: 4px;
+    transition: width 0.5s ease;
+}
+
+.progress-text {
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--primary);
+    white-space: nowrap;
+}
+
+/* Sections */
+.section {
+    margin-bottom: 2rem;
+}
+
+.section-title {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--primary-dark);
+    padding: 0.6rem 0;
+    margin-bottom: 0.8rem;
+    border-bottom: 2px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+/* Expression Pairs */
+.pair {
+    background: var(--card-bg);
+    border-radius: 12px;
+    padding: 1rem 1.25rem;
+    margin-bottom: 0.6rem;
+    box-shadow: var(--shadow);
+    border-left: 4px solid var(--primary);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.pair:hover {
+    transform: translateX(4px);
+    box-shadow: var(--shadow-hover);
+}
+
+.pair .en {
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 0.2rem;
+    line-height: 1.5;
+}
+
+.pair .kr {
+    font-size: 0.92rem;
+    font-weight: 400;
+    color: var(--text-secondary);
+    line-height: 1.5;
+}
+
+/* Tip */
+.tip {
+    background: var(--tip-bg);
+    border-radius: var(--radius);
+    padding: 1.5rem;
+    border-left: 4px solid var(--tip-border);
+    margin-top: 2rem;
+}
+
+.tip-header {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--tip-text);
+    margin-bottom: 0.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+.tip-content {
+    font-size: 0.9rem;
+    color: var(--tip-text);
+    line-height: 1.8;
+}
+
+/* Navigation */
+.nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 2.5rem;
+    padding-top: 1.5rem;
+    border-top: 2px solid var(--border);
+    gap: 1rem;
+}
+
+.nav a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    color: var(--primary);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.9rem;
+    padding: 0.6rem 1.2rem;
+    border-radius: 10px;
+    background: var(--primary-light);
+    transition: all 0.2s ease;
+}
+
+.nav a:hover {
+    background: var(--primary);
+    color: #fff;
+}
+
+.nav-center a {
+    background: none;
+    color: var(--text-secondary);
+    font-weight: 500;
+}
+
+.nav-center a:hover {
+    background: var(--border);
+    color: var(--text);
+}
+
+.nav-placeholder {
+    width: 140px;
+}
+
+/* Footer */
+.footer {
+    text-align: center;
+    margin-top: 2rem;
+    padding: 1rem;
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+}
+
+/* ===== PRINT STYLES ===== */
+@media print {
+    body {
+        padding: 0;
+        background: #fff;
+        font-size: 11pt;
+        max-width: 100%;
+        color: #000;
+    }
+
+    .header {
+        background: none !important;
+        color: #000;
+        border: 2px solid #333;
+        padding: 1rem 1.5rem;
+        border-radius: 0;
+        page-break-after: avoid;
+    }
+
+    .header::before, .header::after {
+        display: none;
+    }
+
+    .phase-badge {
+        background: #eee;
+        color: #333;
+    }
+
+    .day-number {
+        color: #555;
+    }
+
+    .title {
+        font-size: 1.4rem;
+        color: #000;
+    }
+
+    .subtitle {
+        color: #444;
+    }
+
+    .progress-container {
+        display: none;
+    }
+
+    .section-title {
+        color: #000;
+        font-size: 1.1rem;
+        border-bottom-color: #999;
+    }
+
+    .pair {
+        box-shadow: none;
+        border: 1px solid #ddd;
+        border-left: 3px solid #333;
+        border-radius: 0;
+        padding: 0.5rem 0.8rem;
+        margin-bottom: 0.4rem;
+        page-break-inside: avoid;
+    }
+
+    .pair:hover {
+        transform: none;
+    }
+
+    .pair .en {
+        font-size: 10.5pt;
+        color: #000;
+    }
+
+    .pair .kr {
+        font-size: 9.5pt;
+        color: #444;
+    }
+
+    .tip {
+        border: 1px solid #ccc;
+        border-left: 3px solid #f59e0b;
+        border-radius: 0;
+        page-break-inside: avoid;
+    }
+
+    .nav, .footer {
+        display: none;
+    }
+
+    a {
+        color: #000 !important;
+        text-decoration: none !important;
+    }
+}
+
+@media print and (max-width: 210mm) {
+    .pair {
+        padding: 0.4rem 0.6rem;
+    }
+}
+</style>
+</head>
+<body>
+    <div class="header">
+        <div class="phase-badge">Phase 4 · 비즈니스 커뮤니케이션</div>
+        <div class="day-number">Day 046 / 100</div>
+        <div class="title">Writing & Presenting Proposals</div>
+        <div class="subtitle">🎯 제안서 작성 & 발표 — 프로젝트 제안서를 논리적으로 발표하고 설득하기</div>
+    </div>
+
+    <div class="progress-container">
+        <span class="progress-label">진행률</span>
+        <div class="progress-bar"><div class="progress-fill" style="width: 46%"></div></div>
+        <span class="progress-text">46/100</span>
+    </div>
+
+
+        <div class="section">
+            <div class="section-title">📌 제안서 요약 및 구조 안내</div>
+            <div class="pair"><div class="en">Thank you for joining. I'd like to briefly walk you through our proposal.</div><div class="kr">참석해 주셔서 감사합니다. 저희 제안서를 짧게 훑어봐 드리겠습니다.</div></div>
+            <div class="pair"><div class="en">We've put together a comprehensive, tailored plan just for your team.</div><div class="kr">귀사 팀만을 위해 포괄적이고 맞춤화된 계획을 수립했습니다.</div></div>
+            <div class="pair"><div class="en">The proposed timeline spans across three months, divided into two phases.</div><div class="kr">제안하는 타임라인은 총 3개월에 걸쳐 있으며, 두 단계로 나뉩니다.</div></div>
+            <div class="pair"><div class="en">The total estimated cost for the entire scope is $50K.</div><div class="kr">전체 업무 범위에 대한 총 예상 비용은 5만 달러입니다.</div></div>
+            <div class="pair"><div class="en">Let's look at the breakdown of the deliverables on slide 4.</div><div class="kr">슬라이드 4번에 있는 산출물 세부 내역(분석)을 보시죠.</div></div>
+
+        </div>
+
+        <div class="section">
+            <div class="section-title">📌 자사의 강점과 신뢰성 어필</div>
+            <div class="pair"><div class="en">We have a highly proven track record in the fintech sector.</div><div class="kr">저희는 핀테크 분야에서 고도로 검증된 실적(Track record)을 가지고 있습니다.</div></div>
+            <div class="pair"><div class="en">Our engineering team has deep domain expertise in machine learning.</div><div class="kr">저희 엔지니어링 팀은 머신러닝에 있어 깊은 도메인 전문성을 보유하고 있습니다.</div></div>
+            <div class="pair"><div class="en">We've successfully executed similar migration projects for Company X.</div><div class="kr">저희는 X사를 위해 유사한 마이그레이션 프로젝트를 성공적으로 수행한 바 있습니다.</div></div>
+            <div class="pair"><div class="en">What makes us the absolute right fit is our agile methodology.</div><div class="kr">저희를 절대적으로 적합한 파트너로 만드는 것은 저희의 애자일 방법론입니다.</div></div>
+            <div class="pair"><div class="en">Because of our pre-built modules, we can hit the ground running on day one.</div><div class="kr">저희의 사전 구축된 모듈 덕분에, 계약 첫날부터 바로 맹렬히 작업에 착수할(Hit the ground running) 수 있습니다.</div></div>
+
+        </div>
+
+        <div class="section">
+            <div class="section-title">📌 피드백 수렴 및 유연성 어필</div>
+            <div class="pair"><div class="en">Does this general direction align with what you had in mind?</div><div class="kr">이 전반적인 방향이 귀사가 염두에 두셨던 것과 일치(Align)하나요?</div></div>
+            <div class="pair"><div class="en">We are completely open to adjusting the scope to fit your budget.</div><div class="kr">귀사의 예산에 맞게 업무 범위를 조정하는 것에 대해 완전히 열려 있습니다.</div></div>
+            <div class="pair"><div class="en">If it's too heavy, we can phase this out over a longer period.</div><div class="kr">만약 부담스럽다면, 더 긴 기간에 걸쳐 단계적으로 진행(Phase out)할 수도 있습니다.</div></div>
+            <div class="pair"><div class="en">I'd love to hear your honest feedback on the proposal.</div><div class="kr">제안서에 대한 귀하의 솔직한 피드백을 듣고 싶습니다.</div></div>
+            <div class="pair"><div class="en">I'll revise the proposal based on your valuable input and send a V2.</div><div class="kr">귀하의 귀중한 의견을 반영하여 제안서를 수정하고 버전 2를 보내드리겠습니다.</div></div>
+
+        </div>
+
+
+        <div class="tip">
+            <div class="tip-header">💡 오늘의 TIP</div>
+            <div class="tip-content">"Hit the ground running"은 낙하산 부대가 땅에 발이 닿자마자 달린다는 데서 유래하여 "사전 준비나 지체 없이 즉시 실전에 돌입하다"라는 뜻의 매우 다이내믹한 비즈니스 관용어입니다.<br>"Track record" (실적/이력)와 "Deliverables" (산출물/결과물)은 제안서 작성 시 무조건 들어가는 필수 어휘입니다.</div>
+        </div>
+
+
+    <div class="nav">
+        <a href="day_045.html">← Day 45</a>
+        <span class="nav-center"><a href="index.html">📋 목차</a></span>
+        <a href="day_047.html">Day 47 →</a>
+    </div>
+
+    <div class="footer">100일 영어 회화 챌린지 · Day 46</div>
+</body>
+</html>

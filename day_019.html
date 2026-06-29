@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Day 019: Writing Professional Emails | 100일 영어 챌린지</title>
+    <style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@400;500;600;700&display=swap');
+
+:root {
+    --primary: #4361ee;
+    --primary-dark: #3a0ca3;
+    --primary-light: #e8edff;
+    --accent: #f72585;
+    --bg: #f5f6fa;
+    --card-bg: #ffffff;
+    --text: #1a1a2e;
+    --text-secondary: #5a6178;
+    --border: #e4e7f1;
+    --shadow: 0 2px 12px rgba(67, 97, 238, 0.08);
+    --shadow-hover: 0 4px 20px rgba(67, 97, 238, 0.15);
+    --radius: 14px;
+    --tip-bg: #fffbeb;
+    --tip-border: #f59e0b;
+    --tip-text: #92400e;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Inter', 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    padding: 2rem 1rem;
+    max-width: 780px;
+    margin: 0 auto;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* Header */
+.header {
+    background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+    color: #fff;
+    padding: 2.5rem 2rem;
+    border-radius: var(--radius);
+    margin-bottom: 2rem;
+    position: relative;
+    overflow: hidden;
+}
+
+.header::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -20%;
+    width: 300px;
+    height: 300px;
+    background: rgba(255,255,255,0.06);
+    border-radius: 50%;
+}
+
+.header::after {
+    content: '';
+    position: absolute;
+    bottom: -30%;
+    left: -10%;
+    width: 200px;
+    height: 200px;
+    background: rgba(255,255,255,0.04);
+    border-radius: 50%;
+}
+
+.phase-badge {
+    display: inline-block;
+    background: rgba(255,255,255,0.18);
+    color: #fff;
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 0.3rem 0.8rem;
+    border-radius: 20px;
+    letter-spacing: 0.5px;
+    margin-bottom: 0.75rem;
+    backdrop-filter: blur(4px);
+}
+
+.day-number {
+    font-size: 0.85rem;
+    font-weight: 500;
+    opacity: 0.85;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    margin-bottom: 0.3rem;
+}
+
+.title {
+    font-size: 1.75rem;
+    font-weight: 800;
+    margin-bottom: 0.4rem;
+    line-height: 1.3;
+}
+
+.subtitle {
+    font-size: 1rem;
+    opacity: 0.88;
+    font-weight: 400;
+}
+
+/* Progress bar */
+.progress-container {
+    background: var(--card-bg);
+    border-radius: var(--radius);
+    padding: 1rem 1.5rem;
+    margin-bottom: 2rem;
+    box-shadow: var(--shadow);
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.progress-label {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+    white-space: nowrap;
+}
+
+.progress-bar {
+    flex: 1;
+    height: 8px;
+    background: var(--border);
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--primary), var(--accent));
+    border-radius: 4px;
+    transition: width 0.5s ease;
+}
+
+.progress-text {
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--primary);
+    white-space: nowrap;
+}
+
+/* Sections */
+.section {
+    margin-bottom: 2rem;
+}
+
+.section-title {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--primary-dark);
+    padding: 0.6rem 0;
+    margin-bottom: 0.8rem;
+    border-bottom: 2px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+/* Expression Pairs */
+.pair {
+    background: var(--card-bg);
+    border-radius: 12px;
+    padding: 1rem 1.25rem;
+    margin-bottom: 0.6rem;
+    box-shadow: var(--shadow);
+    border-left: 4px solid var(--primary);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.pair:hover {
+    transform: translateX(4px);
+    box-shadow: var(--shadow-hover);
+}
+
+.pair .en {
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 0.2rem;
+    line-height: 1.5;
+}
+
+.pair .kr {
+    font-size: 0.92rem;
+    font-weight: 400;
+    color: var(--text-secondary);
+    line-height: 1.5;
+}
+
+/* Tip */
+.tip {
+    background: var(--tip-bg);
+    border-radius: var(--radius);
+    padding: 1.5rem;
+    border-left: 4px solid var(--tip-border);
+    margin-top: 2rem;
+}
+
+.tip-header {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--tip-text);
+    margin-bottom: 0.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+.tip-content {
+    font-size: 0.9rem;
+    color: var(--tip-text);
+    line-height: 1.8;
+}
+
+/* Navigation */
+.nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 2.5rem;
+    padding-top: 1.5rem;
+    border-top: 2px solid var(--border);
+    gap: 1rem;
+}
+
+.nav a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    color: var(--primary);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.9rem;
+    padding: 0.6rem 1.2rem;
+    border-radius: 10px;
+    background: var(--primary-light);
+    transition: all 0.2s ease;
+}
+
+.nav a:hover {
+    background: var(--primary);
+    color: #fff;
+}
+
+.nav-center a {
+    background: none;
+    color: var(--text-secondary);
+    font-weight: 500;
+}
+
+.nav-center a:hover {
+    background: var(--border);
+    color: var(--text);
+}
+
+.nav-placeholder {
+    width: 140px;
+}
+
+/* Footer */
+.footer {
+    text-align: center;
+    margin-top: 2rem;
+    padding: 1rem;
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+}
+
+/* ===== PRINT STYLES ===== */
+@media print {
+    body {
+        padding: 0;
+        background: #fff;
+        font-size: 11pt;
+        max-width: 100%;
+        color: #000;
+    }
+
+    .header {
+        background: none !important;
+        color: #000;
+        border: 2px solid #333;
+        padding: 1rem 1.5rem;
+        border-radius: 0;
+        page-break-after: avoid;
+    }
+
+    .header::before, .header::after {
+        display: none;
+    }
+
+    .phase-badge {
+        background: #eee;
+        color: #333;
+    }
+
+    .day-number {
+        color: #555;
+    }
+
+    .title {
+        font-size: 1.4rem;
+        color: #000;
+    }
+
+    .subtitle {
+        color: #444;
+    }
+
+    .progress-container {
+        display: none;
+    }
+
+    .section-title {
+        color: #000;
+        font-size: 1.1rem;
+        border-bottom-color: #999;
+    }
+
+    .pair {
+        box-shadow: none;
+        border: 1px solid #ddd;
+        border-left: 3px solid #333;
+        border-radius: 0;
+        padding: 0.5rem 0.8rem;
+        margin-bottom: 0.4rem;
+        page-break-inside: avoid;
+    }
+
+    .pair:hover {
+        transform: none;
+    }
+
+    .pair .en {
+        font-size: 10.5pt;
+        color: #000;
+    }
+
+    .pair .kr {
+        font-size: 9.5pt;
+        color: #444;
+    }
+
+    .tip {
+        border: 1px solid #ccc;
+        border-left: 3px solid #f59e0b;
+        border-radius: 0;
+        page-break-inside: avoid;
+    }
+
+    .nav, .footer {
+        display: none;
+    }
+
+    a {
+        color: #000 !important;
+        text-decoration: none !important;
+    }
+}
+
+@media print and (max-width: 210mm) {
+    .pair {
+        padding: 0.4rem 0.6rem;
+    }
+}
+</style>
+</head>
+<body>
+    <div class="header">
+        <div class="phase-badge">Phase 2 · 직장 기본 회화</div>
+        <div class="day-number">Day 019 / 100</div>
+        <div class="title">Writing Professional Emails</div>
+        <div class="subtitle">🎯 프로페셔널 이메일 작성 — 가장 많이 쓰는 영어 이메일 첫인사와 끝인사</div>
+    </div>
+
+    <div class="progress-container">
+        <span class="progress-label">진행률</span>
+        <div class="progress-bar"><div class="progress-fill" style="width: 19%"></div></div>
+        <span class="progress-text">19/100</span>
+    </div>
+
+
+        <div class="section">
+            <div class="section-title">📌 도입부 (인사 및 목적)</div>
+            <div class="pair"><div class="en">I hope this email finds you well.</div><div class="kr">잘 지내고 계시길 바랍니다. (가장 흔한 비즈니스 첫인사)</div></div>
+            <div class="pair"><div class="en">I'm writing to inform you about the upcoming release.</div><div class="kr">다가오는 출시에 대해 알려드리고자 메일 드립니다.</div></div>
+            <div class="pair"><div class="en">Following up on our last conversation...</div><div class="kr">지난번 우리 대화에 이어서 (팔로업 차원에서)...</div></div>
+            <div class="pair"><div class="en">Just checking in on the status of the project.</div><div class="kr">프로젝트 진행 상황을 확인차 연락드렸습니다.</div></div>
+            <div class="pair"><div class="en">As per our discussion yesterday...</div><div class="kr">어제 우리가 논의한 바와 같이...</div></div>
+            <div class="pair"><div class="en">I wanted to reach out regarding the bug issue.</div><div class="kr">버그 이슈 관련해서 연락드렸습니다.</div></div>
+
+        </div>
+
+        <div class="section">
+            <div class="section-title">📌 본론 (요청 및 알림)</div>
+            <div class="pair"><div class="en">Please find the attached document for your review.</div><div class="kr">검토를 위해 첨부된 문서를 확인해 주세요.</div></div>
+            <div class="pair"><div class="en">Could you please send me the latest metrics?</div><div class="kr">최신 지표를 보내주실 수 있나요?</div></div>
+            <div class="pair"><div class="en">I'd appreciate it if you could reply by tomorrow.</div><div class="kr">내일까지 회신 주시면 감사하겠습니다.</div></div>
+            <div class="pair"><div class="en">Please let me know if you need any further information.</div><div class="kr">추가 정보가 필요하시면 알려주세요.</div></div>
+            <div class="pair"><div class="en">For your information (FYI), the server will be down tonight.</div><div class="kr">참고로 (FYI), 오늘 밤 서버가 다운될 예정입니다.</div></div>
+
+        </div>
+
+        <div class="section">
+            <div class="section-title">📌 맺음말 및 끝인사</div>
+            <div class="pair"><div class="en">I look forward to hearing from you soon.</div><div class="kr">곧 답장을 받기를 기대하겠습니다.</div></div>
+            <div class="pair"><div class="en">Thanks in advance for your help.</div><div class="kr">도와주셔서 미리 감사드립니다.</div></div>
+            <div class="pair"><div class="en">If you have any questions, feel free to reach out.</div><div class="kr">질문이 있으시면 언제든 편하게 연락 주세요.</div></div>
+            <div class="pair"><div class="en">Best regards,</div><div class="kr">감사를 담아, (가장 흔한 끝맺음)</div></div>
+            <div class="pair"><div class="en">Sincerely,</div><div class="kr">진심을 담아, (매우 격식 있음)</div></div>
+            <div class="pair"><div class="en">Cheers,</div><div class="kr">수고하세요/감사합니다 (영국, 캐나다 등에서 캐주얼하게 자주 씀)</div></div>
+
+        </div>
+
+        <div class="section">
+            <div class="section-title">📌 부재중 알림 (OOO)</div>
+            <div class="pair"><div class="en">I will be out of the office until Monday.</div><div class="kr">저는 월요일까지 부재중(휴가)입니다.</div></div>
+            <div class="pair"><div class="en">I will have limited access to email.</div><div class="kr">이메일 확인이 제한적일 수 있습니다.</div></div>
+            <div class="pair"><div class="en">For urgent matters, please contact Sarah.</div><div class="kr">급한 용건은 사라에게 연락해 주세요.</div></div>
+
+        </div>
+
+
+        <div class="tip">
+            <div class="tip-header">💡 오늘의 TIP</div>
+            <div class="tip-content">"I hope this email finds you well"은 텍스트 복붙 수준으로 많이 쓰는 마법의 첫인사입니다.<br>"Please find attached~" (첨부파일을 확인해주세요)도 비즈니스 이메일의 필수 패턴입니다.<br>"FYI(For Your Information)"나 "ASAP(As Soon As Possible)" 같은 약어는 이메일에서 적극적으로 활용됩니다.</div>
+        </div>
+
+
+    <div class="nav">
+        <a href="day_018.html">← Day 18</a>
+        <span class="nav-center"><a href="index.html">📋 목차</a></span>
+        <a href="day_020.html">Day 20 →</a>
+    </div>
+
+    <div class="footer">100일 영어 회화 챌린지 · Day 19</div>
+</body>
+</html>
